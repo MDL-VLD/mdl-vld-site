@@ -266,7 +266,7 @@ function cardHTML(ev,i){
   return '<button class="card rv" style="transition-delay:'+((i%4)*60)+'ms" onclick="openEv('+i+')">'
     +'<span class="card-tag">'+esc((ev.tags&&ev.tags[0])||'Événement')+'</span>'
     +coverHTML(ev,'ph')
-    +'<div class="card-cap"><h3>'+esc(ev.titre)+'</h3><p>'+esc(ev.date_affichee||'')+'</p>'+(isPast(ev)?'<span style="display:inline-block;margin-top:8px;font-family:var(--syne);font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--grey);background:var(--paper2);border-radius:100px;padding:3px 9px">Terminé</span>':'')+'</div></button>';
+    +'<div class="card-cap"><h3>'+esc(ev.titre)+'</h3><p>'+esc(ev.date_affichee||'')+'</p>'+(isPast(ev)?'<span style="display:inline-block;margin-top:8px;font-family:var(--syne);font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--paper2);border-radius:100px;padding:3px 9px">Terminé</span>':'')+'</div></button>';
 }
 let EVENTS=[];
 function render(data){
