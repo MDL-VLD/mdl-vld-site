@@ -146,7 +146,38 @@
       if(m.social_youtube)document.querySelectorAll('.foot-social').forEach(function(fs){if(fs.querySelector('.js-yt'))return;var tk=fs.querySelector('a[href*="tiktok"]');var yt=document.createElement('a');yt.className='js-yt';yt.href=m.social_youtube;yt.target='_blank';yt.rel='noopener';yt.setAttribute('aria-label','YouTube');yt.title='YouTube';yt.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6z"/></svg>';if(tk&&tk.parentNode){tk.parentNode.insertBefore(yt,tk.nextSibling)}else{fs.appendChild(yt)}});
     });
   }
+  /* --- titres de bandeau : reduire la taille si un mot ne tient pas sur la largeur (telephone, dyslexie, grand texte) --- */
+  var FIT_SEL='.phero h1,.lhead h1,.ideabox h2';
+  function wordBroken(el){
+    if(el.scrollWidth>el.clientWidth+1)return true;
+    var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,re,m,r,rs,i,top;
+    while((n=w.nextNode())){
+      re=/\S{2,}/g;
+      while((m=re.exec(n.data))){
+        r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);
+        rs=r.getClientRects();top=null;
+        for(i=0;i<rs.length;i++){if(!rs[i].width)continue;if(top===null)top=rs[i].top;else if(Math.abs(rs[i].top-top)>2)return true}
+      }
+    }
+    return false;
+  }
+  function fitTitles(){
+    document.querySelectorAll(FIT_SEL).forEach(function(el){
+      el.style.removeProperty('font-size');
+      if(!el.clientWidth||!wordBroken(el))return;
+      var fs=parseFloat(getComputedStyle(el).fontSize),min=20,guard=0;
+      while(fs>min&&guard++<40&&wordBroken(el)){fs-=1;el.style.setProperty('font-size',fs+'px','important')}
+    });
+  }
+  function watchTitles(){
+    if(!document.querySelector(FIT_SEL))return;
+    var t;function later(){clearTimeout(t);t=setTimeout(fitTitles,120)}
+    fitTitles();
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitTitles);
+    window.addEventListener('resize',later);window.addEventListener('load',fitTitles);
+    try{new MutationObserver(later).observe(document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}
+  }
   function registerSW(){if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js')}catch(e){}}}
-  function init(){injectCSS();addSkipLink();addLoupe();loadData();pastille();registerSW();applyGlobalParams()}
+  function init(){injectCSS();addSkipLink();addLoupe();loadData();pastille();registerSW();applyGlobalParams();watchTitles()}
   if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);
 })();
