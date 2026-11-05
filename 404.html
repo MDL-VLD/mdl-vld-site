@@ -10,12 +10,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&display=swap">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  :root{--ink:#241019;--prune:#2d1a28;--mg:#7d0f64;--mg2:#63104f;--paper:#f6f2ef;--paper2:#efe8e3;--line:rgba(45,26,40,.12);--grey:#6d6169;--syne:'Syne',sans-serif;--body:'DM Sans',sans-serif;--serif:'Fraunces',serif}
+  :root{--ink:#241019;--prune:#2d1a28;--prune-bg:#2d1a28;--accent-txt:#7d0f64;--mg:#7d0f64;--mg2:#63104f;--paper:#f6f2ef;--paper2:#efe8e3;--line:rgba(45,26,40,.12);--grey:#6d6169;--syne:'Syne',sans-serif;--body:'DM Sans',sans-serif;--serif:'Fraunces',serif}
   html{scroll-behavior:smooth}
   body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{color:inherit}
   .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
-  .notice{background:var(--prune);color:#fff;text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:8px}.notice b{color:#f3b9e2;font-weight:600}
+  .notice{background:var(--prune-bg);color:#fff;text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:8px}.notice b{color:#f3b9e2;font-weight:600}
   nav{position:sticky;top:0;z-index:50;background:rgba(246,242,239,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
   .nav-in{display:flex;align-items:center;justify-content:space-between;height:70px}
   .brand{display:flex;align-items:center;gap:12px;text-decoration:none}.brand img{height:34px;width:auto;display:block}
@@ -25,9 +25,9 @@
   .nav-links a{font-size:14px;font-weight:500;color:var(--prune);opacity:.75;transition:opacity .2s;text-decoration:none}.nav-links a:hover{opacity:1}
   .cta{display:inline-flex;align-items:center;gap:8px;background:var(--mg);color:#fff;font-family:var(--syne);font-weight:700;font-size:13px;padding:11px 20px;border-radius:100px;text-decoration:none;transition:background .2s}.cta:hover{background:var(--mg2)}
   .nav-links a.cta{opacity:1;color:#fff}
-  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer}.burger span{width:24px;height:2px;background:var(--prune)}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer}.burger span{width:24px;height:2px;background:var(--prune-bg)}
   .lhead{padding:64px 0 20px}
-  .lhead .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mg);font-weight:600;margin-bottom:16px}
+  .lhead .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-txt);font-weight:600;margin-bottom:16px}
   .lhead h1{font-family:var(--syne);font-weight:800;font-size:clamp(34px,6vw,60px);letter-spacing:-.02em;line-height:1}
   .lhead .maj{color:var(--grey);font-size:13px;margin-top:14px}
   .legal{padding:20px 0 90px}
@@ -36,7 +36,7 @@
   .legal .col>h2:first-child{margin-top:0}
   .legal p{margin-bottom:14px;color:#3a2a34}
   .legal ul{margin:0 0 14px 20px;color:#3a2a34}.legal li{margin-bottom:7px}
-  .legal a{color:var(--mg)}
+  .legal a{color:var(--accent-txt)}
   .idcard{background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:26px 30px;margin:8px 0 8px}
   .idcard dl{display:grid;grid-template-columns:210px 1fr;gap:10px 20px}
   .idcard dt{font-family:var(--syne);font-weight:700;font-size:13px;color:var(--grey)}
@@ -64,7 +64,7 @@
     <div class="burger"><span></span><span></span><span></span></div>
   </div>
 </nav>
-<header id="main" class="lhead"><div class="wrap" style="text-align:center;padding:80px 0 60px"><div class="eyebrow">Erreur 404</div><div style="font-family:var(--syne);font-weight:800;font-size:clamp(70px,16vw,140px);line-height:1;color:var(--prune)">404</div><h1 style="font-size:clamp(24px,4vw,34px);margin-top:6px">Cette page n'existe pas</h1><p style="color:var(--grey);font-size:17px;max-width:520px;margin:16px auto 0">La page que tu cherches a peut-être été déplacée ou supprimée. Tout le reste du site fonctionne normalement.</p><div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px"><a href="index.html" style="display:inline-flex;align-items:center;background:var(--mg);color:#fff;font-family:var(--syne);font-weight:700;font-size:14px;padding:13px 26px;border-radius:100px;text-decoration:none">Retour à l'accueil</a><a href="planning.html" style="display:inline-flex;align-items:center;color:var(--mg);font-weight:600;font-size:14px;text-decoration:none;padding:13px 6px">Voir l'agenda</a></div></div></header>
+<header id="main" class="lhead"><div class="wrap" style="text-align:center;padding:80px 0 60px"><div class="eyebrow">Erreur 404</div><div style="font-family:var(--syne);font-weight:800;font-size:clamp(70px,16vw,140px);line-height:1;color:var(--prune)">404</div><h1 style="font-size:clamp(24px,4vw,34px);margin-top:6px">Cette page n'existe pas</h1><p style="color:var(--grey);font-size:17px;max-width:520px;margin:16px auto 0">La page que tu cherches a peut-être été déplacée ou supprimée. Tout le reste du site fonctionne normalement.</p><div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px"><a href="index.html" style="display:inline-flex;align-items:center;background:var(--mg);color:#fff;font-family:var(--syne);font-weight:700;font-size:14px;padding:13px 26px;border-radius:100px;text-decoration:none">Retour à l'accueil</a><a href="planning.html" style="display:inline-flex;align-items:center;color:var(--accent-txt);font-weight:600;font-size:14px;text-decoration:none;padding:13px 6px">Voir l'agenda</a></div></div></header>
 <footer>
   <div class="wrap">
     <div class="foot-top">
@@ -134,15 +134,15 @@
   @media(max-width:1250px){
     .nav-links.open{position:fixed!important;left:0;right:0;top:70px;z-index:120;border-radius:0 0 18px 18px;box-shadow:0 18px 44px rgba(45,26,40,.22);padding:8px 0 16px!important;max-height:calc(100vh - 70px);overflow:auto}
     .nav-links.open a:not(.cta){margin:0 12px!important;border-radius:0!important;padding:16px 12px!important;font-size:16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);opacity:1;background:transparent!important}
-    .nav-links.open a:not(.cta)::after{content:"\203A";color:var(--mg);font-family:var(--syne);font-weight:800;font-size:19px;opacity:.55;margin-left:12px}
+    .nav-links.open a:not(.cta)::after{content:"\203A";color:var(--accent-txt);font-family:var(--syne);font-weight:800;font-size:19px;opacity:.55;margin-left:12px}
     .nav-links.open a:not(.cta):hover,.nav-links.open a:not(.cta):active{background:var(--paper2)!important;border-radius:12px!important}
-    .nav-links.open a.active{color:var(--mg)}
+    .nav-links.open a.active{color:var(--accent-txt)}
     .nav-links.open a.cta{margin:14px 16px 4px!important;justify-content:center}
     .nav-links.open a[href="admin.html"]{border:1px solid var(--line);border-radius:100px!important;margin:8px 16px 4px!important;padding:14px 16px!important;justify-content:flex-start}
     .nav-links.open a[href="admin.html"]::after{content:none}
     html.dark .nav-links.open{box-shadow:0 18px 44px rgba(0,0,0,.55)}
   }
-  .nav-links a.active{opacity:1;color:var(--mg);font-weight:600}
+  .nav-links a.active{opacity:1;color:var(--accent-txt);font-weight:600}
   html.a11y-dys .a11y-btn,html.a11y-dys .totop{height:50px;width:50px;line-height:normal}
   .foot-col h4{padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.14);display:inline-block}
   @media(max-width:560px){
@@ -179,7 +179,7 @@
   .a11y-opt:first-of-type{border-top:none}
   .a11y-opt button{background:#f3e7ef;border:none;border-radius:100px;padding:6px 13px;font-size:12px;font-weight:700;cursor:pointer;color:#7d0f64;font-family:'Syne',sans-serif;white-space:nowrap}
   .a11y-opt button.on{background:#7d0f64;color:#fff}
-  html.dark{--paper:#141019;--paper2:#1c1524;--line:rgba(255,255,255,.12);--grey:#b3a9b1;--ink:#ece7ea;--prune:#ece7ea}
+  html.dark{--paper:#141019;--paper2:#1c1524;--line:rgba(255,255,255,.12);--grey:#b3a9b1;--ink:#ece7ea;--prune:#ece7ea;--prune-bg:#1b1426;--accent-txt:#f3b9e2}
   html.dark footer{background:#0f0b13!important}
   html.dark .feat,html.dark .ctaband,html.dark .avenir{background:#1b1426!important}
   html.dark .card-tag{color:#241019!important}

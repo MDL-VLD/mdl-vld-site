@@ -25,12 +25,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&display=swap">
 <style>
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  :root{--ink:#241019;--prune:#2d1a28;--mg:#7d0f64;--mg2:#63104f;--paper:#f6f2ef;--paper2:#efe8e3;--line:rgba(45,26,40,.12);--grey:#6d6169;--syne:'Syne',sans-serif;--body:'DM Sans',sans-serif;--serif:'Fraunces',serif}
+  :root{--ink:#241019;--prune:#2d1a28;--prune-bg:#2d1a28;--accent-txt:#7d0f64;--mg:#7d0f64;--mg2:#63104f;--paper:#f6f2ef;--paper2:#efe8e3;--line:rgba(45,26,40,.12);--grey:#6d6169;--syne:'Syne',sans-serif;--body:'DM Sans',sans-serif;--serif:'Fraunces',serif}
   html{scroll-behavior:smooth}
   body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{color:inherit;text-decoration:none}
   .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
-  .notice{background:var(--prune);color:#fff;text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:8px}
+  .notice{background:var(--prune-bg);color:#fff;text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:8px}
   .notice b{color:#f3b9e2;font-weight:600}
   nav{position:sticky;top:0;z-index:50;background:rgba(246,242,239,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
   .nav-in{display:flex;align-items:center;justify-content:space-between;height:70px}
@@ -42,7 +42,7 @@
   .cta{display:inline-flex;align-items:center;gap:8px;background:var(--mg);color:#fff;font-family:var(--syne);font-weight:700;font-size:13px;letter-spacing:.02em;padding:11px 20px;border-radius:100px;transition:background .2s,transform .2s;cursor:pointer;border:none}
   .cta:hover{background:var(--mg2);transform:translateY(-1px)}.nav-links a.cta{opacity:1;color:#fff}
   .btn-lg{padding:15px 30px;font-size:14px}
-  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer}.burger span{width:24px;height:2px;background:var(--prune)}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer}.burger span{width:24px;height:2px;background:var(--prune-bg)}
   .phero{position:relative;min-height:50vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
   .phero-bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.03)}
   .phero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,6,15,.9) 4%,rgba(20,6,15,.5) 55%,rgba(20,6,15,.4) 100%)}
@@ -52,7 +52,7 @@
   .phero p{max-width:560px;margin-top:20px;font-size:clamp(16px,1.7vw,18px);color:rgba(255,255,255,.88)}
   section{padding:84px 0}
   .sec-title{font-family:var(--syne);font-weight:800;font-size:clamp(28px,4.5vw,46px);letter-spacing:-.02em;line-height:1;margin-bottom:12px}
-  .sec-title .dot{color:var(--mg)}
+  .sec-title .dot{color:var(--accent-txt)}
   .sec-sub{color:var(--grey);font-size:16px;max-width:620px;margin-bottom:42px}
   .benefits{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
   .benefit{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px}
@@ -62,10 +62,10 @@
   .how{background:var(--paper2)}
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:44px}
   .step{background:#fff;border-radius:14px;padding:30px;border:1px solid var(--line)}
-  .step .num{font-family:var(--syne);font-weight:800;font-size:34px;color:var(--mg);line-height:1;margin-bottom:14px}
+  .step .num{font-family:var(--syne);font-weight:800;font-size:34px;color:var(--accent-txt);line-height:1;margin-bottom:14px}
   .step h3{font-family:var(--syne);font-weight:700;font-size:18px;margin-bottom:8px}
   .step p{color:var(--grey);font-size:15px}
-  .ctaband{background:var(--prune);color:#fff;border-radius:18px;padding:44px;text-align:center}
+  .ctaband{background:var(--prune-bg);color:#fff;border-radius:18px;padding:44px;text-align:center}
   .ctaband h2{font-family:var(--syne);font-weight:800;font-size:clamp(26px,3.5vw,40px);letter-spacing:-.02em}
   .ctaband h2 em{font-family:var(--serif);font-style:italic;font-weight:400;color:#f3b9e2}
   .ctaband p{color:rgba(255,255,255,.8);margin:14px auto 26px;max-width:460px}
@@ -75,7 +75,7 @@
   details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 22px;margin-bottom:12px}
   summary{font-family:var(--syne);font-weight:700;font-size:16px;padding:18px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
   summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";color:var(--mg);font-size:22px;font-weight:400}
+  summary::after{content:"+";color:var(--accent-txt);font-size:22px;font-weight:400}
   details[open] summary::after{content:"-"}
   details p{color:var(--grey);font-size:15px;padding:0 0 20px}
   footer{background:var(--ink);color:#fff;padding:70px 0 32px}
@@ -164,7 +164,7 @@
     <div class="rv" style="max-width:900px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 44px rgba(45,26,40,.08)">
       <iframe id="haWidget" title="Formulaire d&apos;adhésion HelloAsso" allow="payment 'self' https://paymenthub.helloassopay.com https://helloasso.com" allowtransparency="true" scrolling="auto" loading="lazy" src="https://www.helloasso.com/associations/maison-des-lyceens-mld-du-lycee-viollet-le-duc/adhesions/adhesions-mdl-2026-2027/widget" style="width:100%;height:750px;border:none;display:block" onload="window.addEventListener('message',function(e){var dh=e.data&&e.data.height;var w=document.getElementById('haWidget');if(w&&dh&&dh>parseFloat(w.height||0))w.height=dh+'px'})"></iframe>
     </div>
-    <p class="rv" style="text-align:center;margin-top:14px;color:var(--grey);font-size:14px">Le formulaire ne s&apos;affiche pas ? <a href="https://www.helloasso.com/associations/maison-des-lyceens-mld-du-lycee-viollet-le-duc/adhesions/adhesions-mdl-2026-2027" target="_blank" rel="noopener" class="hello" style="color:var(--mg);font-weight:700">Ouvre-le sur HelloAsso &#8599;</a></p>
+    <p class="rv" style="text-align:center;margin-top:14px;color:var(--grey);font-size:14px">Le formulaire ne s&apos;affiche pas ? <a href="https://www.helloasso.com/associations/maison-des-lyceens-mld-du-lycee-viollet-le-duc/adhesions/adhesions-mdl-2026-2027" target="_blank" rel="noopener" class="hello" style="color:var(--accent-txt);font-weight:700">Ouvre-le sur HelloAsso &#8599;</a></p>
   </div>
 </section>
 
@@ -177,7 +177,7 @@
       <details><summary>Faut-il réadhérer chaque année ?</summary><p>Oui. L'adhésion est valable pour une année scolaire et se renouvelle à chaque rentrée.</p></details>
       <details><summary>Qui peut adhérer ?</summary><p>Tous les élèves volontaires du lycée Viollet-le-Duc.</p></details>
       <details><summary>Comment poser une question ?</summary><p>Écris-nous à contact@mdl-vld.fr, parle à un membre du bureau, ou passe par la vie scolaire.</p></details>
-    </div><p class="mfaq-more" style="margin-top:24px;font-size:14px;color:var(--grey)">Une autre question ? <a href="faq.html" style="color:var(--mg);font-weight:600;text-decoration:none">Voir la FAQ complète</a> ou <a href="contact.html" style="color:var(--mg);font-weight:600;text-decoration:none">nous écrire</a>.</p>
+    </div><p class="mfaq-more" style="margin-top:24px;font-size:14px;color:var(--grey)">Une autre question ? <a href="faq.html" style="color:var(--accent-txt);font-weight:600;text-decoration:none">Voir la FAQ complète</a> ou <a href="contact.html" style="color:var(--accent-txt);font-weight:600;text-decoration:none">nous écrire</a>.</p>
   </div>
 </section>
 
@@ -269,9 +269,9 @@
   @media(max-width:1250px){
     .nav-links.open{position:fixed!important;left:0;right:0;top:70px;z-index:120;border-radius:0 0 18px 18px;box-shadow:0 18px 44px rgba(45,26,40,.22);padding:8px 0 16px!important;max-height:calc(100vh - 70px);overflow:auto}
     .nav-links.open a:not(.cta){margin:0 12px!important;border-radius:0!important;padding:16px 12px!important;font-size:16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);opacity:1;background:transparent!important}
-    .nav-links.open a:not(.cta)::after{content:"\203A";color:var(--mg);font-family:var(--syne);font-weight:800;font-size:19px;opacity:.55;margin-left:12px}
+    .nav-links.open a:not(.cta)::after{content:"\203A";color:var(--accent-txt);font-family:var(--syne);font-weight:800;font-size:19px;opacity:.55;margin-left:12px}
     .nav-links.open a:not(.cta):hover,.nav-links.open a:not(.cta):active{background:var(--paper2)!important;border-radius:12px!important}
-    .nav-links.open a.active{color:var(--mg)}
+    .nav-links.open a.active{color:var(--accent-txt)}
     .nav-links.open a.cta{margin:14px 16px 4px!important;justify-content:center}
     .nav-links.open a[href="admin.html"]{border:1px solid var(--line);border-radius:100px!important;margin:8px 16px 4px!important;padding:14px 16px!important;justify-content:flex-start}
     .nav-links.open a[href="admin.html"]::after{content:none}
@@ -280,12 +280,12 @@
   .crumb{position:static;z-index:auto;backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--paper2,#efe8e3);border-bottom:1px solid var(--line)}
   .crumb .wrap{display:flex;align-items:center;gap:8px;padding:9px 32px;font-size:12.5px;color:var(--grey)}
   .crumb a{color:var(--grey);text-decoration:none}
-  .crumb a:hover{color:var(--mg);text-decoration:underline}
+  .crumb a:hover{color:var(--accent-txt);text-decoration:underline}
   .crumb-sep{opacity:.55}
   .crumb-cur{color:var(--ink);font-weight:600}
   html.dark .crumb{background:#1b1426;border-color:rgba(255,255,255,.1)}
   @media(max-width:560px){.crumb .wrap{padding:8px 18px}}
-  .nav-links a.active{opacity:1;color:var(--mg);font-weight:600}
+  .nav-links a.active{opacity:1;color:var(--accent-txt);font-weight:600}
   html.a11y-dys .a11y-btn,html.a11y-dys .totop{height:50px;width:50px;line-height:normal}
   .foot-col h4{padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.14);display:inline-block}
   @media(max-width:560px){
@@ -322,7 +322,7 @@
   .a11y-opt:first-of-type{border-top:none}
   .a11y-opt button{background:#f3e7ef;border:none;border-radius:100px;padding:6px 13px;font-size:12px;font-weight:700;cursor:pointer;color:#7d0f64;font-family:'Syne',sans-serif;white-space:nowrap}
   .a11y-opt button.on{background:#7d0f64;color:#fff}
-  html.dark{--paper:#141019;--paper2:#1c1524;--line:rgba(255,255,255,.12);--grey:#b3a9b1;--ink:#ece7ea;--prune:#ece7ea}
+  html.dark{--paper:#141019;--paper2:#1c1524;--line:rgba(255,255,255,.12);--grey:#b3a9b1;--ink:#ece7ea;--prune:#ece7ea;--prune-bg:#1b1426;--accent-txt:#f3b9e2}
   html.dark footer{background:#0f0b13!important}
   html.dark .feat,html.dark .ctaband,html.dark .avenir{background:#1b1426!important}
   html.dark .card-tag{color:#241019!important}
