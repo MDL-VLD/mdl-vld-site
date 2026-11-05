@@ -147,7 +147,7 @@
     });
   }
   /* --- titres de bandeau : reduire la taille si un mot ne tient pas sur la largeur (telephone, dyslexie, grand texte) --- */
-  var FIT_SEL='.phero h1,.lhead h1,.ideabox h2';
+  var FIT_SEL='.phero h1,.lhead h1,.ideabox h2,a.mail';
   function wordBroken(el){
     if(el.scrollWidth>el.clientWidth+1)return true;
     var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,re,m,r,rs,i,top;
@@ -165,7 +165,7 @@
     document.querySelectorAll(FIT_SEL).forEach(function(el){
       el.style.removeProperty('font-size');
       if(!el.clientWidth||!wordBroken(el))return;
-      var fs=parseFloat(getComputedStyle(el).fontSize),min=20,guard=0;
+      var fs=parseFloat(getComputedStyle(el).fontSize),min=Math.min(20,Math.round(fs*.72)),guard=0;
       while(fs>min&&guard++<40&&wordBroken(el)){fs-=1;el.style.setProperty('font-size',fs+'px','important')}
     });
   }
