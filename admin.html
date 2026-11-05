@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#7d0f64">
+<title>MDL VLD · Administration</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{--ink:#241019;--prune:#2d1a28;--mg:#7d0f64;--mg2:#63104f;--paper:#f5f3f7;--line:#e7e1ea;--grey:#6b7280;--vert:#16a34a;--rouge:#dc2626;--or:#c9a84c;--syne:'Syne',sans-serif;--body:'DM Sans',sans-serif}
+  body{font-family:var(--body);background:var(--paper);color:var(--ink);font-size:14px;line-height:1.5}
+  a{color:inherit}
+  /* LOGIN */
+  #login{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--prune);padding:20px}
+  .lbox{background:#fff;border-radius:16px;padding:44px;width:100%;max-width:400px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+  .llogo{font-family:var(--syne);font-weight:800;font-size:20px;color:var(--prune)}
+  .lsub{font-size:13px;color:var(--grey);margin:4px 0 28px}
+  .fld{margin-bottom:16px}
+  .fld label{display:block;font-size:12px;font-weight:600;margin-bottom:6px}
+  .inp{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:8px;font-size:14px;font-family:inherit;outline:none}
+  .inp:focus{border-color:var(--mg)}
+  .btn{font-family:var(--syne);font-weight:700;font-size:13px;border:none;border-radius:8px;padding:11px 18px;cursor:pointer;background:var(--mg);color:#fff;transition:background .2s}
+  .btn:hover{background:var(--mg2)}.btn:disabled{opacity:.6;cursor:default}
+  .btn-full{width:100%;padding:13px}
+  .btn-out{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn-out:hover{background:var(--paper)}
+  .btn-vt{background:var(--vert)}.btn-vt:hover{filter:brightness(.92)}
+  .btn-rg{background:#fff;color:var(--rouge);border:1px solid var(--line)}.btn-rg:hover{background:#fef2f2}
+  .btn-sm{padding:6px 12px;font-size:12px}
+  .lerr{color:var(--rouge);font-size:13px;margin-top:10px;min-height:18px}
+  /* LAYOUT */
+  #app{display:none;min-height:100vh}
+  .top{background:var(--prune);height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:30}
+  .top .lg{font-family:var(--syne);font-weight:800;font-size:15px;color:#fff;display:flex;align-items:center;gap:10px}
+  .top .lg a{color:rgba(255,255,255,.5);font-weight:400;font-size:12px;text-decoration:none}.top .lg a:hover{color:#fff}
+  .top .rt{display:flex;align-items:center;gap:12px}
+  .top .usr{font-size:12px;color:rgba(255,255,255,.5)}
+  .top .out{font-family:var(--syne);font-weight:700;font-size:11px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2);padding:6px 12px;border-radius:6px;cursor:pointer;white-space:nowrap;flex-shrink:0}
+  @media(max-width:680px){
+    .top{height:auto;min-height:56px;padding:8px 14px;gap:8px}
+    .top .usr{display:none}
+    .top .lg{font-size:13px;flex-wrap:wrap;gap:4px 8px}
+    .top .lg a{font-size:11px}
+  }
+  .body{display:flex;min-height:calc(100vh - 56px)}
+  .side{width:210px;flex-shrink:0;background:#fff;border-right:1px solid var(--line);padding:14px 0}
+  .side button{width:100%;text-align:left;background:none;border:none;padding:11px 22px;font-family:var(--body);font-size:14px;font-weight:500;color:var(--prune);cursor:pointer;display:flex;align-items:center;gap:10px}
+  .side button:hover{background:var(--paper)}
+  .side-cat{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);font-weight:700;padding:16px 22px 5px}
+  .cb-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .cb-row:last-child{border-bottom:none}
+  .cb-meta{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .cb-tag{display:inline-block;align-self:flex-start;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;font-weight:700;color:var(--prune);background:rgba(140,30,90,.09);padding:2px 8px;border-radius:20px}
+  .cb-ttl{font-weight:600}
+  .cb-when{font-size:12.5px;color:var(--grey)}
+  .cb-acts{display:flex;gap:8px;flex-shrink:0}
+  .cb-del{background:#b42318;color:#fff}
+  @media(max-width:820px){.side-cat{display:none}}
+  .side .nav-ic{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+  .btn-sm svg{vertical-align:-2px}
+  .side button.on{background:#f3e7ef;color:var(--mg);font-weight:600;box-shadow:inset 3px 0 var(--mg)}
+  .side .badge{margin-left:auto;background:var(--mg);color:#fff;font-size:11px;font-weight:700;border-radius:100px;padding:1px 8px}
+  .main{flex:1;padding:30px 34px;overflow:auto}
+  .view{display:none}.view.on{display:block}
+  .vhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;gap:16px;flex-wrap:wrap}
+  .vtitle{font-family:var(--syne);font-weight:800;font-size:24px;letter-spacing:-.01em}
+.vtitle-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.viewlink{font-size:13px;color:var(--mg);text-decoration:none;font-weight:600;white-space:nowrap;border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+.viewlink:hover{background:#f7eef4;text-decoration:none}
+.pv-tag{display:inline-block;background:#f7eef4;color:var(--mg);font-family:var(--syne);font-weight:700;font-size:11px;letter-spacing:.03em;padding:5px 11px;border-radius:100px}
+.art-preview-content{font-size:16px;color:var(--ink);line-height:1.6}
+.art-preview-content h2{font-family:var(--syne);font-weight:700;font-size:22px;margin:22px 0 10px}
+.art-preview-content h3{font-family:var(--syne);font-weight:700;font-size:18px;margin:18px 0 8px}
+.art-preview-content p{margin-bottom:14px}
+.art-preview-content img{max-width:100%;border-radius:10px;margin:12px 0}
+.art-preview-content blockquote{font-family:var(--syne);font-style:italic;border-left:3px solid var(--mg);padding-left:14px;color:var(--prune);margin:16px 0}
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}
+  .stat .n{font-family:var(--syne);font-weight:800;font-size:32px;color:var(--mg)}
+  .stat .l{font-size:13px;color:var(--grey);margin-top:2px}
+  /* table */
+  .tbl{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .row{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:none}
+  .row .grow{flex:1;min-width:0}
+  .row .t{font-weight:600}
+  .row .m{font-size:12px;color:var(--grey);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .row .acts{display:flex;gap:8px;flex-shrink:0}
+  @media(max-width:680px){
+    .row{flex-wrap:wrap}
+    .row .grow{flex:1 1 55%;min-width:120px}
+    .row .t{white-space:normal;word-break:break-word}
+    .row .m{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;word-break:break-word}
+    .row .acts{width:100%;flex-wrap:wrap;justify-content:flex-start;margin-top:6px}
+  }
+  .b{font-size:11px;font-weight:700;padding:3px 9px;border-radius:100px}
+  .b-pub{background:#dcfce7;color:#166534}.b-bro{background:#f3f4f6;color:#6b7280}.b-av{background:#fef9c3;color:#a16207}
+  .thumb{width:52px;height:52px;border-radius:8px;object-fit:cover;flex-shrink:0;background:var(--prune)}
+  .empty{padding:30px;text-align:center;color:var(--grey)}
+  /* form panel */
+  .panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px}
+  .fld .inp,.panel .inp{max-width:640px}
+  .fld,.panel>label.chkrow{max-width:none}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .coll-card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:16px;background:var(--paper2)}
+  .coll-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+  .coll-head b{font-family:var(--syne);font-size:16px}
+  .mp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:10px 0}
+  .mp-item{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px}
+  .mp-item.win{border:2px solid var(--mg)}
+  .mp-item img{width:100%;height:120px;object-fit:contain;background:#fff;border-radius:6px}
+  .mp-item .mp-titre{max-width:none;font-size:13px;padding:7px 10px}
+  .mp-item .acts{display:flex;gap:6px}
+  .mp-add{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+  .mp-add .inp{flex:1;min-width:150px;max-width:none}
+  input[type=file].inp{padding:7px 10px;cursor:pointer;color:var(--grey);font-size:13px}
+  input[type=file].inp::file-selector-button{font-family:var(--syne);font-weight:700;font-size:12px;background:var(--mg);color:#fff;border:none;border-radius:8px;padding:9px 15px;margin-right:12px;cursor:pointer;transition:background .2s}
+  input[type=file].inp::file-selector-button:hover{background:var(--mg2)}
+  .fta{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:8px;font-size:14px;font-family:inherit;outline:none;resize:vertical;min-height:90px}
+  .fta:focus{border-color:var(--mg)}
+  label.flbl{display:block;font-size:12px;font-weight:600;margin-bottom:6px}
+  .chkrow{display:flex;align-items:center;gap:8px;font-size:13px}
+  /* editor */
+  .toolbar{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+  .toggle-hi{background:var(--paper2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-weight:700;font-size:15px}
+  .editor blockquote{font-family:var(--serif,'Fraunces',serif);font-style:italic;font-size:19px;line-height:1.4;color:var(--prune);text-align:center;margin:20px 0;padding:18px 0;border-top:2px solid var(--mg);border-bottom:2px solid var(--mg)}
+  .editor hr{border:none;border-top:1px solid var(--line);margin:22px 0}
+  a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--mg);outline-offset:2px;border-radius:4px}
+  .editor .video-embed{position:relative;width:100%;aspect-ratio:16/9;margin:16px 0;border-radius:10px;overflow:hidden;background:#000}
+  .editor .video-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .tb{font-size:12px;font-weight:600;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+  .tb:hover{background:#ece7f0}
+  .editor{min-height:220px;border:1px solid var(--line);border-radius:8px;padding:14px 16px;outline:none;font-size:15px;line-height:1.6}
+  .editor:focus{border-color:var(--mg)}
+  .editor h2{font-family:var(--syne);font-size:20px;margin:14px 0 8px}
+  .editor h3{font-family:var(--syne);font-size:16px;margin:12px 0 6px}
+  .editor ul,.editor ol{padding-left:24px;margin:8px 0}
+  .editor img{max-width:100%;height:auto;border-radius:8px;margin:10px 0;display:block}
+  .msgbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:12px}
+  .msgbox.unread{border-left:3px solid var(--mg)}
+  .msgbox .mh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+  .msgbox .who{font-weight:700}
+  .msgbox .dt{font-size:12px;color:var(--grey)}
+  .msgbox .txt{white-space:pre-wrap;color:#33232e}
+  /* toast */
+  #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--prune);color:#fff;padding:12px 22px;border-radius:100px;font-size:13px;font-weight:600;opacity:0;transition:.3s;z-index:100;pointer-events:none}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .hint{font-size:12px;color:var(--grey);margin-top:5px}
+  .help{background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:18px;padding:0 16px}
+  .help summary{font-family:var(--syne);font-weight:700;font-size:13px;padding:12px 0;cursor:pointer;color:var(--mg);list-style:none}
+  .help summary::-webkit-details-marker{display:none}
+  .help summary::before{content:"› "}
+  .help ol{margin:0 0 14px 20px;color:var(--grey);font-size:13px;line-height:1.85}
+
+  .pickov{position:fixed;inset:0;z-index:60;background:rgba(20,6,15,.6);display:none;align-items:center;justify-content:center;padding:20px}
+  .pickov.open{display:flex}
+  .pickmodal{background:#fff;border-radius:14px;max-width:640px;width:100%;max-height:82vh;overflow:auto;padding:24px}
+  .pickgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .pickimg{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent}
+  .pickimg:hover{border-color:var(--mg)}
+  @media(max-width:820px){.side{width:64px}.side button span.lbl{display:none}.stats{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.main{padding:22px 16px}}
+  /* dépôt d'image (glisser-déposer) */
+  .dropz{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;border:2px dashed var(--line);border-radius:12px;padding:24px 20px;cursor:pointer;color:var(--grey);transition:border-color .2s,background .2s;margin-bottom:14px}
+  .dropz:hover{border-color:var(--mg)}
+  .dropz.drag{border-color:var(--mg);background:rgba(125,15,100,.06)}
+  .dropz-ic svg{width:30px;height:30px;color:var(--mg)}
+  .dropz b{color:var(--ink)}
+  /* ACCESSIBILITÉ */
+  @font-face{font-family:'OpenDyslexic';font-style:normal;font-weight:400;font-display:swap;src:url('https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5.3.0/files/opendyslexic-latin-400-normal.woff2') format('woff2')}
+  @font-face{font-family:'OpenDyslexic';font-style:normal;font-weight:700;font-display:swap;src:url('https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5.3.0/files/opendyslexic-latin-700-normal.woff2') format('woff2')}
+  html.a11y-dys, html.a11y-dys *{font-family:'OpenDyslexic','DM Sans',sans-serif !important;letter-spacing:normal !important}
+  html.a11y-big{zoom:1.12}
+  html.a11y-big .a11y-btn,html.a11y-big .a11y-panel{zoom:.9}
+  html.a11y-contrast{--grey:#180d13;--line:rgba(45,26,40,.6)}
+  html.a11y-contrast body{color:#120a0f}
+  html.a11y-contrast a:not(.cta):not(.btn):not(.chip):not(.brand){text-decoration:underline}
+  html.dark.a11y-contrast{--grey:#f6f1f4;--line:rgba(255,255,255,.55)}
+  html.dark.a11y-contrast body{color:#fff}
+  html.dark.a11y-contrast a:not(.cta):not(.btn):not(.chip):not(.brand){text-decoration:underline}
+  .a11y-btn{position:fixed;right:18px;bottom:18px;z-index:400;width:48px;height:48px;border-radius:50%;background:var(--mg);color:#fff;border:none;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center}
+  .a11y-btn:hover{background:var(--mg2)}
+  html.a11y-dys .a11y-btn{height:48px;width:48px;line-height:normal}
+  .a11y-panel{position:fixed;right:18px;bottom:76px;z-index:400;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.2);padding:16px 18px;width:252px;display:none}
+  .a11y-panel.open{display:block}
+  .a11y-panel h4{font-family:var(--syne);font-weight:800;font-size:13px;margin:0 0 12px;color:var(--ink)}
+  .a11y-opt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;font-size:14px;color:var(--ink);border-top:1px solid var(--line)}
+  .a11y-opt:first-of-type{border-top:none}
+  .a11y-opt button{background:#f3e7ef;border:none;border-radius:100px;padding:6px 13px;font-size:12px;font-weight:700;cursor:pointer;color:var(--mg);font-family:var(--syne);white-space:nowrap}
+  .a11y-opt button.on{background:var(--mg);color:#fff}
+  /* MODE SOMBRE */
+  html.dark{--paper:#141019;--ink:#ece7ea;--line:rgba(255,255,255,.12);--grey:#b3a9b1;--paper2:#1c1524}
+  html.dark body{background:#141019;color:#ece7ea}
+  html.dark .side{background:#1a1420}
+  html.dark .side button{color:#ece7ea}
+  html.dark .side button:hover{background:#241a2e}
+  html.dark .side button.on{background:#2a1830;color:#f3b9e2}
+  html.dark .stat,html.dark .tbl,html.dark .panel,html.dark .mp-item,html.dark .msgbox,html.dark .help,html.dark .pickmodal{background:#1e1726;border-color:rgba(255,255,255,.1)}
+  html.dark .mp-item img{background:#0f0b13}
+  html.dark .row{border-color:rgba(255,255,255,.1)}
+  html.dark .coll-card,html.dark .toggle-hi{background:#241a2e;border-color:rgba(255,255,255,.1)}
+  html.dark .inp,html.dark .fta,html.dark .editor{background:#1a1420;color:#ece7ea;border-color:rgba(255,255,255,.14)}
+  html.dark .inp::placeholder,html.dark .fta::placeholder{color:#8a808a}
+  html.dark .btn-out{background:#241a2e;color:#ece7ea;border-color:rgba(255,255,255,.14)}
+  html.dark .btn-out:hover{background:#2c2036}
+  html.dark .btn-rg{background:#241a2e;color:#ff9b9b;border-color:rgba(255,255,255,.14)}
+  html.dark .btn-rg:hover{background:#3a1a1a}
+  html.dark .tb{background:#241a2e;border-color:rgba(255,255,255,.14);color:#ece7ea}
+  html.dark .tb:hover{background:#2c2036}
+  html.dark .msgbox .txt{color:#c9c0c7}
+  html.dark .editor blockquote{color:#f3b9e2}
+  html.dark .vtitle,html.dark .coll-head b,html.dark .editor h2,html.dark .editor h3{color:#ece7ea}
+  html.dark .stat .n,html.dark .help summary{color:#f3b9e2}
+  html.dark .cb-tag{color:#f3b9e2;background:rgba(243,185,226,.12)}
+  html.dark input[type=file].inp{color:#b3a9b1}
+  html.dark .b-bro{background:#2a2430;color:#c9c0c7}
+  html.dark .dropz b{color:#ece7ea}
+  html.dark .a11y-panel{background:#1e1726}
+  /* écran de connexion : reste clair même en mode sombre */
+  html.dark #login .lbox{color:#241019}
+  html.dark #login .inp{background:#fff;color:#241019;border-color:#e7e1ea}
+  html.dark #login .inp::placeholder{color:#9a9099}
+  html.dark #login .lsub{color:#6b7280}
+  html.dark #login .fld label{color:#241019}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+  <form class="lbox" id="lform">
+    <div class="llogo">MDL · Administration</div>
+    <div class="lsub">Espace réservé au bureau de la MDL.</div>
+    <div class="fld"><label>Email</label><input class="inp" type="email" id="li-email" placeholder="contact@mdl-vld.fr" autocomplete="username"></div>
+    <div class="fld"><label>Mot de passe</label><input class="inp" type="password" id="li-pwd" placeholder="••••••••" autocomplete="current-password"></div>
+    <button class="btn btn-full" type="submit" id="li-btn">Se connecter</button>
+    <div class="lerr" id="li-err"></div>
+  </form>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="top">
+    <div class="lg">MDL Admin <a href="index.html" target="_blank"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg> voir le site</a></div>
+    <div class="rt"><span class="usr" id="usr"></span><button class="out" id="logout">Déconnexion</button></div>
+  </div>
+  <div class="body">
+    <aside class="side">
+      <button data-nav="dash" class="on"><span class="nav-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span><span class="lbl">Tableau de bord</span></button>
+      <div class="side-cat">Contenu du site</div>
+      <button data-nav="articles"><span class="nav-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="lbl">Articles</span></button>
+      <button data-nav="evenements"><span class="nav-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span class="lbl">Événements</span></button>
+      <button data-nav="agenda"><span class="nav-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><span class="lbl">Agenda</span></button>
+      <button data-nav="galerie"><span class="nav-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span><span class="lbl">Galerie</span></button>
+      <button data-nav="documents"><span class="nav-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h5l2 3h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></span><span class="lbl">Documents</span></button>
+      <button data-nav="partenaires"><span class="nav-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="lbl">Partenaires</span></button>
+      <button data-nav="bureau"><span class="nav-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="10" r="2"/><path d="M14 9h4M14 12.5h4M6 16.5h6"/></svg></span><span class="lbl">Le bureau</span></button>
+      <button data-nav="faq"><span class="nav-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span class="lbl">FAQ</span></button>
+      <button data-nav="infos"><span class="nav-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span class="lbl">Infos générales</span></button>
+      <div class="side-cat">Boutique &amp; concours</div>
+      <button data-nav="merch"><span class="nav-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span><span class="lbl">Merch</span></button>
+      <button data-nav="concours"><span class="nav-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><span class="lbl">Concours logos</span></button>
+      <div class="side-cat">Vie de l'asso</div>
+      <button data-nav="messages"><span class="nav-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span class="lbl">Messages</span><span class="badge" id="nav-msg-badge" style="display:none">0</span></button>
+      <button data-nav="idees"><span class="nav-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1h6c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></span><span class="lbl">Boîte à idées</span><span class="badge" id="nav-idea-badge" style="display:none">0</span></button>
+      <button data-nav="annonce"><span class="nav-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg></span><span class="lbl">Accueil</span></button>
+      <button data-nav="adhesion"><span class="nav-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"/></svg></span><span class="lbl">Adhésion</span></button>
+      <div class="side-cat">Outils &amp; aide</div>
+      <button data-nav="corbeille"><span class="nav-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6M14 11v6"/></svg></span><span class="lbl">Corbeille</span></button>
+      <button data-nav="sauvegarde"><span class="nav-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span><span class="lbl">Sauvegarde</span></button>
+      <button data-nav="aide"><span class="nav-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span class="lbl">Aide</span></button>
+    </aside>
+    <main class="main">
+
+      <!-- DASHBOARD -->
+      <section class="view on" id="v-dash">
+        <div class="vhead"><div class="vtitle">Tableau de bord</div></div>
+        <div class="stats" id="dash-stats"></div>
+      </section>
+
+      <!-- ARTICLES -->
+      <section class="view" id="v-articles">
+        <div class="vhead"><div class="vtitle-row"><div class="vtitle">Articles</div><a class="viewlink" href="actu.html" target="_blank" rel="noopener">Voir la page ↗</a></div><button class="btn" data-act="art-new">+ Nouvel article</button></div>
+        <details class="help"><summary>Comment faire ?</summary><ol><li>Clique sur « + Nouvel article » et lis le petit rappel.</li><li>Mets un titre, puis écris ton texte : gras, italique, titre, liste, lien externe, <b>lien vers une page du site</b> (bouton « Page du site »), image, vidéo, <b>citation</b> (encadrée par deux lignes) et <b>séparateur</b>.</li><li><b>Insérer une vidéo</b> : clique sur « Vidéo » et colle un lien. Pour YouTube, mets d'abord la vidéo en « Non répertorié » (visible seulement via le lien, pas dans les recherches YouTube) puis colle son lien. Pour OneDrive, ouvre la vidéo, clique « Intégrer » et colle le lien proposé. La vidéo se lira directement dans l'article.</li><li>Choisis une image de couverture : un fichier, une image de la galerie, ou une adresse.</li><li>« Publier » pour le mettre en ligne, ou « Enregistrer en brouillon » pour finir plus tard.</li></ol></details>
+        <div id="art-list"></div>
+        <div id="art-editor" style="display:none"></div>
+      </section>
+
+      <!-- ÉVÉNEMENTS -->
+      <section class="view" id="v-evenements">
+        <div class="vhead"><div class="vtitle-row"><div class="vtitle">Événements</div><a class="viewlink" href="evenements.html" target="_blank" rel="noopener">Voir la page ↗</a></div><button class="btn" data-act="evt-new">+ Nouvel événement</button></div>
+        <details class="help"><summary>Comment faire ?</summary><ol><li>« + Nouvel événement » : titre, période (ex. « Octobre »), lieu, description.</li><li>Ajoute une affiche (envoi de fichier ou « Choisir dans la galerie »).</li><li>Dans la liste, le bouton « épingle » met l'événement en avant, et le bouton « maison » l'affiche sur la page d'accueil (3 maximum).</li></ol></details>
+        <div id="evt-list"></div>
+        <div id="evt-editor" style="display:none"></div>
+      </section>
+
+      <section class="view" id="v-agenda">
+        <div class="vhead"><div class="vtitle-row"><div class="vtitle">Agenda</div><a class="viewlink" href="planning.html" target="_blank" rel="noopener">Voir la page ↗</a></div><button class="btn" data-act="ag-new">+ Nouvelle entrée</button></div>
+        <details class="help"><summary>Comment faire ?</summary><ol><li>« + Nouvelle entrée ».</li><li>Choisis un type (ou « Personnalisé… »), une date de début, et une date de fin si ça dure plusieurs jours.</li><li>Enregistre : ça apparaît sur la page Agenda (vue calendrier et vue planning).</li></ol></details>
+        <div id="ag-list"></div><div id="ag-editor" style="display:none"></div>
+      </section>
+
+      <!-- GALERIE -->
+      <section class="view" id="v-galerie">
+        <div class="vhead"><div class="vtitle-row"><div class="vtitle">Galerie</div><a class="viewlink" href="galerie.html" target="_blank" rel="noopener">Voir la page ↗</a></div><button class="btn" data-act="pho-new">+ Photo ou vidéo</button></div>
+        <details class="help"><summary>Comment faire ?</summary><ol><li>« + Photo ou vidéo ». Le <b>titre est obligatoire</b> ; l'image et les tags sont facultatifs.</li><li><b>Photo</b> : choisis un fichier (compressé automatiquement) ou colle une adresse d'image.</li><li><b>Vidéo</b> : laisse l'image de côté et colle un <b>lien vidéo</b>. YouTube (mets « Non répertorié » s'il y a des visages, « Public » sinon) ou OneDrive (option « Intégrer »). Elle se lira au clic dans la galerie.</li><li>Bouton « Public / Privé » : Privé = gardée dans la réserve (utilisable pour les articles) mais cachée de la galerie publique.</li></ol></details>
+        <div id="pho-list"></div>
+        <div id="pho-editor" style="display:none"></div>
+      </section>
+
+      <section class="view" id="v-documents">
+        <div class="vhead"><div class="vtitle-row"><div class="vtitle">Documents &amp; liens</div><a class="viewlink" href="documents.html" target="_blank" rel="noopener">Voir la page ↗</a></div><button class="btn" data-act="doc-new">+ Nouveau</button></div>
+        <details class="help"><summary>Comment faire ?</summary><ol><li>« + Nouveau », puis choisis le <b>type</b> : un <b>Document</b> (fichier PDF, dossier OneDrive…) ou un <b>Lien</b> (site, Notion, Drive…). L'icône s'adapte automatiquement. Le fichier n'est pas hébergé sur le site : dépose-le d'abord sur OneDrive ou Drive, puis colle ici son <b>lien de partage</b>.</li><li>Titre, catégorie (même nom = même section, ex. « Statuts &amp; règlement », « Liens utiles »), et l'adresse.</li><li>Écris une nouvelle catégorie pour créer une nouvelle section automatiquement. Tout apparaît sur la page « Documents ».</li></ol></details>
+        <div id="doc-list"></div><div id="doc-editor" style="display:none"></div>
+      </section>
+
+      <section class="view" id="v-infos">
+        <div class="vhead"><div class="vtitle">Informations générales</div><button class="btn" data-act="infos-save">Enregistrer</button></div>
+        <details class="help"><summary>Comment faire ?</summary><ol><li>Ces informations alimentent tout le site : pied de page, mentions légales, prix d'adhésion, réseaux sociaux.</li><li>Modifie puis « Enregistrer ». Laisse un champ vide pour garder la valeur par défaut (ex. YouTube vide = pas de bouton YouTube).</li></ol></details>
+        <div class="panel">
+          <div class="grid2"><div class="fld"><label class="flbl">Directeur de la publication</label><input class="inp" id="i-dirpub" placeholder="Nom Prénom"></div><div class="fld"><label class="flbl">Année d'exercice</label><input class="inp" id="i-dirannee" placeholder="2025-2026"></div></div>
+          <div class="grid2"><div class="fld"><label class="flbl">Président·e</label><input class="inp" id="i-president" placeholder="Nom Prénom"></div><div class="fld"><label class="flbl">Prix d'adhésion (€)</label><input class="inp" id="i-prix" placeholder="5"></div></div>
+          <div class="fld"><label class="flbl">Email de contact</label><input class="inp" id="i-email" placeholder="contact@mdl-vld.fr"></div>
+          <div class="grid2"><div class="fld"><label class="flbl">Instagram (lien)</label><input class="inp" id="i-insta" placeholder="https://www.instagram.com/…"></div><div class="fld"><label class="flbl">TikTok (lien)</label><input class="inp" id="i-tiktok" placeholder="https://www.tiktok.com/@…"></div></div>
+          <div class="grid2"><div class="fld"><label class="flbl">YouTube (lien)</label><input class="inp" id="i-youtube" placeholder="https://www.youtube.com/@…  (vide = pas de bouton)"></div><div class="fld"><label class="flbl">Gestionnaire technique du site</label><input class="inp" id="i-credit" placeholder="Ewan Foucaud"></div></div>
+          <div class="fld"><label class="flbl">Lien du site du lycée</label><input class="inp" id="i-lycee" placeholder="https://…"></div>
+          <div class="fld" style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px"><label class="flbl" style="font-weight:800">Page d'accueil (grand titre)</label><div class="hint">Laisse vide pour garder le titre par défaut du site.</div></div>
+          <div class="grid2"><div class="fld"><label class="flbl">Titre : texte</label><input class="inp" id="i-herotitre" placeholder="Faites vivre votre"></div><div class="fld"><label class="flbl">Titre : mot en italique (fin)</label><input class="inp" id="i-heroaccent" placeholder="lycée"></div></div>
+          <div class="fld"><label class="flbl">Sous-titre d'accueil</label><input class="inp" id="i-herosub" placeholder="Événements, projets et vie du lycée…"></div>
+        </div>
+      </section>
+
+      <section class="view" id="v-faq">
+        <div class="vhead"><div class="vtitle-row"><div class="vtitle">FAQ</div><a class="viewlink" href="faq.html" target="_blank" rel="noopener">Voir la page ↗</a></div><button class="btn" data-act="faq-new">+ Nouvelle question</button></div>
+        <details class="help"><summary>Comment faire ?</summary><ol><li>« + Nouvelle question » : écris la question et la réponse.</li><li>L'ordre définit la position (plus petit = plus haut). Décoche « Affichée » pour masquer une question sans la supprimer.</li><li>Tout apparaît sur la page FAQ du site.</li></ol></details>
+        <div id="faq-list-adm"></div><div id="faq-editor" style="display:none"></div>
+      </section>
+
+      <section class="view" id="v-partenaires">
+        <div class="vhead"><div class="vtitle-row"><div class="vtitle">Partenaires</div><a class="viewlink" href="partenaires.html" target="_blank" rel="noopener">Voir la page ↗</a></div><button class="btn" data-act="par-new">+ Nouveau partenaire</button></div>
+        <details class="help"><summary>Comment faire ?</summary><ol><li>« + Nouveau partenaire ».</li><li>Nom, description, catégorie, lien (Instagram, site…), et un logo (facultatif).</li><li>Un lien Instagram s'affiche automatiquement avec le logo Instagram.</li></ol></details>
+        <div id="par-list"></div><div id="par-editor" style="display:none"></div>
+      </section>
+
+      <section class="view" id="v-bureau">
+        <div class="vhead"><div class="vtitle-row"><div class="vtitle">Le bureau</div><a class="viewlink" href="bureau.html" target="_blank" rel="noopener">Voir la page ↗</a></div><button class="btn" data-act="bur-new">+ Nouveau membre</button></div>
+        <details class="help"><summary>Comment faire ?</summary><ol><li>« + Nouveau membre ».</li><li>Année (ex. 2025-2026), groupe (Bureau, Conseil d'administration…), rôle (Président·e, Trésorier·e…), nom.</li><li>Statut (élève, professeur…) et classe si tu veux. Une photo est facultative : sans photo, les initiales s'affichent.</li><li>L'ordre range les membres dans un groupe (0 en premier). La page affiche un sélecteur par année automatiquement.</li></ol></details>
+        <div id="bur-list"></div><div id="bur-editor" style="display:none"></div>
+      </section>
+
+      <!-- MESSAGES -->
+      <section class="view" id="v-messages">
+        <div class="vhead"><div class="vtitle">Messages reçus</div></div>
+        <div class="notice-box" style="background:#f7eef4;border:1px solid #e6d4e2;border-left:3px solid var(--mg,#7d0f64);border-radius:10px;padding:14px 16px;margin-bottom:14px;font-size:14px;line-height:1.55;color:#3a2233">
+          <b>Le plus important : répondez par mail, pas ici.</b><br>
+          Chaque message du formulaire arrive aussi <b>par mail</b> dans la boîte du bureau (contact@mdl-vld.fr). Pour répondre à la personne, ouvrez ce mail et cliquez sur <b>Répondre</b> dans votre messagerie : la réponse part directement vers son adresse. Cette page sert seulement à <b>consulter et archiver</b> les messages ; on ne peut pas répondre depuis le site.
+        </div>
+        <details class="help"><summary>Comment faire ?</summary><ol><li>Un visiteur remplit le formulaire de contact : le message s'affiche ici <b>et</b> le bureau reçoit un mail avec tout le contenu.</li><li>Pour répondre : ouvrez le mail et cliquez sur <b>Répondre</b> dans votre messagerie (Gmail, Outlook…). La réponse part vers l'adresse du visiteur, jamais depuis le site.</li><li>Ici, marquez « lu » quand c'est traité, ou mettez à la corbeille. C'est un simple historique.</li></ol></details>
+        <div id="msg-list"></div>
+      </section>
+
+      <!-- PARAMÈTRES -->
+            <section class="view" id="v-annonce">
+        <div class="vhead"><div class="vtitle-row"><div class="vtitle">Accueil (bandeau, compte à rebours, chiffres)</div><a class="viewlink" href="index.html" target="_blank" rel="noopener">Voir l'accueil ↗</a></div></div>
+        <div class="panel">
+          <details class="help"><summary>Comment faire ?</summary><ol><li>Coche « Afficher l'annonce ».</li><li>Écris un petit titre, un texte court, et un lien (billetterie ou site).</li><li>Enregistre : le bandeau apparaît en haut de la page d'accueil.</li></ol></details>
+        <p class="hint" style="margin-bottom:16px">Une bannière en haut de la page d'accueil (ex : prochain événement). Garde une phrase courte.</p>
+          <label class="chkrow" style="margin-bottom:14px"><input type="checkbox" id="an-active"> Afficher l'annonce sur l'accueil</label>
+          <div class="grid2"><div class="fld"><label class="flbl">Petit titre</label><input class="inp" id="an-titre" placeholder="Prochain événement"></div>
+          <div class="fld"><label class="flbl">Label du bouton</label><input class="inp" id="an-label" placeholder="En savoir plus"></div></div>
+          <div class="fld"><label class="flbl">Texte de l'annonce</label><input class="inp" id="an-texte" placeholder="Bal des Terminales · 3 juillet · réservez vite !"></div>
+          <div class="fld"><label class="flbl">Lien du bouton (billetterie, site…)</label><input class="inp" id="an-lien" placeholder="https://…"></div>
+          <button class="btn" data-act="annonce-save">Enregistrer l'annonce</button>
+        </div>
+        <div class="panel" style="margin-top:18px">
+          <h3 style="font-family:var(--syne);font-size:17px;margin-bottom:6px">Compte à rebours (accueil)</h3>
+          <p class="hint" style="margin-bottom:14px">Affiche un décompte sur la page d'accueil jusqu'à une date (prochain événement, bal…).</p>
+          <label class="chkrow" style="margin-bottom:14px"><input type="checkbox" id="cd-actif"> Afficher le compte à rebours sur l'accueil</label>
+          <div class="grid2"><div class="fld"><label class="flbl">Titre / événement</label><input class="inp" id="cd-label" placeholder="Bal des Terminales"></div>
+          <div class="fld"><label class="flbl">Date et heure</label><input class="inp" type="datetime-local" id="cd-date"></div></div>
+          <div class="grid2"><div class="fld"><label class="flbl">Lien (billetterie, infos… facultatif)</label><input class="inp" id="cd-lien" placeholder="https://…"></div>
+          <div class="fld"><label class="flbl">Texte du bouton</label><input class="inp" id="cd-btnlabel" placeholder="Réserver, En savoir plus…"></div></div>
+          <button class="btn" data-act="countdown-save">Enregistrer le compte à rebours</button>
+        </div>
+        <div class="panel" style="margin-top:18px">
+          <h3 style="font-family:var(--syne);font-size:17px;margin-bottom:6px">Chiffres clés de l'accueil</h3>
+          <p class="hint" style="margin-bottom:14px">Les 3 chiffres animés en haut de la page d'accueil. Préfixe (ex. « ≈ ») et suffixe (ex. « % ») facultatifs.</p>
+          <div class="fld"><label class="flbl">Chiffre 1</label><div style="display:flex;gap:8px;flex-wrap:wrap"><input class="inp" id="st1-pre" placeholder="Préfixe" style="max-width:90px"><input class="inp" id="st1-num" placeholder="Nombre" style="max-width:110px"><input class="inp" id="st1-suf" placeholder="Suffixe" style="max-width:90px"><input class="inp" id="st1-lbl" placeholder="Libellé" style="flex:1;min-width:160px"></div></div>
+          <div class="fld"><label class="flbl">Chiffre 2</label><div style="display:flex;gap:8px;flex-wrap:wrap"><input class="inp" id="st2-pre" placeholder="Préfixe" style="max-width:90px"><input class="inp" id="st2-num" placeholder="Nombre" style="max-width:110px"><input class="inp" id="st2-suf" placeholder="Suffixe" style="max-width:90px"><input class="inp" id="st2-lbl" placeholder="Libellé" style="flex:1;min-width:160px"></div></div>
+          <div class="fld"><label class="flbl">Chiffre 3</label><div style="display:flex;gap:8px;flex-wrap:wrap"><input class="inp" id="st3-pre" placeholder="Préfixe" style="max-width:90px"><input class="inp" id="st3-num" placeholder="Nombre" style="max-width:110px"><input class="inp" id="st3-suf" placeholder="Suffixe" style="max-width:90px"><input class="inp" id="st3-lbl" placeholder="Libellé" style="flex:1;min-width:160px"></div></div>
+          <button class="btn" data-act="stats-save">Enregistrer les chiffres</button>
+        </div>
+      </section>
+
+      <section class="view" id="v-idees">
+        <div class="vhead"><div class="vtitle-row"><div class="vtitle">Boîte à idées</div><a class="viewlink" href="evenements.html" target="_blank" rel="noopener">Voir le formulaire ↗</a></div></div>
+        <details class="help"><summary>Comment ça marche ?</summary><ol><li>Les élèves proposent des idées d'événements depuis la page <b>Événements</b> (formulaire « Une idée d'événement ? »).</li><li>Chaque idée arrive ici. Marque-la « vue » quand tu l'as lue, ou supprime-la.</li><li>Le prénom est facultatif : certaines idées peuvent être anonymes.</li></ol></details>
+        <div id="idea-list"></div>
+      </section>
+
+      <section class="view" id="v-adhesion">
+        <div class="vhead"><div class="vtitle-row"><div class="vtitle">Adhésion</div><a class="viewlink" href="adherer.html" target="_blank" rel="noopener">Voir la page ↗</a></div></div>
+        <div class="panel">
+          <details class="help"><summary>Comment faire ?</summary><ol><li>Colle le lien du formulaire HelloAsso de l'année.</li><li>Indique l'année affichée (ex. 2026-2027).</li><li>Enregistre : le lien et l'année se mettent à jour partout sur le site.</li></ol></details>
+        <h3 style="font-family:var(--syne);margin-bottom:16px">Formulaire HelloAsso</h3>
+          <div class="fld"><label class="flbl">Lien du formulaire HelloAsso</label><input class="inp" id="p-hello" placeholder="https://www.helloasso.com/associations/..."><div class="hint">Colle l'adresse de ton formulaire d'adhésion HelloAsso.</div></div>
+          <div class="fld"><label class="flbl">Année d'adhésion affichée (mise à jour sur tout le site)</label><input class="inp" id="p-annee" placeholder="2026-2027"></div>
+          <button class="btn" data-act="params-save">Enregistrer</button>
+        </div>
+      </section>
+
+      <section class="view" id="v-merch">
+        <div class="vhead"><div class="vtitle-row"><div class="vtitle">Merch</div><a class="viewlink" href="merch.html" target="_blank" rel="noopener">Voir la page ↗</a></div></div>
+        <div class="panel">
+          <details class="help"><summary>Comment faire ?</summary><ol><li>Coche « Activer la page Merch » pour la rendre visible sur le site.</li><li>Crée une ou plusieurs <b>collections</b> ci-dessous (ex. « Collection 2025-2026 »). Le bouton à droite de chaque collection l'affiche ou la masque sur le site.</li><li>Dans « Galerie », ajoute tes modèles avec la catégorie <b>« Merch »</b> et choisis leur <b>collection</b>.</li><li>Mets le lien de ta boutique (SumUp…) : il apparaît en gros bouton en bas de la page.</li></ol></details>
+        <p class="hint" style="margin-bottom:16px">Tout se gère ici : crée des collections, règle leurs couleurs, et ajoute directement les modèles (photos) dans chaque collection.</p>
+          <label class="chkrow toggle-hi" style="margin-bottom:16px"><input type="checkbox" id="m-actif"> Afficher la boutique Merch sur le site</label>
+          <div class="fld"><label class="flbl">Collections</label>
+            <div class="hint" style="margin-bottom:8px">Crée tes collections et choisis lesquelles afficher (« Affichée ») ou cacher (« Masquée »). Ajoute au moins 1 modèle par collection.</div>
+            <div id="coll-list"></div>
+            <div style="display:flex;gap:8px;margin-top:8px"><input class="inp" id="coll-new" placeholder="Nom d'une nouvelle collection" style="flex:1"><button class="btn" data-act="col-add">Ajouter</button></div>
+          </div>
+          <div class="fld"><label class="flbl">Texte d'intro</label><input class="inp" id="m-intro"></div>
+          <div class="fld"><label class="flbl">Lien de la boutique (SumUp…)</label><input class="inp" id="m-url" placeholder="https://…"></div>
+          <button class="btn" data-act="merch-save">Enregistrer</button>
+        </div>
+      </section>
+
+      <!-- CONCOURS LOGOS -->
+      <section class="view" id="v-concours">
+        <div class="vhead"><div class="vtitle-row"><div class="vtitle">Concours de logos</div><a class="viewlink" href="concours-logos.html" target="_blank" rel="noopener">Voir la page ↗</a></div></div>
+        <div class="panel">
+          <details class="help"><summary>Comment faire ?</summary><ol><li>Coche « Afficher la page » pour la rendre visible sur le site.</li><li>Crée une <b>année</b> de concours (ex. « 2025-2026 »).</li><li>Ajoute les <b>logos</b> de cette année (image + nom si tu veux).</li><li>Clique <b>« Vainqueur »</b> sur le logo gagnant de l'année : il sera mis en avant.</li></ol></details>
+          <label class="chkrow toggle-hi" style="margin-bottom:16px"><input type="checkbox" id="cc-actif"> Afficher la page Concours de logos sur le site</label>
+          <div class="fld"><label class="flbl">Texte d'intro</label><input class="inp" id="cc-intro" placeholder="Découvrez les logos proposés cette année…"></div>
+          <button class="btn" data-act="concours-save">Enregistrer</button>
+          <hr style="margin:22px 0;border:none;border-top:1px solid var(--line)">
+          <div class="fld"><label class="flbl">Années de concours</label>
+            <div class="hint" style="margin-bottom:8px">Chaque année a ses logos et son vainqueur.</div>
+            <div style="display:flex;gap:8px"><input class="inp" id="cc-year-new" placeholder="Nouvelle année (ex. 2025-2026)" style="flex:1"><button class="btn" data-act="cc-year-add">Ajouter l'année</button></div>
+          </div>
+          <div id="cc-list" style="margin-top:18px"></div>
+        </div>
+      </section>
+
+      <!-- AIDE -->
+      <section class="view" id="v-aide">
+        <div class="vhead"><div class="vtitle">Aide</div></div>
+        <div class="panel">
+          <h3 style="font-family:var(--syne);font-size:17px;margin-bottom:8px">Comment le site est organisé</h3>
+          <p style="color:var(--grey);margin-bottom:8px">Chaque section de ce panneau gère une partie du site, et tout apparaît tout de suite en ligne :</p>
+          <ul style="margin:0 0 14px 18px;color:var(--grey);line-height:1.9">
+            <li><b>Articles</b> : les actualités. Titre, texte (gras, titres, listes, citations, images, vidéos, lien externe ou vers une page du site), couverture, extrait (généré automatiquement si tu le laisses vide), tags, auteur et date de publication. Tu peux <b>épingler « à la une »</b>, <b>dupliquer</b> et <b>prévisualiser</b> (bouton Aperçu) avant de publier.</li>
+            <li><b>Événements</b> : les temps forts. Affiche (+ texte alternatif), tags, statut, <b>épinglage</b>, <b>affichage sur l'accueil</b> (3 max), <b>date exacte</b> (active le bouton « Ajouter à mon calendrier ») et <b>album</b> (les photos rattachées à l'événement).</li>
+            <li><b>Agenda</b> : toutes les dates. Les visiteurs peuvent <b>exporter l'agenda (.ics)</b> pour l'ajouter à leur calendrier.</li>
+            <li><b>Galerie</b> : la sélection de photos publiques et les liens d'albums OneDrive. Chaque photo peut être <b>rattachée à un événement</b> (elle apparaît alors dans son album) et avoir un <b>texte alternatif</b>. Astuce : range les affiches dans la catégorie « Affiches », elles auront leur propre onglet.</li>
+            <li><b>Documents &amp; liens</b> : fichiers et liens externes, rangés par catégorie.</li>
+            <li><b>Partenaires</b> : les clubs et associations partenaires (logo + texte alternatif).</li>
+            <li><b>Merch</b> : les collections, leurs couleurs et leurs modèles.</li>
+            <li><b>Concours logos</b> : les logos par année et le vainqueur de chaque année.</li>
+            <li><b>Messages</b> : les messages reçus via le formulaire de contact. Ils s'affichent ici <b>et</b> arrivent <b>par mail</b> dans la boîte du bureau. On répond toujours <b>par mail</b>, jamais depuis le site (cette page est un historique).</li>
+            <li><b>Annonce</b> : la bannière « à la une », le <b>compte à rebours</b> de l'accueil et les <b>chiffres clés</b> de l'accueil.</li>
+            <li><b>Adhésion</b> : le lien HelloAsso et l'année affichée partout.</li>
+            <li><b>Sauvegarde</b> : télécharge une copie de tout le contenu. À faire régulièrement, surtout avant une grosse modification.</li>
+            <li><b>Corbeille</b> : tout ce que tu supprimes y reste 7 jours (restaurable), puis s'efface tout seul. Un élément en corbeille n'apparaît plus sur le site.</li>
+          </ul>
+          <hr style="margin:22px 0;border:none;border-top:1px solid var(--line)">
+          <h3 style="font-family:var(--syne);font-size:17px;margin:0 0 10px">Tutoriels · pas à pas</h3>
+          <details class="help"><summary>Écrire et publier un article</summary><ol style="margin:0 0 0 18px;line-height:1.9"><li>Section <b>Articles</b> → « + Nouvel article ».</li><li>Mets un <b>titre</b>, puis écris ton texte avec la barre d'outils (gras, sous-titres, listes, citation, lien, « Page du site », image, vidéo).</li><li><b>Extrait</b> : laisse vide pour qu'il soit généré automatiquement, ou écris un résumé court.</li><li>Choisis une <b>couverture</b> et son <b>texte alternatif</b> (décris l'image en un mot).</li><li>Renseigne l'<b>auteur</b> et, si besoin, une <b>date de publication</b> précise (vide = date du jour).</li><li>Options : <b>épingler à la une</b> (l'article passe en tête) et <b>afficher l'auteur</b>.</li><li>Clique <b>Aperçu</b> pour voir le rendu, puis <b>Publier</b> (ou « Enregistrer en brouillon »). Le compteur de mots et le temps de lecture s'affichent sous l'éditeur.</li></ol><p style="margin:8px 0 0">Astuce : le bouton <b>Dupliquer</b> (dans la liste) crée une copie en brouillon pour repartir d'un modèle. Un sommaire cliquable apparaît tout seul sur les articles à partir de 3 sous-titres.</p></details>
+          <details class="help"><summary>Faire l'album photo d'un événement</summary><ol style="margin:0 0 0 18px;line-height:1.9"><li>Ajoute tes photos dans <b>Galerie</b> (une par une).</li><li>Dans chaque photo, choisis l'<b>événement</b> à rattacher (menu « Rattacher à un événement »).</li><li>Sur le site, en ouvrant la fiche de l'événement, un <b>Album</b> regroupe automatiquement ces photos.</li></ol></details>
+          <details class="help"><summary>Activer « Ajouter à mon calendrier » sur un événement</summary><ol style="margin:0 0 0 18px;line-height:1.9"><li>Section <b>Événements</b> → modifie l'événement.</li><li>Renseigne la <b>Date exacte</b>.</li><li>Un bouton « ↓ Ajouter à mon calendrier » apparaît alors sur sa fiche (public) : chacun peut l'ajouter à Google/Apple/Outlook.</li></ol></details>
+          <details class="help"><summary>Régler le compte à rebours de l'accueil</summary><ol style="margin:0 0 0 18px;line-height:1.9"><li>Section <b>Annonce</b> → bloc « Compte à rebours ».</li><li>Coche « Afficher », mets un <b>titre</b> (ex. « Bal des Terminales »), une <b>date et heure</b>, et si tu veux un <b>lien</b> + le <b>texte du bouton</b>.</li><li>Enregistre : le décompte s'affiche en direct sur l'accueil et disparaît tout seul une fois la date passée.</li></ol></details>
+          <details class="help"><summary>Modifier les chiffres clés de l'accueil</summary><ol style="margin:0 0 0 18px;line-height:1.9"><li>Section <b>Annonce</b> → bloc « Chiffres clés de l'accueil ».</li><li>Pour chacun des 3 chiffres : préfixe (ex. « ≈ »), nombre, suffixe (ex. « % ») et libellé.</li><li>Enregistre : les chiffres animés en haut de l'accueil se mettent à jour.</li></ol></details>
+          <details class="help"><summary>Bien remplir le texte alternatif (accessibilité)</summary><p style="margin:0">Le <b>texte alternatif</b> décrit une image pour les personnes malvoyantes (et aide le référencement). Il est proposé pour les couvertures d'articles, les photos de galerie, les affiches d'événements et les logos de partenaires. Décris simplement ce qu'on voit (« Élèves au stand Octobre Rose »). Si tu laisses vide, le titre est utilisé par défaut.</p></details>
+          <details class="help"><summary>La recherche du site</summary><p style="margin:0">Sur le site public, l'<b>icône loupe</b> (en haut à droite du menu) ou le raccourci <b>Ctrl/Cmd + K</b> ouvrent une recherche dans les articles, les événements et les pages. Rien à gérer côté admin, ça se met à jour tout seul.</p></details>
+          <details class="help"><summary>Recevoir et répondre aux messages du formulaire</summary><ol style="margin:0 0 0 18px;line-height:1.9"><li>Un visiteur remplit le <b>formulaire de contact</b> du site (email obligatoire ; prénom, nom, classe, téléphone et sujet facultatifs).</li><li>Aussitôt, deux choses se passent : le message s'affiche dans la section <b>Messages</b> de l'admin, <b>et</b> un mail contenant tout le contenu arrive dans la boîte du bureau (<b>contact@mdl-vld.fr</b>).</li><li>Pour <b>répondre</b> : ouvrez ce mail et cliquez sur <b>Répondre</b> dans votre messagerie (Gmail, Outlook…). Votre réponse part <b>directement vers l'adresse du visiteur</b> (c'est réglé automatiquement).</li><li>On ne répond <b>jamais depuis le site</b> : la section Messages sert seulement à consulter et archiver. Marquez « lu » quand c'est traité, ou mettez à la corbeille.</li></ol><p style="margin:8px 0 0">Bon à savoir : si le bureau ne reçoit plus les mails, vérifiez d'abord le dossier <b>Spam</b>, puis prévenez Ewan (c'est un réglage technique).</p></details>
+          <h3 style="font-family:var(--syne);font-size:17px;margin:18px 0 8px">Besoin d'aide ?</h3>
+          <p style="color:var(--grey)">Pour le <b>contenu</b> : un membre référent du bureau. Pour la <b>technique ou la structure</b> du site (code, mise en page, bug, nouvelle fonctionnalité) : contacte <b>Ewan Foucaud</b> à <a href="mailto:ewan.foucaud@ik.me">ewan.foucaud@ik.me</a>. Merci de ne pas modifier le code toi-même, pour ne rien casser.</p>
+          <p style="color:var(--grey);margin-top:12px"><b>Accessibilité.</b> Le bouton en bas à droite (police dyslexie, texte agrandi, contraste, mode sombre) fonctionne aussi dans cet espace admin. Tes préférences sont conservées et partagées avec le site public.</p>
+          <p style="color:var(--grey);margin-top:8px"><b>Pages légales.</b> Les mentions légales, la confidentialité et les conditions (CGU et CGV) sont des pages fixes du site, gérées dans le code. Pour toute modification, écris à Ewan.</p>
+          <details class="help" style="margin-top:14px"><summary>Photos et vidéos : où les mettre ?</summary><p style="margin-bottom:8px"><b>Photos.</b> Le site n'héberge qu'une <b>sélection</b> de photos (les plus belles, sans visage reconnaissable ou avec accord). Pour la galerie, tu les ajoutes dans <b>Galerie</b> ; pour le merch, dans <b>Merch</b> (chaque collection). Le site les compresse tout seul. Les <b>albums complets</b> (des centaines de photos) restent sur OneDrive : dans Galerie, colle le <b>lien de l'album</b>. On ne met jamais des centaines de photos sur le site.</p><p style="margin-bottom:8px"><b>Vidéos.</b> Elles ne se mettent <b>jamais</b> directement sur le site (trop lourd). Pour qu'une vidéo se lise sur le site, colle un lien soit dans un <b>article</b> (bouton « Vidéo » de l'éditeur), soit dans la <b>galerie</b> (champ « Lien vidéo » en ajoutant un élément) :</p><ul style="margin:0 0 8px 18px;line-height:1.8"><li><b>YouTube</b> (conseillé) : mets la vidéo sur YouTube, puis colle son lien. Choisis <b>« Non répertorié »</b> s'il y a des visages, ou <b>« Public »</b> pour un projet officiel dont on a les droits.</li><li><b>OneDrive</b> : ouvre la vidéo, clique <b>« Intégrer »</b>, copie le lien proposé, puis colle-le.</li></ul><p style="margin:0"><b>Important :</b> un lien collé comme simple texte ne devient pas un lecteur. Passe par le bouton <b>« Vidéo »</b>.</p></details>
+          <hr style="margin:22px 0;border:none;border-top:1px solid var(--line)">
+          <h3 style="font-family:var(--syne);font-size:17px;margin-bottom:6px">Outils de la MDL (accès rapide)</h3>
+          <p class="hint" style="margin-bottom:12px">Colle ici les adresses des outils du bureau. Elles restent privées (visibles seulement dans cet espace admin).</p>
+          <div id="outils-links" style="margin-bottom:16px"></div>
+          <div class="grid2">
+            <div class="fld"><label class="flbl">Notion</label><input class="inp" id="ol-notion" placeholder="https://…"></div>
+            <div class="fld"><label class="flbl">OneDrive</label><input class="inp" id="ol-onedrive" placeholder="https://…"></div>
+            <div class="fld"><label class="flbl">Cloudflare</label><input class="inp" id="ol-cloudflare" placeholder="https://…"></div>
+            <div class="fld"><label class="flbl">Supabase</label><input class="inp" id="ol-supabase" placeholder="https://…"></div>
+            <div class="fld"><label class="flbl">ProtonPass</label><input class="inp" id="ol-protonpass" placeholder="https://…"></div>
+            <div class="fld"><label class="flbl">GitHub</label><input class="inp" id="ol-github" placeholder="https://…"></div>
+          </div>
+          <button class="btn" data-act="aide-save" style="margin-top:8px">Enregistrer les liens</button>
+        </div>
+      </section>
+
+      <!-- SAUVEGARDE -->
+      <section class="view" id="v-sauvegarde">
+        <div class="vhead"><div class="vtitle">Sauvegarde</div></div>
+        <div class="panel">
+          <div style="background:#f7eef4;border-left:3px solid var(--mg);border-radius:8px;padding:14px 16px;margin-bottom:16px">
+            <b style="font-family:var(--syne)">Prends l'habitude de sauvegarder</b>
+            <p style="color:var(--grey);margin:6px 0 0">Télécharge une sauvegarde <b>régulièrement</b> (par exemple une fois par mois) et surtout <b>avant une grosse modification</b>. Range le fichier en lieu sûr (OneDrive, Drive…) : en cas de souci, il permet de tout retrouver.</p>
+          </div>
+          <p class="hint" style="margin-bottom:12px">La sauvegarde réunit tout le contenu du site (articles, événements, agenda, galerie, documents, partenaires, messages, réglages) dans un seul fichier.</p>
+          <button class="btn btn-out btn-sm" data-act="backup-dl">Télécharger une sauvegarde (.json)</button>
+        </div>
+      </section>
+
+      <!-- CORBEILLE -->
+      <section class="view" id="v-corbeille">
+        <div class="vhead"><div class="vtitle">Corbeille</div></div>
+        <div id="cb-list"></div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="pickov" id="imgpick"><div class="pickmodal"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><b style="font-family:var(--syne)">Choisir une image</b><button class="btn btn-out btn-sm" data-act="pick-close">Fermer</button></div><div class="pick-body"></div></div></div>
+<div class="pickov" id="pagepick"><div class="pickmodal" style="max-width:520px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><b style="font-family:var(--syne)">Lier une page du site</b><button class="btn btn-out btn-sm" data-act="pagepick-close">Fermer</button></div><div class="pick-body"></div></div></div>
+<div class="pickov" id="rules"><div class="pickmodal" style="max-width:520px"><h3 style="font-family:var(--syne);font-size:19px;margin-bottom:12px;display:flex;align-items:center;gap:8px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg> Avant de publier un article</h3><p style="color:var(--grey);margin-bottom:10px">Cet article sera visible <b>publiquement</b> sur le site de la MDL. Merci de vérifier que :</p><ul style="margin:0 0 16px 18px;color:var(--grey);line-height:1.9"><li>le contenu est approprié, respectueux et représente bien la MDL ;</li><li>tu as le droit d'utiliser les images (aucun visage sans accord, aucune image protégée) ;</li><li>aucune donnée personnelle ni propos déplacé ;</li><li>tu ne colles pas de code inconnu dans l'article.</li></ul><div style="display:flex;gap:10px"><button class="btn btn-vt" data-act="rules-ok">J'ai compris, continuer</button><button class="btn btn-out" data-act="rules-cancel">Annuler</button></div></div></div>
+<div class="pickov" id="confirmov"><div class="pickmodal" style="max-width:420px"><h3 id="confirm-title" style="font-family:var(--syne);font-size:19px;margin-bottom:10px">Confirmer la suppression</h3><p id="confirm-msg" style="color:var(--grey);margin-bottom:20px">Cette action est définitive.</p><div style="display:flex;gap:10px"><button class="btn" id="confirm-ok" style="background:#b42318">Supprimer</button><button class="btn btn-out" id="confirm-no">Annuler</button></div></div></div>
+<div class="pickov" id="inputov"><div class="pickmodal" style="max-width:470px"><h3 id="input-title" style="font-family:var(--syne);font-size:19px;margin-bottom:6px">Insérer</h3><p id="input-help" style="color:var(--grey);font-size:13.5px;line-height:1.6;margin-bottom:14px"></p><input class="inp" id="input-field" style="width:100%" placeholder=""><div style="display:flex;gap:10px;margin-top:16px"><button class="btn" id="input-ok">Insérer</button><button class="btn btn-out" id="input-no">Annuler</button></div></div></div>
+<div id="toast"></div>
+
+<button class="a11y-btn" id="a11yBtn" aria-label="Options d'accessibilité" title="Accessibilité"><svg viewBox="0 0 24 24" style="width:24px;height:24px;fill:currentColor" aria-hidden="true"><path d="M12 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm9 6h-6v13a1 1 0 1 1-2 0v-6h-2v6a1 1 0 1 1-2 0V8H3a1 1 0 1 1 0-2h18a1 1 0 1 1 0 2Z"/></svg></button>
+<div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="Options d'accessibilité">
+  <h4>Accessibilité</h4>
+  <div class="a11y-opt"><span>Police dyslexie</span><button data-a11y="dys">Activer</button></div>
+  <div class="a11y-opt"><span>Texte plus grand</span><button data-a11y="big">Activer</button></div>
+  <div class="a11y-opt"><span>Contraste renforcé</span><button data-a11y="contrast">Activer</button></div>
+  <div class="a11y-opt"><span>Mode sombre</span><button data-a11y="dark">Activer</button></div>
+  <div class="a11y-opt"><span style="color:var(--grey);font-size:13px">Réinitialiser</span><button data-a11y="reset">Remettre à zéro</button></div>
+</div>
+
+<script>
+const SB_URL='https://ksvqjbcnqphnyxfpjhvz.supabase.co';
+const SB_KEY='sb_publishable_KJntHDOzJXgogIKxXNvWDg_p65OruJ0';
+const sb=supabase.createClient(SB_URL,SB_KEY);
+const $=function(s){return document.querySelector(s)};
+function esc(s){return (s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(function(){e.classList.remove('show')},2200)}
+function askConfirm(msg,title){return new Promise(function(resolve){var ov=$('#confirmov'),okB=$('#confirm-ok'),noB=$('#confirm-no');$('#confirm-msg').textContent=msg||'Cette action est définitive.';$('#confirm-title').textContent=title||'Confirmer la suppression';ov.classList.add('open');function done(v){ov.classList.remove('open');okB.onclick=null;noB.onclick=null;ov.onclick=null;resolve(v)}okB.onclick=function(){done(true)};noB.onclick=function(){done(false)};ov.onclick=function(e){if(e.target===ov)done(false)}})}
+function ytId(u){var m=(u||'').match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);return m?m[1]:null}
+function videoEmbedSrc(u){u=(u||'').trim();var id=ytId(u);if(id)return 'https://www.youtube-nocookie.com/embed/'+id;var m=u.match(/src=["']([^"']+)["']/i);if(m)return m[1];return u}
+function videoEmbedHTML(u){var src=videoEmbedSrc(u);return '<div class="video-embed"><iframe src="'+esc(src)+'" title="Vidéo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div><p><br></p>'}
+function askInput(o){o=o||{};return new Promise(function(resolve){var ov=$('#inputov'),f=$('#input-field'),okB=$('#input-ok'),noB=$('#input-no'),help=$('#input-help');$('#input-title').textContent=o.title||'Insérer';help.textContent=o.help||'';help.style.display=o.help?'block':'none';f.placeholder=o.placeholder||'';f.value=o.value||'';okB.textContent=o.ok||'Insérer';ov.classList.add('open');setTimeout(function(){f.focus()},40);function done(v){ov.classList.remove('open');okB.onclick=null;noB.onclick=null;ov.onclick=null;f.onkeydown=null;resolve(v)}okB.onclick=function(){done(f.value.trim()||null)};noB.onclick=function(){done(null)};ov.onclick=function(e){if(e.target===ov)done(null)};f.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done(f.value.trim()||null)}else if(e.key==='Escape'){e.preventDefault();done(null)}}})}
+var lastEditRange=null;
+var COLLS=[];
+async function loadColls(){
+  var cr=await sb.from('collections').select('*').eq('type','merch').is('deleted_at',null).order('ordre').order('created_at');
+  COLLS=(cr.data||[]);
+  var el=$('#coll-list'); if(!el)return;
+  var pr=await sb.from('photos').select('*').eq('categorie','Merch').is('deleted_at',null).order('created_at');
+  var photos=pr.data||[];
+  if(!COLLS.length){el.innerHTML='<div class="hint">Aucune collection pour l\'instant. Crée-en une ci-dessous.</div>';return;}
+  el.innerHTML=COLLS.map(function(c){
+    var items=photos.filter(function(p){return (p.collection||'')===c.nom;});
+    var ph=items.length?items.map(function(p){
+      return '<div class="mp-item"><img alt="Aperçu" loading="lazy" src="'+esc(p.image_url)+'"><input class="inp mp-titre" data-id="'+p.id+'" value="'+esc(p.titre)+'" placeholder="Nom du modèle"><div class="acts"><button class="btn btn-rg btn-sm" data-act="mp-del" data-id="'+p.id+'">Suppr.</button></div></div>';
+    }).join(''):'<div class="hint">Aucun modèle dans cette collection.</div>';
+    return '<div class="coll-card">'
+      +'<div class="coll-head"><b>'+esc(c.nom)+'</b><div class="acts"><button class="btn btn-sm '+(c.actif?'btn-vt':'btn-out')+'" data-act="col-toggle" data-id="'+c.id+'" data-on="'+(c.actif?1:0)+'">'+(c.actif?'Affichée':'Masquée')+'</button><button class="btn btn-rg btn-sm" data-act="col-del" data-id="'+c.id+'">Suppr.</button></div></div>'
+      +'<div class="fld" style="margin-bottom:8px"><label class="flbl">Couleurs disponibles (Nom:code, séparées par des virgules)</label><div style="display:flex;gap:8px;flex-wrap:wrap"><input class="inp" id="colcol-'+c.id+'" value="'+esc(c.couleurs)+'" placeholder="Blanc:#f4f4f2, Noir:#1a1a1a, Bleu marine:#1b2a4a" style="flex:1;min-width:220px;max-width:none"><button class="btn btn-out btn-sm" data-act="col-colors" data-id="'+c.id+'">Enregistrer les couleurs</button></div></div>'
+      +'<div class="mp-grid">'+ph+'</div>'
+      +'<div class="hint" style="margin:4px 0 6px">Ajoute au moins 1 modèle. Photos carrées conseillées, JPEG, PNG ou WebP, 10 Mo max (réduites automatiquement).</div>'+'<div class="mp-add"><input class="inp" type="file" id="mpf-'+c.id+'" accept="image/*"><input class="inp" id="mpt-'+c.id+'" placeholder="Nom du modèle (optionnel)"><button class="btn btn-vt btn-sm" data-act="mp-add" data-coll="'+esc(c.nom)+'" data-id="'+c.id+'">Ajouter le modèle</button></div>'
+      +'</div>';
+  }).join('');
+}
+async function loadConcours(){
+  var pr=await sb.from('parametres').select('*');var map={};(pr.data||[]).forEach(function(p){map[p.cle]=p.valeur});
+  if($('#cc-actif'))$('#cc-actif').checked=(map.concours_actif==='true');
+  if($('#cc-intro'))$('#cc-intro').value=map.concours_intro||'';
+  var cr=await sb.from('collections').select('*').eq('type','concours').is('deleted_at',null).order('ordre').order('created_at');
+  var years=cr.data||[];
+  var lr=await sb.from('photos').select('*').eq('categorie','Concours logos').is('deleted_at',null).order('created_at');
+  var logos=lr.data||[];
+  var el=$('#cc-list');if(!el)return;
+  if(!years.length){el.innerHTML='<div class="hint">Aucune année. Ajoute une année de concours ci-dessous.</div>';return;}
+  el.innerHTML=years.map(function(y){
+    var items=logos.filter(function(p){return (p.collection||'')===y.nom;});
+    var lg=items.length?items.map(function(p){var w=(p.id===y.gagnant_id);
+      return '<div class="mp-item'+(w?' win':'')+'"><img alt="Aperçu" loading="lazy" src="'+esc(p.image_url)+'"><input class="inp mp-titre" data-id="'+p.id+'" value="'+esc(p.titre)+'" placeholder="Nom du logo"><div class="acts"><button class="btn btn-sm '+(w?'btn-vt':'btn-out')+'" data-act="cc-winner" data-id="'+p.id+'" data-coll="'+y.id+'">'+(w?'Vainqueur ✓':'Vainqueur')+'</button><button class="btn btn-rg btn-sm" data-act="cc-logo-del" data-id="'+p.id+'">Suppr.</button></div></div>';
+    }).join(''):'<div class="hint">Aucun logo pour cette année.</div>';
+    return '<div class="coll-card">'
+      +'<div class="coll-head"><b>'+esc(y.nom)+'</b><div class="acts"><button class="btn btn-sm '+(y.actif?'btn-vt':'btn-out')+'" data-act="col-toggle" data-id="'+y.id+'" data-on="'+(y.actif?1:0)+'">'+(y.actif?'Affichée':'Masquée')+'</button><button class="btn btn-rg btn-sm" data-act="cc-year-del" data-id="'+y.id+'">Suppr.</button></div></div>'
+      +'<div class="mp-grid">'+lg+'</div>'
+      +'<div class="hint" style="margin:4px 0 6px">Un logo par participant. Désigne ensuite le vainqueur de l\'année. JPEG, PNG ou WebP, 10 Mo max.</div>'+'<div class="mp-add"><input class="inp" type="file" id="ccf-'+y.id+'" accept="image/*"><input class="inp" id="cct-'+y.id+'" placeholder="Nom du logo (optionnel)"><button class="btn btn-vt btn-sm" data-act="cc-logo-add" data-coll="'+esc(y.nom)+'" data-id="'+y.id+'">Ajouter le logo</button></div>'
+      +'</div>';
+  }).join('');
+}
+async function loadAide(){
+  var pr=await sb.from('parametres').select('*');var map={};(pr.data||[]).forEach(function(p){map[p.cle]=p.valeur});
+  var tools=[['notion','Notion'],['onedrive','OneDrive'],['cloudflare','Cloudflare'],['supabase','Supabase'],['protonpass','ProtonPass'],['github','GitHub']];
+  tools.forEach(function(t){var el=$('#ol-'+t[0]);if(el)el.value=map['outil_'+t[0]]||'';});
+  var ln=$('#outils-links');if(!ln)return;
+  var html=tools.filter(function(t){return map['outil_'+t[0]];}).map(function(t){return '<a class="btn btn-out btn-sm" href="'+esc(map['outil_'+t[0]])+'" target="_blank" rel="noopener" style="margin:0 8px 8px 0">'+esc(t[1])+' ↗</a>';}).join('');
+  ln.innerHTML=html||'<div class="hint">Aucun lien enregistré pour l\'instant.</div>';
+}
+document.addEventListener('selectionchange',function(){var ed=document.getElementById('a-content');if(!ed)return;var s=window.getSelection();if(s&&s.rangeCount){var r=s.getRangeAt(0);if(ed.contains(r.commonAncestorContainer))lastEditRange=r.cloneRange()}});
+document.addEventListener('change',function(e){var m=e.target.closest?e.target.closest('.mp-titre'):null;if(m){sb.from('photos').update({titre:m.value.trim()||null}).eq('id',m.getAttribute('data-id')).then(function(){toast('Nom enregistré')})}});
+function focusEditorSel(){var ed=$('#a-content');if(!ed)return;ed.focus();if(lastEditRange){try{var s=window.getSelection();s.removeAllRanges();s.addRange(lastEditRange)}catch(e){}}}
+function tagsToStr(a){return (a||[]).join(', ')}
+function strToTags(s){return (s||'').split(',').map(function(x){return x.trim()}).filter(Boolean)}
+function resizeImage(file){return new Promise(function(res){if(!file.type||file.type.indexOf('image')<0){res(file);return;}var img=new Image();img.onload=function(){var max=1600,w=img.width,h=img.height;if(w>max||h>max){if(w>h){h=Math.round(h*max/w);w=max;}else{w=Math.round(w*max/h);h=max;}}var c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);c.toBlob(function(b){if(b&&b.type==='image/webp'){res(b);return;}c.toBlob(function(j){res(j||file);},'image/jpeg',0.82);},'image/webp',0.82);};img.onerror=function(){res(file);};img.src=URL.createObjectURL(file);});}
+async function uploadFile(file){var blob=await resizeImage(file);var type=(blob&&blob.type)||'image/jpeg';var ext=type==='image/webp'?'webp':(type==='image/png'?'png':'jpg');var base=(file.name||'image').replace(/\.[^.]+$/,'').replace(/[^a-zA-Z0-9._-]/g,'_');var path='uploads/'+Date.now()+'_'+base+'.'+ext;var up=await sb.storage.from('medias').upload(path,blob,{contentType:type,upsert:false});if(up.error)throw up.error;return sb.storage.from('medias').getPublicUrl(path).data.publicUrl}
+var IMGCB=null;
+function fdate(d){try{return new Date(d).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'})}catch(e){return ''}}
+
+/* ---------- AUTH ---------- */
+$('#lform').addEventListener('submit',async function(e){
+  e.preventDefault();var b=$('#li-btn');b.disabled=true;$('#li-err').textContent='';
+  var {error}=await sb.auth.signInWithPassword({email:$('#li-email').value.trim(),password:$('#li-pwd').value});
+  b.disabled=false;
+  if(error){$('#li-err').textContent='Connexion refusée. Vérifie l\'email et le mot de passe.';return}
+  boot();
+});
+$('#logout').addEventListener('click',async function(){await sb.auth.signOut();location.reload()});
+async function checkSession(){var {data}=await sb.auth.getSession();if(data.session){boot()}else{$('#login').style.display='flex';$('#app').style.display='none'}}
+async function boot(){
+  var {data}=await sb.auth.getUser();
+  $('#login').style.display='none';$('#app').style.display='block';
+  $('#usr').textContent=data.user?data.user.email:'';
+  loadColls();
+  nav('dash');loadDash();
+}
+
+/* ---------- NAV ---------- */
+function nav(id){
+  document.querySelectorAll('.side button[data-nav]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-nav')===id)});
+  document.querySelectorAll('.view').forEach(function(v){v.classList.remove('on')});
+  $('#v-'+id).classList.add('on');
+  if(id==='articles')loadArticles();
+  if(id==='evenements')loadEvenements();
+  if(id==='agenda')loadAgenda();
+  if(id==='galerie')loadPhotos();
+  if(id==='documents')loadDocuments();
+  if(id==='faq')loadFaq();
+  if(id==='infos')loadParams();
+  if(id==='partenaires')loadPartenaires();
+  if(id==='bureau')loadBureau();
+  if(id==='messages')loadMessages();
+  if(id==='idees')loadIdees();
+  if(id==='annonce'||id==='adhesion'||id==='merch')loadParams();
+  if(id==='concours')loadConcours();
+  if(id==='aide')loadAide();
+  if(id==='corbeille')loadCorbeille();
+  if(id==='dash')loadDash();
+}
+
+/* ---------- CORBEILLE ---------- */
+var CB_TBS=['articles','evenements','agenda','photos','documents','partenaires','collections','messages'];
+async function loadCorbeille(){
+  var el=$('#cb-list');el.innerHTML='<p class="hint" style="padding:0 2px">Chargement…</p>';
+  var cfg=[['articles','Article','titre',null],['evenements','Événement','titre',null],['agenda','Agenda','titre',null],['photos','Image','titre','categorie'],['documents','Document','titre',null],['partenaires','Partenaire','nom',null],['collections','Collection / année','nom',null],['messages','Message','sujet','nom']];
+  var all=[];
+  for(var i=0;i<cfg.length;i++){var c=cfg[i];
+    var r=await sb.from(c[0]).select('*').not('deleted_at','is',null).order('deleted_at',{ascending:false});
+    (r.data||[]).forEach(function(row){all.push({tb:c[0],label:c[1],title:(row[c[2]]||(c[3]?row[c[3]]:'')||'(sans titre)'),when:row.deleted_at,id:row.id})});
+  }
+  if(!all.length){el.innerHTML='<div class="panel"><p style="color:var(--grey);margin:0">La corbeille est vide.</p></div>';return}
+  all.sort(function(a,b){return a.when<b.when?1:-1});
+  var rows=all.map(function(it){
+    var d=new Date(it.when);var left=7-Math.floor((Date.now()-d.getTime())/86400000);if(left<0)left=0;
+    return '<div class="cb-row"><div class="cb-meta"><span class="cb-tag">'+esc(it.label)+'</span><span class="cb-ttl">'+esc(it.title)+'</span><span class="cb-when">supprimé le '+d.toLocaleDateString('fr-FR')+' · effacement définitif dans '+left+' j</span></div><div class="cb-acts"><button class="btn btn-out btn-sm" data-act="cb-restore" data-tb="'+it.tb+'" data-id="'+it.id+'">Restaurer</button><button class="btn btn-sm cb-del" data-act="cb-purge" data-tb="'+it.tb+'" data-id="'+it.id+'">Supprimer définitivement</button></div></div>';
+  }).join('');
+  el.innerHTML='<div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap"><p class="hint" style="margin:0;max-width:560px">Les éléments supprimés sont conservés 7 jours puis effacés automatiquement. Tu peux les restaurer ou les effacer tout de suite.</p><button class="btn btn-sm cb-del" data-act="cb-empty">Vider la corbeille</button></div>'+rows+'</div>';
+}
+
+/* ---------- DASHBOARD ---------- */
+async function loadDash(){
+  var pub=await sb.from('articles').select('id',{count:'exact',head:true}).is('deleted_at',null).eq('status','publie');
+  var bro=await sb.from('articles').select('id',{count:'exact',head:true}).is('deleted_at',null).eq('status','brouillon');
+  var evt=await sb.from('evenements').select('id',{count:'exact',head:true}).is('deleted_at',null);
+  var pho=await sb.from('photos').select('id',{count:'exact',head:true}).is('deleted_at',null);
+  var msg=await sb.from('messages').select('id',{count:'exact',head:true}).is('deleted_at',null).eq('lu',false);
+  $('#dash-stats').innerHTML=
+    stat(pub.count||0,'Articles publiés')+stat(bro.count||0,'Brouillons')+
+    stat(evt.count||0,'Événements')+stat(pho.count||0,'Photos')+
+    stat(msg.count||0,'Messages non lus');
+  var badge=$('#nav-msg-badge');
+  if(msg.count){badge.style.display='inline-block';badge.textContent=msg.count}else{badge.style.display='none'}
+  try{var idc=await sb.from('suggestions').select('id',{count:'exact',head:true}).eq('vu',false);var ib=$('#nav-idea-badge');if(ib){if(idc.count){ib.style.display='inline-block';ib.textContent=idc.count}else{ib.style.display='none'}}}catch(_){}
+}
+function stat(n,l){return '<div class="stat"><div class="n">'+n+'</div><div class="l">'+l+'</div></div>'}
+
+/* ---------- ARTICLES ---------- */
+async function loadArticles(){
+  $('#art-editor').style.display='none';$('#art-list').style.display='block';
+  var {data}=await sb.from('articles').select('*').is('deleted_at',null).order('epingle',{ascending:false}).order('created_at',{ascending:false});
+  if(!data||!data.length){$('#art-list').innerHTML='<div class="tbl"><div class="empty">Aucun article. Clique sur « Nouvel article ».</div></div>';return}
+  $('#art-list').innerHTML='<div class="tbl">'+data.map(function(a){
+    var badge=a.status==='publie'?'<span class="b b-pub">Publié</span>':'<span class="b b-bro">Brouillon</span>';
+    var pub=a.status==='publie'?'<button class="btn btn-out btn-sm" data-act="art-unpub" data-id="'+a.id+'">Dépublier</button>':'<button class="btn btn-vt btn-sm" data-act="art-pub" data-id="'+a.id+'">Publier</button>';
+    return '<div class="row"><div class="grow"><div class="t">'+esc(a.title)+' '+badge+(a.epingle?' <span class="b b-av">★ À la une</span>':'')+'</div><div class="m">'+esc(a.excerpt||'')+'</div></div><div class="acts">'+pub+'<button class="btn btn-out btn-sm" data-act="art-dup" data-id="'+a.id+'">Dupliquer</button><button class="btn btn-out btn-sm" data-act="art-edit" data-id="'+a.id+'">Modifier</button><button class="btn btn-rg btn-sm" data-act="art-del" data-id="'+a.id+'">Suppr.</button></div></div>';
+  }).join('')+'</div>';
+}
+function artEditor(a){
+  a=a||{};
+  $('#art-list').style.display='none';var e=$('#art-editor');e.style.display='block';
+  e.innerHTML='<div class="panel"><input type="hidden" id="a-id" value="'+(a.id||'')+'">'
+   +'<div class="fld"><label class="flbl">Titre *</label><input class="inp" id="a-title" value="'+esc(a.title)+'"></div>'
+   +'<div class="fld"><label class="flbl">Contenu</label><div class="toolbar">'
+     +'<button type="button" class="tb" data-cmd="bold"><b>B</b></button>'
+     +'<button type="button" class="tb" data-cmd="italic"><i>I</i></button>'
+     +'<button type="button" class="tb" data-cmd="underline"><u>S</u></button>'
+     +'<button type="button" class="tb" data-cmd="h2">Titre</button>'
+     +'<button type="button" class="tb" data-cmd="h3">Sous-titre</button>'
+     +'<button type="button" class="tb" data-cmd="ul">Liste</button>'
+     +'<button type="button" class="tb" data-cmd="quote">Citation</button>'
+     +'<button type="button" class="tb" data-cmd="hr">Séparateur</button>'
+     +'<button type="button" class="tb" data-cmd="link"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="vertical-align:-2px;margin-right:4px" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.4"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.4"/></svg>Lien</button>'
+     +'<button type="button" class="tb" data-cmd="pagelink"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Page du site</button>'
+     +'<button type="button" class="tb" data-cmd="img"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:-2px;margin-right:4px" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>Image</button>'
+     +'<button type="button" class="tb" data-cmd="video"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:-2px;margin-right:4px" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg>Vidéo</button>'
+   +'</div><div class="editor" id="a-content" contenteditable="true">'+(a.content||'')+'</div><div class="hint" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>Astuce : jusqu\'à 5 images par article. JPEG, PNG ou WebP, 10 Mo max.</span><span id="a-wc"></span></div></div>'
+   +'<div class="grid2"><div class="fld"><label class="flbl">Extrait (résumé court)</label><textarea class="fta" id="a-excerpt" style="min-height:70px">'+esc(a.excerpt)+'</textarea></div>'
+   +'<div class="fld"><label class="flbl">Image de couverture</label><input class="inp" type="file" id="a-cover-file" accept="image/*"><div class="hint">Facultatif. Envoie un fichier, choisis-en un existant, ou colle une adresse. Photos JPEG, PNG ou WebP, 10 Mo max (réduites automatiquement). Format paysage conseillé.</div><div style="display:flex;gap:8px;margin-top:8px"><input class="inp" id="a-cover" value="'+esc(a.cover_url)+'" placeholder="https://…"><button type="button" class="btn btn-out btn-sm" data-act="pick-cover">Choisir dans la galerie</button></div><input class="inp" id="a-cover-alt" value="'+esc(a.cover_alt)+'" placeholder="Texte alternatif de la couverture (pour l\'accessibilité)" style="margin-top:8px"></div></div>'
+   +'<div class="grid2"><div class="fld"><label class="flbl">Tags (séparés par des virgules)</label><input class="inp" id="a-tags" value="'+esc(tagsToStr(a.tags))+'"></div>'
+   +'<div class="fld"><label class="flbl">Auteur affiché</label><input class="inp" id="a-author" value="'+esc(a.author_name||'Le bureau de la MDL')+'"></div></div>'
+   +'<div class="grid2"><div class="fld"><label class="flbl">Date de publication</label><input class="inp" type="date" id="a-date" value="'+(a.published_at?new Date(a.published_at).toISOString().slice(0,10):'')+'"><div class="hint">Laisse vide = date du jour à la publication.</div></div>'
+   +'<div class="fld"><label class="flbl">Options</label><label class="chkrow"><input type="checkbox" id="a-showauthor"'+(a.show_author===false?'':' checked')+'> Afficher l\'auteur sur l\'article</label><label class="chkrow" style="margin-top:8px"><input type="checkbox" id="a-epingle"'+(a.epingle?' checked':'')+'> Épingler à la une</label></div></div>'
+   +'<div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap"><button class="btn btn-vt" data-act="art-save" data-status="publie">Publier</button>'
+   +'<button class="btn btn-out" data-act="art-preview">Aperçu</button>'
+   +'<button class="btn btn-out" data-act="art-save" data-status="brouillon">Enregistrer en brouillon</button>'
+   +'<button class="btn btn-out" data-act="art-cancel">Annuler</button></div></div>';
+  updateWC();
+  if(!a.id){try{var sv=JSON.parse(localStorage.getItem('mdl_art_autosave')||'null');if(sv&&sv.id===''&&sv.title){$('#a-title').value=sv.title;$('#a-content').innerHTML=sv.content||'';updateWC();toast('Brouillon auto-restauré')}}catch(e){}}
+}
+async function artSave(status){
+  var id=$('#a-id').value, title=$('#a-title').value.trim();
+  if(!title){toast('Il faut un titre.');return}
+  var cover=$('#a-cover').value.trim()||null;
+  var covFile=$('#a-cover-file').files[0];
+  if(covFile){try{cover=await uploadFile(covFile)}catch(e){toast('Envoi de la couverture echoue');return}}
+  var content=$('#a-content').innerHTML;
+  var exc=$('#a-excerpt').value.trim();
+  if(!exc){var pl=content.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();exc=pl.length>160?pl.slice(0,159)+'…':pl;}
+  var payload={title:title,content:content,excerpt:exc||null,cover_url:cover,cover_alt:$('#a-cover-alt').value.trim()||null,tags:strToTags($('#a-tags').value),author_name:$('#a-author').value.trim()||null,show_author:$('#a-showauthor').checked,epingle:$('#a-epingle').checked,status:status,updated_at:new Date().toISOString()};
+  var dv=$('#a-date').value;
+  if(dv){payload.published_at=new Date(dv+'T12:00:00').toISOString()}
+  else if(status==='publie'){payload.published_at=new Date().toISOString()}
+  var res=id?await sb.from('articles').update(payload).eq('id',id):await sb.from('articles').insert(payload);
+  if(res.error){toast('Erreur : '+res.error.message);return}
+  try{localStorage.removeItem('mdl_art_autosave')}catch(e){}
+  toast(status==='publie'?'Article publié !':'Brouillon enregistré');loadArticles();
+}
+function updateWC(){var el=$('#a-wc');if(!el)return;var c=$('#a-content');var t=(c?(c.innerText||c.textContent||''):'').trim();var w=t?t.split(/\s+/).filter(Boolean).length:0;el.textContent=w+' mots · '+Math.max(1,Math.round(w/200))+' min de lecture'}
+function autosaveArt(){try{var idf=$('#a-id');if(!idf)return;localStorage.setItem('mdl_art_autosave',JSON.stringify({id:idf.value||'',title:($('#a-title')||{}).value||'',content:($('#a-content')||{}).innerHTML||'',ts:Date.now()}))}catch(e){}}
+function artPreview(){
+  var title=$('#a-title').value||'(Sans titre)';var cover=$('#a-cover').value.trim();var content=$('#a-content').innerHTML;var tags=strToTags($('#a-tags').value);
+  var ov=document.getElementById('previewov');
+  if(!ov){ov=document.createElement('div');ov.className='pickov';ov.id='previewov';ov.innerHTML='<div class="pickmodal" style="max-width:820px;max-height:88vh;overflow:auto"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><b style="font-family:var(--syne)">Aperçu de l\'article</b><button class="btn btn-out btn-sm" data-act="preview-close">Fermer</button></div><div id="preview-body"></div></div>';document.body.appendChild(ov)}
+  var w=content.replace(/<[^>]+>/g,' ').trim().split(/\s+/).filter(Boolean).length;
+  document.getElementById('preview-body').innerHTML='<span class="pv-tag">'+esc((tags&&tags[0])||'Actualité')+'</span>'+(cover?'<img src="'+esc(cover)+'" alt="" style="width:100%;border-radius:12px;margin:12px 0">':'')+'<h1 style="font-family:var(--syne);font-weight:800;font-size:30px;line-height:1.1;margin:6px 0 8px">'+esc(title)+'</h1><div style="color:var(--grey);font-size:13.5px;margin-bottom:18px">'+Math.max(1,Math.round(w/200))+' min de lecture</div><div class="art-preview-content">'+content+'</div>';
+  ov.classList.add('open');
+}
+document.addEventListener('input',function(e){if(e.target&&e.target.id==='a-content'){updateWC();autosaveArt()}if(e.target&&e.target.id==='a-title')autosaveArt()});
+
+/* ---------- ÉVÉNEMENTS ---------- */
+async function loadEvenements(){
+  $('#evt-editor').style.display='none';$('#evt-list').style.display='block';
+  var {data}=await sb.from('evenements').select('*').is('deleted_at',null).order('epingle',{ascending:false}).order('titre');
+  if(!data||!data.length){$('#evt-list').innerHTML='<div class="tbl"><div class="empty">Aucun événement.</div></div>';return}
+  $('#evt-list').innerHTML='<div class="tbl">'+data.map(function(v){
+    var b=v.statut==='a_venir'?'<span class="b b-av">À venir</span>':'<span class="b b-bro">Passé</span>';
+    var img=v.affiche_url?'<img alt="Aperçu" class="thumb" src="'+esc(v.affiche_url)+'">':'<div class="thumb"></div>';
+    var pin='<button class="btn btn-sm '+(v.epingle?'btn-vt':'btn-out')+'" data-act="evt-pin" data-id="'+v.id+'" data-on="'+(v.epingle?1:0)+'" title="Mettre en avant"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></button>';
+    var acc='<button class="btn btn-sm '+(v.en_accueil?'btn-vt':'btn-out')+'" data-act="evt-accueil" data-id="'+v.id+'" data-on="'+(v.en_accueil?1:0)+'" title="Afficher sur la page d accueil"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V10"/></svg></button>';
+    return '<div class="row">'+img+'<div class="grow"><div class="t">'+esc(v.titre)+' '+b+'</div><div class="m">'+esc(v.date_affichee||'')+' · '+esc(v.lieu||'')+'</div></div><div class="acts">'+pin+acc+'<button class="btn btn-out btn-sm" data-act="evt-edit" data-id="'+v.id+'">Modifier</button><button class="btn btn-rg btn-sm" data-act="evt-del" data-id="'+v.id+'">Suppr.</button></div></div>';
+  }).join('')+'</div>';
+}
+function evtEditor(v){
+  v=v||{};$('#evt-list').style.display='none';var e=$('#evt-editor');e.style.display='block';
+  e.innerHTML='<div class="panel"><input type="hidden" id="e-id" value="'+(v.id||'')+'">'
+   +'<div class="grid2"><div class="fld"><label class="flbl">Titre *</label><input class="inp" id="e-titre" value="'+esc(v.titre)+'"></div>'
+   +'<div class="fld"><label class="flbl">Sous-titre / thème</label><input class="inp" id="e-sous" value="'+esc(v.sous_titre)+'"></div></div>'
+   +'<div class="grid2"><div class="fld"><label class="flbl">Période affichée</label><input class="inp" id="e-date" value="'+esc(v.date_affichee)+'" placeholder="Octobre, Juillet…"></div>'
+   +'<div class="fld"><label class="flbl">Lieu</label><input class="inp" id="e-lieu" value="'+esc(v.lieu||'Lycée Viollet-le-Duc')+'"></div></div>'
+   +'<div class="fld"><label class="flbl">Date exacte (pour « ajouter au calendrier », facultatif)</label><input class="inp" type="date" id="e-datev" value="'+(v.date_evenement||'')+'"><div class="hint">Sert au bouton « Ajouter à mon calendrier » sur la fiche de l\'événement.</div></div>'
+   +'<div class="fld"><label class="flbl">Description</label><textarea class="fta" id="e-desc">'+esc(v.description)+'</textarea></div>'
+   +'<div class="grid2"><div class="fld"><label class="flbl">Affiche</label>'+(v.affiche_url?'<img src="'+esc(v.affiche_url)+'" alt="Affiche actuelle" style="max-height:130px;border-radius:8px;display:block;margin:2px 0 8px;border:1px solid var(--line)">':'')+'<input class="inp" type="file" id="e-affiche-file" accept="image/*"><div class="hint">Facultatif (vide = mini-affiche à icône générée automatiquement). Format portrait / A4 conseillé. JPEG, PNG ou WebP, 10 Mo max.</div><div style="display:flex;gap:8px;margin-top:8px"><input class="inp" id="e-affiche" value="'+esc(v.affiche_url)+'" placeholder="https://…"><button type="button" class="btn btn-out btn-sm" data-act="pick-affiche">Choisir dans la galerie</button></div><input class="inp" id="e-affiche-alt" value="'+esc(v.affiche_alt)+'" placeholder="Texte alternatif de l\'affiche (accessibilité)" style="margin-top:8px"></div>'
+   +'<div class="fld"><label class="flbl">Lien billetterie (facultatif)</label><input class="inp" id="e-billet" value="'+esc(v.lien_billetterie)+'"></div></div>'
+   +'<div class="grid2"><div class="fld"><label class="flbl">Tags (virgules)</label><input class="inp" id="e-tags" value="'+esc(tagsToStr(v.tags))+'"></div>'
+   +'<div class="fld"><label class="flbl">Statut</label><select class="inp" id="e-statut"><option value="passe"'+(v.statut!=='a_venir'?' selected':'')+'>Passé</option><option value="a_venir"'+(v.statut==='a_venir'?' selected':'')+'>À venir</option></select></div></div>'
+   +'<label class="chkrow" style="margin:6px 0 14px"><input type="checkbox" id="e-epingle"'+(v.epingle?' checked':'')+'> Mettre en avant (épingler)</label>'
+   +'<label class="chkrow" style="margin:6px 0 14px"><input type="checkbox" id="e-accueil"'+(v.en_accueil?' checked':'')+'> Afficher sur la page d\'accueil (max 3)</label>'
+   +'<div style="display:flex;gap:10px"><button class="btn btn-vt" data-act="evt-save">Enregistrer</button><button class="btn btn-out" data-act="evt-cancel">Annuler</button></div></div>';
+}
+async function evtSave(){
+  var id=$('#e-id').value, titre=$('#e-titre').value.trim();
+  if(!titre){toast('Il faut un titre.');return}
+  var affiche=$('#e-affiche').value.trim()||null;
+  var afFile=$('#e-affiche-file').files[0];
+  if(afFile){try{affiche=await uploadFile(afFile)}catch(err){toast('Envoi de l\'affiche echoue');return}}
+  var payload={titre:titre,sous_titre:$('#e-sous').value.trim()||null,date_affichee:$('#e-date').value.trim()||null,lieu:$('#e-lieu').value.trim()||null,description:$('#e-desc').value.trim()||null,affiche_url:affiche,affiche_alt:($('#e-affiche-alt')?$('#e-affiche-alt').value.trim():'')||null,date_evenement:($('#e-datev')&&$('#e-datev').value)?$('#e-datev').value:null,lien_billetterie:$('#e-billet').value.trim()||null,tags:strToTags($('#e-tags').value),statut:$('#e-statut').value,epingle:$('#e-epingle').checked,en_accueil:$('#e-accueil').checked,updated_at:new Date().toISOString()};
+  var res=id?await sb.from('evenements').update(payload).eq('id',id):await sb.from('evenements').insert(payload);
+  if(res.error){toast('Erreur : '+res.error.message);return}
+  toast('Événement enregistré');loadEvenements();
+}
+/* ---------- AGENDA ---------- */
+var AGTL={evenement:'Événement',bac:'Bac',vacances:'Vacances',ferie:'Férié',autre:'À noter'};
+async function loadAgenda(){
+  $('#ag-editor').style.display='none';$('#ag-list').style.display='block';
+  var {data}=await sb.from('agenda').select('*').is('deleted_at',null).order('date_debut');
+  if(!data||!data.length){$('#ag-list').innerHTML='<div class="tbl"><div class="empty">Aucune entrée.</div></div>';return}
+  $('#ag-list').innerHTML='<div class="tbl">'+data.map(function(a){
+    var d=(a.date_fin&&a.date_fin!==a.date_debut)?(a.date_debut+' → '+a.date_fin):a.date_debut;
+    return '<div class="row"><div class="grow"><div class="t">'+esc(a.titre)+' <span class="b b-bro">'+(AGTL[a.type]||a.type)+'</span></div><div class="m">'+esc(d)+(a.lieu?' · '+esc(a.lieu):'')+'</div></div><div class="acts"><button class="btn btn-out btn-sm" data-act="ag-edit" data-id="'+a.id+'">Modifier</button><button class="btn btn-rg btn-sm" data-act="ag-del" data-id="'+a.id+'">Suppr.</button></div></div>';
+  }).join('')+'</div>';
+}
+function agEditor(a){a=a||{};$('#ag-list').style.display='none';var e=$('#ag-editor');e.style.display='block';
+  var presets=['evenement','bac','vacances','ferie','autre'];var isC=a.type&&presets.indexOf(a.type)<0;var selV=isC?'__custom__':(a.type||'evenement');
+  var topts=presets.map(function(t){return '<option value="'+t+'"'+(selV===t?' selected':'')+'>'+AGTL[t]+'</option>';}).join('')+'<option value="__custom__"'+(isC?' selected':'')+'>Personnalisé…</option>';
+  e.innerHTML='<div class="panel"><input type="hidden" id="ag-id" value="'+(a.id||'')+'">'
+   +'<div class="fld"><label class="flbl">Titre *</label><input class="inp" id="ag-titre" value="'+esc(a.titre)+'"></div>'
+   +'<div class="grid2"><div class="fld"><label class="flbl">Type</label><select class="inp" id="ag-type-sel" onchange="agTypeToggle()">'+topts+'</select><input class="inp" id="ag-type-custom" placeholder="Type personnalisé" value="'+(isC?esc(a.type):'')+'" style="margin-top:8px;display:'+(isC?'block':'none')+'"></div>'
+   +'<div class="fld"><label class="flbl">Lieu (facultatif)</label><input class="inp" id="ag-lieu" value="'+esc(a.lieu)+'"></div></div>'
+   +'<div class="grid2"><div class="fld"><label class="flbl">Date de début *</label><input class="inp" type="date" id="ag-debut" value="'+esc(a.date_debut)+'"></div>'
+   +'<div class="fld"><label class="flbl">Date de fin (plusieurs jours)</label><input class="inp" type="date" id="ag-fin" value="'+esc(a.date_fin)+'"></div></div>'
+   +'<div class="fld"><label class="flbl">Lien (facultatif)</label><input class="inp" id="ag-lien" value="'+esc(a.lien)+'"></div>'
+   +'<div style="display:flex;gap:10px;margin-top:8px"><button class="btn btn-vt" data-act="ag-save">Enregistrer</button><button class="btn btn-out" data-act="ag-cancel">Annuler</button></div></div>';
+}
+async function agSave(){var id=$('#ag-id').value,titre=$('#ag-titre').value.trim(),debut=$('#ag-debut').value;
+  if(!titre||!debut){toast('Titre et date de début requis.');return}
+  var typ=$('#ag-type-sel').value;if(typ==='__custom__')typ=$('#ag-type-custom').value.trim()||'autre';
+  var payload={titre:titre,type:typ,date_debut:debut,date_fin:$('#ag-fin').value||null,lieu:$('#ag-lieu').value.trim()||null,lien:$('#ag-lien').value.trim()||null};
+  var res=id?await sb.from('agenda').update(payload).eq('id',id):await sb.from('agenda').insert(payload);
+  if(res.error){toast('Erreur : '+res.error.message);return}toast('Entrée enregistrée');loadAgenda();
+}
+function agTypeToggle(){var v=document.getElementById('ag-type-sel').value;document.getElementById('ag-type-custom').style.display=(v==='__custom__')?'block':'none';}
+
+/* ---------- PHOTOS ---------- */
+async function loadPhotos(){
+  $('#pho-editor').style.display='none';$('#pho-list').style.display='block';
+  var pr=await sb.from('photos').select('*').is('deleted_at',null).order('created_at',{ascending:false});
+  var data=(pr.data||[]).filter(function(p){return p.categorie!=='Merch'&&p.categorie!=='Concours logos';});
+  if(!data.length){$('#pho-list').innerHTML='<div class="tbl"><div class="empty">Aucune photo. (Les modèles de Merch et les logos du concours se gèrent dans leurs sections dédiées.)</div></div>';return}
+  $('#pho-list').innerHTML='<div class="tbl">'+data.map(function(p){
+    var vis='<button class="btn btn-sm '+(p.public_galerie===false?'btn-out':'btn-vt')+'" data-act="pho-vis" data-id="'+p.id+'" data-on="'+(p.public_galerie===false?0:1)+'" title="Visible dans la galerie publique">'+(p.public_galerie===false?'Privé':'Public')+'</button>';
+    var th=p.image_url?('<img alt="Aperçu" class="thumb" src="'+esc(p.image_url)+'">'):'<div class="thumb" style="display:flex;align-items:center;justify-content:center;color:var(--mg);font-size:16px">&#9654;</div>';
+    var kind=p.video_url?' · Vidéo':'';
+    return '<div class="row">'+th+'<div class="grow"><div class="t">'+esc(p.titre||'(sans titre)')+'</div><div class="m">'+esc(p.categorie||'')+' · '+esc(tagsToStr(p.tags))+kind+'</div></div><div class="acts">'+vis+'<button class="btn btn-out btn-sm" data-act="pho-edit" data-id="'+p.id+'">Modifier</button><button class="btn btn-rg btn-sm" data-act="pho-del" data-id="'+p.id+'">Suppr.</button></div></div>';
+  }).join('')+'</div>';
+}
+function phoEditor(p){
+  p=p||{};$('#pho-list').style.display='none';var e=$('#pho-editor');e.style.display='block';
+  e.innerHTML='<div class="panel"><input type="hidden" id="p-id" value="'+(p.id||'')+'">'
+   +'<div class="grid2"><div class="fld"><label class="flbl">Titre *</label><input class="inp" id="p-titre" value="'+esc(p.titre)+'" placeholder="Titre (obligatoire)"></div>'
+   +'<div class="fld"><label class="flbl">Catégorie</label><input class="inp" id="p-cat" value="'+esc(p.categorie)+'" placeholder="Le lycée, Bal, Course contre la Faim…"></div></div>'
+   +'<div class="fld"><label class="flbl">Photo (facultatif)</label><input class="inp" type="file" id="p-file" accept="image/*"><div class="hint">Facultatif si tu mets un lien vidéo. Photos JPEG, PNG ou WebP, 10 Mo max (réduites automatiquement). Ou colle une adresse ci-dessous.</div></div>'
+   +'<div class="fld"><label class="flbl">Adresse de l\'image (URL, facultatif)</label><input class="inp" id="p-url" value="'+esc(p.image_url)+'"></div>'
+   +'<div class="fld"><label class="flbl">Texte alternatif (accessibilité, facultatif)</label><input class="inp" id="p-alt" value="'+esc(p.alt)+'" placeholder="Décris brièvement l\'image (par défaut : le titre)"></div>'
+   +'<div class="fld"><label class="flbl">Rattacher à un événement (facultatif)</label><select class="inp" id="p-evenement"><option value="">Aucun</option></select><div class="hint">Les photos rattachées forment l\'album de l\'événement, visible sur la page Événements.</div></div>'
+   +'<div class="fld"><label class="flbl">Tags (virgules, facultatif)</label><input class="inp" id="p-tags" value="'+esc(tagsToStr(p.tags))+'"></div>'
+   +'<div class="fld"><label class="flbl">Lien vidéo (facultatif, YouTube ou OneDrive)</label><input class="inp" id="p-video" value="'+esc(p.video_url)+'" placeholder="https://youtu.be/... ou lien OneDrive"><div class="hint">Si tu mets un lien vidéo, l\'élément devient une <b>vidéo</b> dans la galerie (lecture au clic). L\'image sert de miniature (facultative ; pour YouTube elle est automatique).</div></div>'
+   +'<label class="chkrow" style="margin:4px 0 12px"><input type="checkbox" id="p-public"'+(p.public_galerie===false?'':' checked')+'> Visible dans la galerie publique <span style="color:#6b7280">(décoche pour la garder en réserve privée)</span></label>'
+   +'<div style="display:flex;gap:10px;margin-top:8px"><button class="btn btn-vt" data-act="pho-save">Enregistrer</button><button class="btn btn-out" data-act="pho-cancel">Annuler</button></div>'
+   +'<div class="hint" id="p-status" style="margin-top:10px"></div></div>';
+  sb.from('evenements').select('id,titre').is('deleted_at',null).order('titre').then(function(r){var sel=$('#p-evenement');if(!sel)return;(r.data||[]).forEach(function(ev){var o=document.createElement('option');o.value=ev.id;o.textContent=ev.titre;if(p.evenement_id===ev.id)o.selected=true;sel.appendChild(o)})});
+}
+async function phoSave(){
+  var id=$('#p-id').value, url=$('#p-url').value.trim(), titre=$('#p-titre').value.trim();
+  if(!titre){toast('Le titre est obligatoire.');return}
+  var file=$('#p-file').files[0];
+  if(file){
+    $('#p-status').textContent='Envoi de la photo…';
+    var path='photos/'+Date.now()+'_'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+    var up=await sb.storage.from('medias').upload(path,file,{upsert:false});
+    if(up.error){toast('Envoi échoué : '+up.error.message);$('#p-status').textContent='';return}
+    url=sb.storage.from('medias').getPublicUrl(path).data.publicUrl;
+  }
+  var vurl=(document.getElementById('p-video')?document.getElementById('p-video').value.trim():'');
+  if(!url&&!vurl){toast('Ajoute une image, ou un lien vidéo.');return}
+  var payload={titre:titre,image_url:url||null,alt:($('#p-alt')?$('#p-alt').value.trim():'')||null,categorie:$('#p-cat').value.trim()||null,tags:strToTags($('#p-tags').value),video_url:vurl||null,evenement_id:($('#p-evenement')?($('#p-evenement').value||null):null),public_galerie:$('#p-public').checked};
+  var res=id?await sb.from('photos').update(payload).eq('id',id):await sb.from('photos').insert(payload);
+  if(res.error){toast('Erreur : '+res.error.message);return}
+  toast('Photo enregistrée');loadPhotos();
+}
+
+/* ---------- MESSAGES ---------- */
+async function loadMessages(){
+  var {data}=await sb.from('messages').select('*').is('deleted_at',null).order('created_at',{ascending:false});
+  if(!data||!data.length){$('#msg-list').innerHTML='<div class="tbl"><div class="empty">Aucun message reçu.</div></div>';return}
+  $('#msg-list').innerHTML=data.map(function(m){
+    return '<div class="msgbox'+(m.lu?'':' unread')+'"><div class="mh"><div><span class="who">'+esc(((m.prenom||'')+' '+(m.nom||'')).trim()||'Anonyme')+'</span> '+(m.email?'<a href="mailto:'+esc(m.email)+'">'+esc(m.email)+'</a>':'')+'</div><div class="dt">'+fdate(m.created_at)+'</div></div>'
+     +((m.classe||m.telephone)?'<div class="hint" style="margin:2px 0 8px">'+[m.classe?('Classe : '+esc(m.classe)):'',m.telephone?('Tél : '+esc(m.telephone)):''].filter(Boolean).join(' · ')+'</div>':'')
+     +(m.sujet?'<div style="font-weight:600;margin-bottom:6px">'+esc(m.sujet)+'</div>':'')
+     +'<div class="txt">'+esc(m.message)+'</div>'
+     +'<div class="acts" style="margin-top:12px">'+(m.lu?'<button class="btn btn-out btn-sm" data-act="msg-unread" data-id="'+m.id+'">Marquer non lu</button>':'<button class="btn btn-vt btn-sm" data-act="msg-read" data-id="'+m.id+'">Marquer lu</button>')+'<button class="btn btn-rg btn-sm" data-act="msg-del" data-id="'+m.id+'">Supprimer</button></div></div>';
+  }).join('');
+}
+
+/* ---------- PARAMÈTRES ---------- */
+async function loadParams(){
+  var {data}=await sb.from('parametres').select('*');
+  var map={};(data||[]).forEach(function(p){map[p.cle]=p.valeur});
+  $('#p-hello').value=map.helloasso_url||'';
+  $('#p-annee').value=map.annee_adhesion||'';
+  $('#an-active').checked=(map.annonce_active==='true');
+  $('#an-titre').value=map.annonce_titre||'';$('#an-texte').value=map.annonce_texte||'';
+  $('#an-lien').value=map.annonce_lien||'';$('#an-label').value=map.annonce_lien_label||'';
+  $('#m-actif').checked=(map.merch_actif==='true');$('#m-intro').value=map.merch_intro||'';$('#m-url').value=map.merch_boutique_url||'';
+  if($('#cd-actif')){$('#cd-actif').checked=(map.countdown_actif==='true');$('#cd-label').value=map.countdown_label||'';$('#cd-date').value=map.countdown_date||'';$('#cd-lien').value=map.countdown_lien||'';if($('#cd-btnlabel'))$('#cd-btnlabel').value=map.countdown_btn_label||''}
+  if($('#st1-num')){var dflt={st1:['≈','12','','événements par an'],st2:['','140','','adhérents cette année'],st3:['','100','%','organisé par les élèves']};['1','2','3'].forEach(function(k){var d=dflt['st'+k];$('#st'+k+'-pre').value=map['stat'+k+'_pre']!=null?map['stat'+k+'_pre']:d[0];$('#st'+k+'-num').value=map['stat'+k+'_num']!=null?map['stat'+k+'_num']:d[1];$('#st'+k+'-suf').value=map['stat'+k+'_suf']!=null?map['stat'+k+'_suf']:d[2];$('#st'+k+'-lbl').value=map['stat'+k+'_lbl']!=null?map['stat'+k+'_lbl']:d[3]})}
+  if($('#i-dirpub')){$('#i-dirpub').value=map.dir_pub_nom||'';$('#i-dirannee').value=map.dir_pub_annee||'';$('#i-president').value=map.president_nom||'';$('#i-prix').value=map.prix_adhesion||'';$('#i-email').value=map.email_contact||'';$('#i-insta').value=map.social_instagram||'';$('#i-tiktok').value=map.social_tiktok||'';$('#i-youtube').value=map.social_youtube||'';$('#i-credit').value=map.credit_technique||'';$('#i-lycee').value=map.lycee_url||'';$('#i-herotitre').value=map.hero_titre||'';$('#i-heroaccent').value=map.hero_accent||'';$('#i-herosub').value=map.hero_sous_titre||''}
+  loadColls();
+}
+async function paramsSave(){
+  await sb.from('parametres').upsert({cle:'helloasso_url',valeur:$('#p-hello').value.trim()});
+  await sb.from('parametres').upsert({cle:'annee_adhesion',valeur:$('#p-annee').value.trim()});
+  toast('Paramètres enregistrés');
+}
+function openImagePicker(cb){IMGCB=cb;var m=$('#imgpick');m.querySelector('.pick-body').innerHTML='<div class="hint">Chargement…</div>';m.classList.add('open');
+  sb.from('photos').select('*').is('deleted_at',null).order('created_at',{ascending:false}).then(function(r){var imgs=(r.data||[]);
+    m.querySelector('.pick-body').innerHTML='<div class="hint" style="margin-bottom:12px;color:#a16207"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg> Pour un article public, choisis de préférence une photo sans visage (sauf accord des personnes).</div><label class="dropz" id="pick-drop"><input type="file" id="pick-file" accept="image/*" style="display:none"><span class="dropz-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5M12 3v13"/></svg></span><span><b>Glisse une image ici</b> ou clique pour parcourir</span><span class="hint" style="margin:0">Le site la réduit et la compresse tout seul (max 1600 px).</span></label><div class="hint" style="margin:6px 0 14px">ou choisis parmi les photos de la galerie :</div><div class="pickgrid">'+imgs.map(function(p){return '<img alt="Aperçu" class="pickimg" src="'+esc(p.image_url)+'" data-url="'+esc(p.image_url)+'">'}).join('')+'</div>';});
+}
+function closePicker(){$('#imgpick').classList.remove('open')}
+var SITE_PAGES=[{label:'Accueil',url:'index.html'},{label:'À propos',url:'apropos.html'},{label:'Actualités',url:'actu.html'},{label:'Événements',url:'evenements.html'},{label:'Agenda',url:'planning.html'},{label:'Galerie',url:'galerie.html'},{label:'Documents & liens',url:'documents.html'},{label:'Partenaires',url:'partenaires.html'},{label:'Merch',url:'merch.html'},{label:'Concours de logos',url:'concours-logos.html'},{label:'Adhérer',url:'adherer.html'},{label:'Contact',url:'contact.html'},{label:'FAQ',url:'faq.html'}];
+function pickPageLink(cb){var m=$('#pagepick'),body=m.querySelector('.pick-body');
+  body.innerHTML='<div class="hint" style="margin-bottom:12px">Choisis la page à lier. Si du texte est sélectionné, il devient le lien ; sinon, le nom de la page est inséré.</div><div style="display:flex;flex-wrap:wrap;gap:8px">'+SITE_PAGES.map(function(p){return '<button type="button" class="btn btn-out btn-sm pagepick-item" data-url="'+p.url+'" data-label="'+esc(p.label)+'">'+esc(p.label)+'</button>'}).join('')+'</div>';
+  m.classList.add('open');
+  body.querySelectorAll('.pagepick-item').forEach(function(b){b.onclick=function(){m.classList.remove('open');cb({url:b.getAttribute('data-url'),label:b.getAttribute('data-label')})}});
+}
+/* ---------- DOCUMENTS ---------- */
+async function loadDocuments(){
+  $('#doc-editor').style.display='none';$('#doc-list').style.display='block';
+  var {data}=await sb.from('documents').select('*').is('deleted_at',null).order('ordre');
+  if(!data||!data.length){$('#doc-list').innerHTML='<div class="tbl"><div class="empty">Aucun document.</div></div>';return}
+  $('#doc-list').innerHTML='<div class="tbl">'+data.map(function(d){return '<div class="row"><div class="grow"><div class="t">'+esc(d.titre)+'</div><div class="m">'+esc(d.categorie||'')+' · '+esc(d.url)+'</div></div><div class="acts"><button class="btn btn-out btn-sm" data-act="doc-edit" data-id="'+d.id+'">Modifier</button><button class="btn btn-rg btn-sm" data-act="doc-del" data-id="'+d.id+'">Suppr.</button></div></div>';}).join('')+'</div>';
+}
+function docEditor(d){d=d||{};$('#doc-list').style.display='none';var e=$('#doc-editor');e.style.display='block';
+  e.innerHTML='<div class="panel"><input type="hidden" id="d-id" value="'+(d.id||'')+'">'
+   +'<div class="fld"><label class="flbl">Titre *</label><input class="inp" id="d-titre" value="'+esc(d.titre)+'"></div>'
+   +'<div class="fld"><label class="flbl">Description</label><textarea class="fta" id="d-desc" style="min-height:70px">'+esc(d.description)+'</textarea></div>'
+   +'<div class="grid2"><div class="fld"><label class="flbl">Type</label><select class="inp" id="d-type"><option value="document"'+(d.type==='lien'?'':' selected')+'>Document (fichier : PDF, OneDrive…)</option><option value="lien"'+(d.type==='lien'?' selected':'')+'>Lien (site, Notion, Drive…)</option></select></div>'
+   +'<div class="fld"><label class="flbl">Catégorie</label><input class="inp" id="d-cat" value="'+esc(d.categorie)+'" placeholder="Statuts & règlement, Liens utiles…"></div></div>'
+   +'<div class="fld"><label class="flbl">Lien / adresse</label><input class="inp" id="d-url" value="'+esc(d.url)+'" placeholder="https://…"></div>'
+   +'<div style="display:flex;gap:10px;margin-top:8px"><button class="btn btn-vt" data-act="doc-save">Enregistrer</button><button class="btn btn-out" data-act="doc-cancel">Annuler</button></div></div>';
+}
+async function docSave(){var id=$('#d-id').value,titre=$('#d-titre').value.trim(),url=$('#d-url').value.trim();
+  if(!titre||!url){toast('Titre et lien requis.');return}
+  var payload={titre:titre,description:$('#d-desc').value.trim()||null,categorie:$('#d-cat').value.trim()||null,url:url,type:($('#d-type')?$('#d-type').value:'document')};
+  var res=id?await sb.from('documents').update(payload).eq('id',id):await sb.from('documents').insert(payload);
+  if(res.error){toast('Erreur : '+res.error.message);return}toast('Document enregistré');loadDocuments();
+}
+/* ---------- FAQ ---------- */
+async function loadFaq(){
+  $('#faq-editor').style.display='none';$('#faq-list-adm').style.display='block';
+  var {data}=await sb.from('faq').select('*').order('ordre');
+  if(!data||!data.length){$('#faq-list-adm').innerHTML='<div class="tbl"><div class="empty">Aucune question.</div></div>';return}
+  $('#faq-list-adm').innerHTML='<div class="tbl">'+data.map(function(d){return '<div class="row"><div class="grow"><div class="t">'+esc(d.question)+(d.actif?'':' <span style="color:var(--grey);font-weight:400">(masquée)</span>')+'</div><div class="m">Ordre '+(d.ordre||0)+'</div></div><div class="acts"><button class="btn btn-out btn-sm" data-act="faq-edit" data-id="'+d.id+'">Modifier</button><button class="btn btn-rg btn-sm" data-act="faq-del" data-id="'+d.id+'">Suppr.</button></div></div>';}).join('')+'</div>';
+}
+function faqEditor(d){d=d||{};$('#faq-list-adm').style.display='none';var e=$('#faq-editor');e.style.display='block';
+  e.innerHTML='<div class="panel"><input type="hidden" id="f-id" value="'+(d.id||'')+'">'
+   +'<div class="fld"><label class="flbl">Question *</label><input class="inp" id="f-q" value="'+esc(d.question)+'"></div>'
+   +'<div class="fld"><label class="flbl">Réponse *</label><textarea class="fta" id="f-r" style="min-height:110px">'+esc(d.reponse)+'</textarea></div>'
+   +'<div class="grid2"><div class="fld"><label class="flbl">Ordre</label><input class="inp" type="number" id="f-ordre" value="'+(d.ordre!=null?d.ordre:0)+'"></div>'
+   +'<div class="fld"><label class="flbl">Affichage</label><label style="display:flex;align-items:center;gap:8px;margin-top:10px"><input type="checkbox" id="f-actif"'+(d.actif===false?'':' checked')+'> Affichée sur le site</label></div></div>'
+   +'<div style="display:flex;gap:10px;margin-top:8px"><button class="btn btn-vt" data-act="faq-save">Enregistrer</button><button class="btn btn-out" data-act="faq-cancel">Annuler</button></div></div>';
+}
+async function faqSave(){var id=$('#f-id').value,q=$('#f-q').value.trim(),r=$('#f-r').value.trim();
+  if(!q||!r){toast('Question et réponse requises.');return}
+  var payload={question:q,reponse:r,ordre:parseInt($('#f-ordre').value,10)||0,actif:$('#f-actif').checked,updated_at:new Date().toISOString()};
+  var res=id?await sb.from('faq').update(payload).eq('id',id):await sb.from('faq').insert(payload);
+  if(res.error){toast('Erreur : '+res.error.message);return}toast('Question enregistrée');loadFaq();
+}
+/* ---------- PARTENAIRES ---------- */
+async function loadPartenaires(){
+  $('#par-editor').style.display='none';$('#par-list').style.display='block';
+  var {data}=await sb.from('partenaires').select('*').is('deleted_at',null).order('ordre');
+  if(!data||!data.length){$('#par-list').innerHTML='<div class="tbl"><div class="empty">Aucun partenaire.</div></div>';return}
+  $('#par-list').innerHTML='<div class="tbl">'+data.map(function(p){var img=p.logo_url?'<img alt="Aperçu" class="thumb" src="'+esc(p.logo_url)+'">':'<div class="thumb"></div>';return '<div class="row">'+img+'<div class="grow"><div class="t">'+esc(p.nom)+'</div><div class="m">'+esc(p.categorie||'')+(p.url?' · '+esc(p.url):'')+'</div></div><div class="acts"><button class="btn btn-out btn-sm" data-act="par-edit" data-id="'+p.id+'">Modifier</button><button class="btn btn-rg btn-sm" data-act="par-del" data-id="'+p.id+'">Suppr.</button></div></div>';}).join('')+'</div>';
+}
+function parEditor(p){p=p||{};$('#par-list').style.display='none';var e=$('#par-editor');e.style.display='block';
+  e.innerHTML='<div class="panel"><input type="hidden" id="pa-id" value="'+(p.id||'')+'">'
+   +'<div class="fld"><label class="flbl">Nom *</label><input class="inp" id="pa-nom" value="'+esc(p.nom)+'"></div>'
+   +'<div class="fld"><label class="flbl">Description</label><textarea class="fta" id="pa-desc" style="min-height:70px">'+esc(p.description)+'</textarea></div>'
+   +'<div class="grid2"><div class="fld"><label class="flbl">Catégorie</label><input class="inp" id="pa-cat" value="'+esc(p.categorie)+'"></div>'
+   +'<div class="fld"><label class="flbl">Lien (Instagram, site…)</label><input class="inp" id="pa-url" value="'+esc(p.url)+'"></div></div>'
+   +'<div class="fld"><label class="flbl">Logo</label><input class="inp" type="file" id="pa-logo-file" accept="image/*"><div class="hint">Facultatif (vide = initiales). 1 logo par partenaire. PNG à fond transparent conseillé. JPEG, PNG ou WebP, 10 Mo max.</div><input class="inp" id="pa-logo" value="'+esc(p.logo_url)+'" placeholder="https://…" style="margin-top:8px"><input class="inp" id="pa-logo-alt" value="'+esc(p.logo_alt)+'" placeholder="Texte alternatif du logo (accessibilité)" style="margin-top:8px"></div>'
+   +'<div style="display:flex;gap:10px;margin-top:8px"><button class="btn btn-vt" data-act="par-save">Enregistrer</button><button class="btn btn-out" data-act="par-cancel">Annuler</button></div></div>';
+}
+async function parSave(){var id=$('#pa-id').value,nom=$('#pa-nom').value.trim();
+  if(!nom){toast('Le nom est requis.');return}
+  var logo=$('#pa-logo').value.trim()||null;var lf=$('#pa-logo-file').files[0];
+  if(lf){try{logo=await uploadFile(lf)}catch(e){toast('Envoi du logo echoue');return}}
+  var payload={nom:nom,description:$('#pa-desc').value.trim()||null,categorie:$('#pa-cat').value.trim()||null,url:$('#pa-url').value.trim()||null,logo_url:logo,logo_alt:($('#pa-logo-alt')?$('#pa-logo-alt').value.trim():'')||null};
+  var res=id?await sb.from('partenaires').update(payload).eq('id',id):await sb.from('partenaires').insert(payload);
+  if(res.error){toast('Erreur : '+res.error.message);return}toast('Partenaire enregistré');loadPartenaires();
+}
+
+async function loadBureau(){
+  $('#bur-editor').style.display='none';$('#bur-list').style.display='block';
+  var {data}=await sb.from('membres').select('*').order('annee',{ascending:false}).order('ordre');
+  if(!data||!data.length){$('#bur-list').innerHTML='<div class="tbl"><div class="empty">Aucun membre. Ajoute le bureau en cours pour commencer.</div></div>';return}
+  var years=[];data.forEach(function(m){var y=m.annee||'';if(years.indexOf(y)<0)years.push(y)});
+  var html='';
+  years.forEach(function(y){
+    var mm=data.filter(function(m){return (m.annee||'')===y});
+    html+='<div class="vtitle" style="font-size:15px;margin:18px 0 8px">'+esc(y||'Sans année')+'</div><div class="tbl">'+mm.map(function(m){
+      var img=m.photo_url?'<img alt="Aperçu" class="thumb" src="'+esc(m.photo_url)+'">':'<div class="thumb"></div>';
+      var meta=[m.groupe,m.role,m.statut,m.classe].filter(Boolean).map(esc).join(' · ');
+      var off=m.actif===false?' <span style="color:#b23">(masqué)</span>':'';
+      return '<div class="row">'+img+'<div class="grow"><div class="t">'+esc(m.nom)+off+'</div><div class="m">'+meta+'</div></div><div class="acts"><button class="btn btn-out btn-sm" data-act="bur-edit" data-id="'+m.id+'">Modifier</button><button class="btn btn-rg btn-sm" data-act="bur-del" data-id="'+m.id+'">Suppr.</button></div></div>';
+    }).join('')+'</div>';
+  });
+  $('#bur-list').innerHTML=html;
+}
+function burEditor(m){m=m||{};$('#bur-list').style.display='none';var e=$('#bur-editor');e.style.display='block';
+  var actif=m.actif===false?'':'checked';
+  e.innerHTML='<div class="panel"><input type="hidden" id="bu-id" value="'+(m.id||'')+'">'
+   +'<div class="grid2"><div class="fld"><label class="flbl">Année *</label><input class="inp" id="bu-annee" list="bu-annees" value="'+esc(m.annee)+'" placeholder="2025-2026"><datalist id="bu-annees"></datalist></div>'
+   +'<div class="fld"><label class="flbl">Groupe</label><input class="inp" id="bu-groupe" list="bu-groupes" value="'+esc(m.groupe||'Bureau')+'" placeholder="Bureau"><datalist id="bu-groupes"><option value="Bureau"><option value="Conseil d\'administration"><option value="Membres actifs"></datalist></div></div>'
+   +'<div class="grid2"><div class="fld"><label class="flbl">Ordre du groupe</label><input class="inp" type="number" id="bu-gordre" value="'+(m.groupe_ordre||0)+'"><div class="hint">Plus petit = affiché plus haut. Ex : Bureau permanent 0, Bureau 1, historique 2…</div></div><div class="fld"></div></div>'
+   +'<div class="grid2"><div class="fld"><label class="flbl">Rôle</label><input class="inp" id="bu-role" value="'+esc(m.role)+'" placeholder="Président·e, Trésorier·e…"></div>'
+   +'<div class="fld"><label class="flbl">Nom *</label><input class="inp" id="bu-nom" value="'+esc(m.nom)+'" placeholder="Prénom Nom (ou juste le prénom)"></div></div>'
+   +'<div class="grid2"><div class="fld"><label class="flbl">Statut</label><input class="inp" id="bu-statut" list="bu-statuts" value="'+esc(m.statut)+'" placeholder="Élève"><datalist id="bu-statuts"><option value="Élève"><option value="Professeur"><option value="Personnel"><option value="Parent"></datalist></div>'
+   +'<div class="fld"><label class="flbl">Classe (facultatif)</label><input class="inp" id="bu-classe" value="'+esc(m.classe)+'" placeholder="Terminale, 1re…"></div></div>'
+   +'<div class="fld"><label class="flbl">Photo (facultative)</label><input class="inp" type="file" id="bu-photo-file" accept="image/*"><div class="hint">Vide = initiales affichées. JPEG, PNG ou WebP, 10 Mo max.</div><input class="inp" id="bu-photo" value="'+esc(m.photo_url)+'" placeholder="https://…" style="margin-top:8px"></div>'
+   +'<div class="grid2"><div class="fld"><label class="flbl">LinkedIn (facultatif)</label><input class="inp" id="bu-linkedin" value="'+esc(m.linkedin)+'" placeholder="https://www.linkedin.com/in/…"></div><div class="fld"><label class="flbl">Instagram (facultatif)</label><input class="inp" id="bu-instagram" value="'+esc(m.instagram)+'" placeholder="https://www.instagram.com/…"></div></div>'
+   +'<div class="grid2"><div class="fld"><label class="flbl">Ordre</label><input class="inp" type="number" id="bu-ordre" value="'+(m.ordre||0)+'"></div>'
+   +'<div class="fld"><label class="flbl">Affichage</label><label style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="checkbox" id="bu-actif" '+actif+'> Visible sur le site</label></div></div>'
+   +'<div style="display:flex;gap:10px;margin-top:8px"><button class="btn btn-vt" data-act="bur-save">Enregistrer</button><button class="btn btn-out" data-act="bur-cancel">Annuler</button></div></div>';
+}
+async function burSave(){var id=$('#bu-id').value,nom=$('#bu-nom').value.trim(),annee=$('#bu-annee').value.trim();
+  if(!nom){toast('Le nom est requis.');return}
+  if(!annee){toast('L\'année est requise.');return}
+  var photo=$('#bu-photo').value.trim()||null;var pf=$('#bu-photo-file').files[0];
+  if(pf){try{photo=await uploadFile(pf)}catch(e){toast('Envoi de la photo échoué');return}}
+  var payload={annee:annee,groupe:$('#bu-groupe').value.trim()||'Bureau',role:$('#bu-role').value.trim()||null,nom:nom,statut:$('#bu-statut').value.trim()||null,classe:$('#bu-classe').value.trim()||null,photo_url:photo,ordre:parseInt($('#bu-ordre').value,10)||0,groupe_ordre:parseInt($('#bu-gordre').value,10)||0,linkedin:$('#bu-linkedin').value.trim()||null,instagram:$('#bu-instagram').value.trim()||null,actif:$('#bu-actif').checked};
+  var res=id?await sb.from('membres').update(payload).eq('id',id):await sb.from('membres').insert(payload);
+  if(res.error){toast('Erreur : '+res.error.message);return}toast('Membre enregistré');loadBureau();
+}
+async function loadIdees(){
+  var {data,error}=await sb.from('suggestions').select('*').order('created_at',{ascending:false});
+  if(error){$('#idea-list').innerHTML='<div class="tbl"><div class="empty">Lecture impossible.</div></div>';return}
+  if(!data||!data.length){$('#idea-list').innerHTML='<div class="tbl"><div class="empty">Aucune idée pour le moment.</div></div>';return}
+  $('#idea-list').innerHTML=data.map(function(m){
+    return '<div class="msgbox'+(m.vu?'':' unread')+'"><div class="mh"><div><span class="who">'+esc(m.prenom||'Anonyme')+'</span></div><div class="dt">'+fdate(m.created_at)+'</div></div>'
+     +'<div class="txt">'+esc(m.idee)+'</div>'
+     +'<div class="acts" style="margin-top:12px">'+(m.vu?'<button class="btn btn-out btn-sm" data-act="idea-unseen" data-id="'+m.id+'">Marquer non vue</button>':'<button class="btn btn-vt btn-sm" data-act="idea-seen" data-id="'+m.id+'">Marquer vue</button>')+'<button class="btn btn-rg btn-sm" data-act="idea-del" data-id="'+m.id+'">Supprimer</button></div></div>';
+  }).join('');
+}
+/* ---------- HANDLERS (délégation) ---------- */
+document.addEventListener('click',async function(e){
+  var nb=e.target.closest('[data-nav]'); if(nb){nav(nb.getAttribute('data-nav'));return}
+  var cmd=e.target.closest('[data-cmd]'); if(cmd){e.preventDefault();var c=cmd.getAttribute('data-cmd');$('#a-content').focus();
+    if(c==='bold')document.execCommand('bold');
+    else if(c==='italic')document.execCommand('italic');
+    else if(c==='underline')document.execCommand('underline');
+    else if(c==='h3')document.execCommand('formatBlock',false,'h3');
+    else if(c==='h2')document.execCommand('formatBlock',false,'h2');
+    else if(c==='ul')document.execCommand('insertUnorderedList');
+    else if(c==='quote')document.execCommand('formatBlock',false,'blockquote');
+    else if(c==='hr'){document.execCommand('insertHTML',false,'<hr><p><br></p>')}
+    else if(c==='link'){askInput({title:'Ajouter un lien',help:'Colle l\'adresse du lien (elle s\'appliquera au texte sélectionné).',placeholder:'https://...',ok:'Ajouter le lien'}).then(function(u){if(u){focusEditorSel();document.execCommand('createLink',false,u)}})}
+    else if(c==='pagelink'){pickPageLink(function(p){focusEditorSel();var sel=window.getSelection();if(sel&&String(sel).trim()){document.execCommand('createLink',false,p.url)}else{document.execCommand('insertHTML',false,'<a href="'+p.url+'">'+p.label+'</a>')}})}
+    else if(c==='img'){openImagePicker(function(url){focusEditorSel();document.execCommand('insertImage',false,url)})}
+    else if(c==='video'){askInput({title:'Insérer une vidéo',help:'YouTube (conseillé) : mets la vidéo en « Non répertorié » s\'il y a des visages (ou « Public » pour un projet officiel), puis colle son lien. OneDrive : ouvre la vidéo, clique « Intégrer » et colle le lien proposé.',placeholder:'https://youtu.be/... ou lien OneDrive',ok:'Insérer la vidéo'}).then(function(vu){if(vu){focusEditorSel();document.execCommand('insertHTML',false,videoEmbedHTML(vu))}})}
+    return}
+  var pk=e.target.closest('.pickimg'); if(pk){var pu=pk.getAttribute('data-url');closePicker();if(IMGCB)IMGCB(pu);IMGCB=null;return}
+  var t=e.target.closest('[data-act]'); if(!t)return;
+  var act=t.getAttribute('data-act'), id=t.getAttribute('data-id');
+  // Articles
+  if(act==='art-new'){document.getElementById('rules').classList.add('open');return}
+  if(act==='rules-ok'){document.getElementById('rules').classList.remove('open');return artEditor(null)}
+  if(act==='rules-cancel'){document.getElementById('rules').classList.remove('open');return}
+  if(act==='art-cancel'){try{localStorage.removeItem('mdl_art_autosave')}catch(e){}return loadArticles()}
+  if(act==='art-save')return artSave(t.getAttribute('data-status'));
+  if(act==='art-edit'){var r=await sb.from('articles').select('*').eq('id',id).single();return artEditor(r.data)}
+  if(act==='art-dup'){var rd=await sb.from('articles').select('*').eq('id',id).single();if(rd.data){var c=rd.data;var ins=await sb.from('articles').insert({title:(c.title||'')+' (copie)',content:c.content,excerpt:c.excerpt,cover_url:c.cover_url,cover_alt:c.cover_alt,tags:c.tags,author_name:c.author_name,show_author:c.show_author,epingle:false,status:'brouillon'});if(ins.error){toast('Erreur : '+ins.error.message)}else{toast('Article dupliqué (brouillon)')}loadArticles()}return}
+  if(act==='art-preview'){artPreview();return}
+  if(act==='preview-close'){var pv=document.getElementById('previewov');if(pv)pv.classList.remove('open');return}
+  if(act==='art-pub'){await sb.from('articles').update({status:'publie',published_at:new Date().toISOString()}).eq('id',id);toast('Publié');return loadArticles()}
+  if(act==='art-unpub'){await sb.from('articles').update({status:'brouillon'}).eq('id',id);toast('Dépublié');return loadArticles()}
+  if(act==='art-del'){if(await askConfirm('Cet article ira à la corbeille. Tu pourras le restaurer pendant 7 jours.','Mettre cet article à la corbeille ?')){await sb.from('articles').update({deleted_at:new Date().toISOString()}).eq('id',id);toast('Mis à la corbeille');loadArticles()}return}
+  // Événements
+  if(act==='pick-affiche'){openImagePicker(function(u){$('#e-affiche').value=u});return}
+  if(act==='evt-pin'){var on=t.getAttribute('data-on')==='1';await sb.from('evenements').update({epingle:!on}).eq('id',id);loadEvenements();return}
+  if(act==='evt-accueil'){var on=t.getAttribute('data-on')==='1';if(!on){var c=await sb.from('evenements').select('id',{count:'exact',head:true}).is('deleted_at',null).eq('en_accueil',true);if((c.count||0)>=3){toast('Maximum 3 événements en page d\'accueil.');return}}await sb.from('evenements').update({en_accueil:!on}).eq('id',id);toast(!on?'Ajouté à l\'accueil':'Retiré de l\'accueil');loadEvenements();return}
+  if(act==='evt-new')return evtEditor(null);
+  if(act==='evt-cancel')return loadEvenements();
+  if(act==='evt-save')return evtSave();
+  if(act==='evt-edit'){var r2=await sb.from('evenements').select('*').eq('id',id).single();return evtEditor(r2.data)}
+  if(act==='evt-del'){if(await askConfirm('Cet événement ira à la corbeille. Tu pourras le restaurer pendant 7 jours.','Mettre cet événement à la corbeille ?')){await sb.from('evenements').update({deleted_at:new Date().toISOString()}).eq('id',id);toast('Mis à la corbeille');loadEvenements()}return}
+  if(act==='ag-new')return agEditor(null);
+  if(act==='ag-cancel')return loadAgenda();
+  if(act==='ag-save')return agSave();
+  if(act==='ag-edit'){var ra=await sb.from('agenda').select('*').eq('id',id).single();return agEditor(ra.data)}
+  if(act==='ag-del'){if(await askConfirm('Cette entrée ira à la corbeille. Tu pourras la restaurer pendant 7 jours.','Mettre cette entrée à la corbeille ?')){await sb.from('agenda').update({deleted_at:new Date().toISOString()}).eq('id',id);toast('Mis à la corbeille');loadAgenda()}return}
+  // Photos
+  if(act==='pho-vis'){var on=t.getAttribute('data-on')==='1';await sb.from('photos').update({public_galerie:!on}).eq('id',id);loadPhotos();return}
+  if(act==='pho-new')return phoEditor(null);
+  if(act==='pho-cancel')return loadPhotos();
+  if(act==='pho-save')return phoSave();
+  if(act==='pho-edit'){var r3=await sb.from('photos').select('*').eq('id',id).single();return phoEditor(r3.data)}
+  if(act==='pho-del'){if(await askConfirm('Cette photo ira à la corbeille. Tu pourras la restaurer pendant 7 jours.','Mettre cette photo à la corbeille ?')){await sb.from('photos').update({deleted_at:new Date().toISOString()}).eq('id',id);toast('Mis à la corbeille');loadPhotos()}return}
+  // Messages
+  if(act==='msg-read'){await sb.from('messages').update({lu:true}).eq('id',id);loadMessages();loadDash();return}
+  if(act==='msg-unread'){await sb.from('messages').update({lu:false}).eq('id',id);loadMessages();loadDash();return}
+  if(act==='msg-del'){if(await askConfirm('Ce message ira à la corbeille. Tu pourras le restaurer pendant 7 jours.','Mettre ce message à la corbeille ?')){await sb.from('messages').update({deleted_at:new Date().toISOString()}).eq('id',id);toast('Mis à la corbeille');loadMessages();loadDash()}return}
+  if(act==='idea-seen'){await sb.from('suggestions').update({vu:true}).eq('id',id);loadIdees();loadDash();return}
+  if(act==='idea-unseen'){await sb.from('suggestions').update({vu:false}).eq('id',id);loadIdees();loadDash();return}
+  if(act==='idea-del'){if(await askConfirm('Cette idée sera définitivement supprimée.','Supprimer cette idée ?')){await sb.from('suggestions').delete().eq('id',id);toast('Idée supprimée');loadIdees();loadDash()}return}
+  // Paramètres
+  if(act==='doc-new')return docEditor(null);
+  if(act==='doc-cancel')return loadDocuments();
+  if(act==='doc-save')return docSave();
+  if(act==='doc-edit'){var rd=await sb.from('documents').select('*').eq('id',id).single();return docEditor(rd.data)}
+  if(act==='doc-del'){if(await askConfirm('Ce document ira à la corbeille. Tu pourras le restaurer pendant 7 jours.','Mettre ce document à la corbeille ?')){await sb.from('documents').update({deleted_at:new Date().toISOString()}).eq('id',id);toast('Mis à la corbeille');loadDocuments()}return}
+  if(act==='faq-new')return faqEditor(null);
+  if(act==='faq-cancel')return loadFaq();
+  if(act==='faq-save')return faqSave();
+  if(act==='faq-edit'){var rf=await sb.from('faq').select('*').eq('id',id).single();return faqEditor(rf.data)}
+  if(act==='faq-del'){if(await askConfirm('Supprimer définitivement cette question ?','Supprimer la question ?')){await sb.from('faq').delete().eq('id',id);toast('Supprimée');loadFaq()}return}
+  if(act==='par-new')return parEditor(null);
+  if(act==='par-cancel')return loadPartenaires();
+  if(act==='par-save')return parSave();
+  if(act==='par-edit'){var rp=await sb.from('partenaires').select('*').eq('id',id).single();return parEditor(rp.data)}
+  if(act==='par-del'){if(await askConfirm('Ce partenaire ira à la corbeille. Tu pourras le restaurer pendant 7 jours.','Mettre ce partenaire à la corbeille ?')){await sb.from('partenaires').update({deleted_at:new Date().toISOString()}).eq('id',id);toast('Mis à la corbeille');loadPartenaires()}return}
+  if(act==='bur-new')return burEditor({});
+  if(act==='bur-cancel')return loadBureau();
+  if(act==='bur-save')return burSave();
+  if(act==='bur-edit'){var rm=await sb.from('membres').select('*').eq('id',id).single();return burEditor(rm.data)}
+  if(act==='bur-del'){if(await askConfirm('Ce membre sera définitivement retiré du bureau. Astuce : pour le cacher sans le supprimer, décoche « Visible sur le site » dans sa fiche.','Supprimer ce membre ?')){await sb.from('membres').delete().eq('id',id);toast('Membre supprimé');loadBureau()}return}
+  if(act==='pick-cover'){openImagePicker(function(u){$('#a-cover').value=u});return}
+  if(act==='pick-close'){closePicker();return}
+  if(act==='pagepick-close'){$('#pagepick').classList.remove('open');return}
+  if(act==='merch-save'){await sb.from('parametres').upsert({cle:'merch_actif',valeur:$('#m-actif').checked?'true':'false'});await sb.from('parametres').upsert({cle:'merch_intro',valeur:$('#m-intro').value.trim()});await sb.from('parametres').upsert({cle:'merch_boutique_url',valeur:$('#m-url').value.trim()});toast('Merch enregistré');return}
+  if(act==='col-add'){var nm=$('#coll-new').value.trim();if(!nm){toast('Donne un nom de collection.');return}await sb.from('collections').insert({nom:nm,actif:true,ordre:COLLS.length,type:'merch'});$('#coll-new').value='';toast('Collection ajoutée');return loadColls()}
+  if(act==='col-toggle'){var con=t.getAttribute('data-on')==='1';await sb.from('collections').update({actif:!con}).eq('id',id);loadColls();loadConcours();return}
+  if(act==='col-del'){if(await askConfirm('Cette collection ira à la corbeille (restaurable 7 jours). Les modèles ne sont pas supprimés, ils perdent juste ce rangement.','Mettre cette collection à la corbeille ?')){await sb.from('collections').update({deleted_at:new Date().toISOString()}).eq('id',id);toast('Mise à la corbeille');loadColls()}return}
+  if(act==='col-colors'){var cv=document.getElementById('colcol-'+id);await sb.from('collections').update({couleurs:(cv&&cv.value.trim())||null}).eq('id',id);toast('Couleurs enregistrées');return}
+  if(act==='mp-add'){var mf=document.getElementById('mpf-'+id).files[0];if(!mf){toast('Choisis une image.');return}toast('Envoi…');try{var miu=await uploadFile(mf);await sb.from('photos').insert({titre:(document.getElementById('mpt-'+id).value.trim()||null),image_url:miu,categorie:'Merch',collection:t.getAttribute('data-coll'),public_galerie:false});toast('Modèle ajouté')}catch(e){toast('Envoi échoué')}return loadColls()}
+  if(act==='mp-del'){if(await askConfirm('Ce modèle ira à la corbeille. Tu pourras le restaurer pendant 7 jours.','Mettre ce modèle à la corbeille ?')){await sb.from('photos').update({deleted_at:new Date().toISOString()}).eq('id',id);toast('Mis à la corbeille');loadColls()}return}
+  if(act==='concours-save'){await sb.from('parametres').upsert({cle:'concours_actif',valeur:$('#cc-actif').checked?'true':'false'});await sb.from('parametres').upsert({cle:'concours_intro',valeur:$('#cc-intro').value.trim()});toast('Concours enregistré');return}
+  if(act==='cc-year-add'){var yn=$('#cc-year-new').value.trim();if(!yn){toast('Donne une année (ex. 2025-2026).');return}await sb.from('collections').insert({nom:yn,actif:true,ordre:0,type:'concours'});$('#cc-year-new').value='';toast('Année ajoutée');return loadConcours()}
+  if(act==='cc-year-del'){if(await askConfirm('Cette année ira à la corbeille (restaurable 7 jours). Les logos ne sont pas supprimés, ils perdent juste ce rangement.','Mettre cette année à la corbeille ?')){await sb.from('collections').update({deleted_at:new Date().toISOString()}).eq('id',id);toast('Mise à la corbeille');loadConcours()}return}
+  if(act==='cc-logo-add'){var lf=document.getElementById('ccf-'+id).files[0];if(!lf){toast('Choisis une image de logo.');return}toast('Envoi…');try{var liu=await uploadFile(lf);await sb.from('photos').insert({titre:(document.getElementById('cct-'+id).value.trim()||null),image_url:liu,categorie:'Concours logos',collection:t.getAttribute('data-coll'),public_galerie:false});toast('Logo ajouté')}catch(e){toast('Envoi échoué')}return loadConcours()}
+  if(act==='cc-winner'){await sb.from('collections').update({gagnant_id:id}).eq('id',t.getAttribute('data-coll'));toast('Vainqueur désigné');return loadConcours()}
+  if(act==='cc-logo-del'){if(await askConfirm('Ce logo ira à la corbeille. Tu pourras le restaurer pendant 7 jours.','Mettre ce logo à la corbeille ?')){await sb.from('photos').update({deleted_at:new Date().toISOString()}).eq('id',id);toast('Mis à la corbeille');loadConcours()}return}
+  if(act==='backup-dl'){toast('Préparation de la sauvegarde…');try{var tbs=['articles','evenements','agenda','photos','documents','partenaires','collections','messages','parametres'];var out={_site:'mdl-vld.fr',_exporte_le:new Date().toISOString()};for(var bi=0;bi<tbs.length;bi++){var rr=await sb.from(tbs[bi]).select('*');out[tbs[bi]]=rr.data||[]}var blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download='sauvegarde-mdl-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);toast('Sauvegarde téléchargée')}catch(e){toast('Sauvegarde impossible')}return}
+  if(act==='aide-save'){var tls=['notion','onedrive','cloudflare','supabase','protonpass','github'];for(var ti=0;ti<tls.length;ti++){await sb.from('parametres').upsert({cle:'outil_'+tls[ti],valeur:$('#ol-'+tls[ti]).value.trim()});}toast('Liens enregistrés');return loadAide()}
+  if(act==='infos-save'){var kv={dir_pub_nom:$('#i-dirpub').value.trim(),dir_pub_annee:$('#i-dirannee').value.trim(),president_nom:$('#i-president').value.trim(),prix_adhesion:$('#i-prix').value.trim(),email_contact:$('#i-email').value.trim(),social_instagram:$('#i-insta').value.trim(),social_tiktok:$('#i-tiktok').value.trim(),social_youtube:$('#i-youtube').value.trim(),credit_technique:$('#i-credit').value.trim(),lycee_url:$('#i-lycee').value.trim(),hero_titre:$('#i-herotitre').value.trim(),hero_accent:$('#i-heroaccent').value.trim(),hero_sous_titre:$('#i-herosub').value.trim()};for(var kk in kv){await sb.from('parametres').upsert({cle:kk,valeur:kv[kk]})}toast('Informations enregistrées');return}
+  if(act==='annonce-save'){await sb.from('parametres').upsert({cle:'annonce_active',valeur:$('#an-active').checked?'true':'false'});await sb.from('parametres').upsert({cle:'annonce_titre',valeur:$('#an-titre').value.trim()});await sb.from('parametres').upsert({cle:'annonce_texte',valeur:$('#an-texte').value.trim()});await sb.from('parametres').upsert({cle:'annonce_lien',valeur:$('#an-lien').value.trim()});await sb.from('parametres').upsert({cle:'annonce_lien_label',valeur:$('#an-label').value.trim()});toast('Annonce enregistrée');return}
+  if(act==='stats-save'){for(var sk=1;sk<=3;sk++){await sb.from('parametres').upsert({cle:'stat'+sk+'_pre',valeur:$('#st'+sk+'-pre').value.trim()});await sb.from('parametres').upsert({cle:'stat'+sk+'_num',valeur:$('#st'+sk+'-num').value.trim()});await sb.from('parametres').upsert({cle:'stat'+sk+'_suf',valeur:$('#st'+sk+'-suf').value.trim()});await sb.from('parametres').upsert({cle:'stat'+sk+'_lbl',valeur:$('#st'+sk+'-lbl').value.trim()})}toast('Chiffres clés enregistrés');return}
+  if(act==='countdown-save'){await sb.from('parametres').upsert({cle:'countdown_actif',valeur:$('#cd-actif').checked?'true':'false'});await sb.from('parametres').upsert({cle:'countdown_label',valeur:$('#cd-label').value.trim()});await sb.from('parametres').upsert({cle:'countdown_date',valeur:$('#cd-date').value});await sb.from('parametres').upsert({cle:'countdown_lien',valeur:$('#cd-lien').value.trim()});await sb.from('parametres').upsert({cle:'countdown_btn_label',valeur:($('#cd-btnlabel')?$('#cd-btnlabel').value.trim():'')});toast('Compte à rebours enregistré');return}
+  if(act==='params-save')return paramsSave();
+  // Corbeille
+  if(act==='cb-restore'){await sb.from(t.getAttribute('data-tb')).update({deleted_at:null}).eq('id',id);toast('Restauré');return loadCorbeille()}
+  if(act==='cb-purge'){if(await askConfirm('Cet élément sera effacé pour de bon, sans retour possible.','Supprimer définitivement ?')){await sb.from(t.getAttribute('data-tb')).delete().eq('id',id);toast('Effacé définitivement');loadCorbeille()}return}
+  if(act==='cb-empty'){if(await askConfirm('Tout le contenu de la corbeille sera effacé pour de bon, sans retour possible.','Vider la corbeille ?')){for(var qi=0;qi<CB_TBS.length;qi++){await sb.from(CB_TBS[qi]).delete().not('deleted_at','is',null)}toast('Corbeille vidée');loadCorbeille()}return}
+});
+
+document.addEventListener('change',async function(e){
+  if(e.target && e.target.id==='pick-file'){var file=e.target.files[0];if(!file)return;try{var url=await uploadFile(file);closePicker();if(IMGCB)IMGCB(url);IMGCB=null}catch(err){toast('Envoi echoue')}}
+});
+/* ---------- ACCESSIBILITÉ (partagée avec le site public) ---------- */
+(function(){
+  var root=document.documentElement;
+  function load(){try{return JSON.parse(localStorage.getItem('mdl-a11y')||'{}')}catch(e){return {}}}
+  function save(s){try{localStorage.setItem('mdl-a11y',JSON.stringify(s))}catch(e){}}
+  var st=load();
+  function apply(){
+    root.classList.toggle('a11y-dys',!!st.dys);
+    root.classList.toggle('a11y-big',!!st.big);
+    root.classList.toggle('a11y-contrast',!!st.contrast);
+    var wantDark=(st.dark===undefined)?window.matchMedia('(prefers-color-scheme:dark)').matches:!!st.dark;
+    root.classList.toggle('dark',wantDark);
+    document.querySelectorAll('[data-a11y]').forEach(function(b){var k=b.getAttribute('data-a11y');if(k==='reset')return;var on=(k==='dark')?wantDark:!!st[k];b.classList.toggle('on',on);b.textContent=on?'Activé':'Activer';});
+  }
+  apply();
+  var btn=document.getElementById('a11yBtn'),panel=document.getElementById('a11yPanel');
+  if(btn&&panel){
+    btn.addEventListener('click',function(){panel.classList.toggle('open')});
+    document.addEventListener('click',function(e){if(!panel.contains(e.target)&&!btn.contains(e.target))panel.classList.remove('open')});
+    panel.addEventListener('click',function(e){var b=e.target.closest('[data-a11y]');if(!b)return;var k=b.getAttribute('data-a11y');if(k==='reset'){st={};}else{st[k]=!st[k];}save(st);apply();});
+  }
+})();
+/* ---------- GLISSER-DÉPOSER dans le sélecteur d'image ---------- */
+(function(){
+  var m=document.getElementById('imgpick');if(!m)return;
+  function stop(e){e.preventDefault();e.stopPropagation()}
+  ['dragenter','dragover'].forEach(function(ev){m.addEventListener(ev,function(e){stop(e);var d=m.querySelector('#pick-drop');if(d)d.classList.add('drag')})});
+  ['dragleave','dragend'].forEach(function(ev){m.addEventListener(ev,function(e){stop(e);var d=m.querySelector('#pick-drop');if(d&&(e.target===d||!m.contains(e.relatedTarget)))d.classList.remove('drag')})});
+  m.addEventListener('drop',async function(e){stop(e);var d=m.querySelector('#pick-drop');if(d)d.classList.remove('drag');var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(!f)return;if(!f.type||f.type.indexOf('image')<0){toast('Ce n\'est pas une image.');return}toast('Envoi…');try{var url=await uploadFile(f);closePicker();if(IMGCB)IMGCB(url);IMGCB=null}catch(err){toast('Envoi échoué')}});
+})();
+checkSession();
+</script>
+</body>
+</html>

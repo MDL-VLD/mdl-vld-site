@@ -1,0 +1,15 @@
+# Redirections des anciennes adresses vers les nouvelles pages
+# (evite les liens casses et preserve le referencement)
+/adhesion       /adherer       301
+/adhesion.html  /adherer       301
+/mdl            /apropos       301
+/mdl.html       /apropos       301
+/equipe         /apropos       301
+/equipe.html    /apropos       301
+/clubs          /partenaires   301
+/clubs.html     /partenaires   301
+/projets        /evenements    301
+/projets.html   /evenements    301
+/evenement-*    /evenements    301
+/credits        /              301
+/credits.html   /              301

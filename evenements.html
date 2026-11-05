@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#7d0f64">
+<title>Événements · Maison des Lycéens Viollet-le-Duc</title>
+<meta name="description" content="Tous les événements de la MDL du Lycée Viollet-le-Duc : bal, carnaval, Octobre Rose, soirées et temps forts de l'année.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MDL Viollet-le-Duc">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="MDL VLD · Événements">
+<meta property="og:description" content="Tous les événements de la MDL du Lycée Viollet-le-Duc : bal, carnaval, Octobre Rose, soirées et temps forts de l'année.">
+<meta property="og:url" content="https://mdl-vld.fr/evenements.html">
+<meta property="og:image" content="https://mdl-vld.fr/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Maison des Lycéens du Lycée Viollet-le-Duc">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MDL VLD · Événements">
+<meta name="twitter:description" content="Tous les événements de la MDL du Lycée Viollet-le-Duc : bal, carnaval, Octobre Rose, soirées et temps forts de l'année.">
+<meta name="twitter:image" content="https://mdl-vld.fr/assets/og-image.png">
+<link rel="icon" href="favicon.ico">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{--ink:#241019;--prune:#2d1a28;--mg:#7d0f64;--mg2:#63104f;--paper:#f6f2ef;--paper2:#efe8e3;--line:rgba(45,26,40,.12);--grey:#6d6169;--syne:'Syne',sans-serif;--body:'DM Sans',sans-serif;--serif:'Fraunces',serif}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+  .notice{background:var(--prune);color:#fff;text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:8px}
+  .notice b{color:#f3b9e2;font-weight:600}
+  nav{position:sticky;top:0;z-index:50;background:rgba(246,242,239,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand img{height:34px;width:auto;display:block}
+  .brand-name{font-family:var(--syne);font-weight:800;font-size:15px;letter-spacing:-.01em;line-height:1;color:var(--ink)}
+  .brand-name small{display:block;font-family:var(--body);font-weight:400;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-top:4px}
+  .nav-links{display:flex;align-items:center;gap:30px}
+  .nav-links a{font-size:14px;font-weight:500;color:var(--prune);opacity:.75;transition:opacity .2s}
+  .nav-links a:hover{opacity:1}
+  .nav-links a.active{opacity:1;color:var(--mg);font-weight:600}
+  .cta{display:inline-flex;align-items:center;gap:8px;background:var(--mg);color:#fff;font-family:var(--syne);font-weight:700;font-size:13px;letter-spacing:.02em;padding:11px 20px;border-radius:100px;transition:background .2s,transform .2s;cursor:pointer;border:none}
+  .cta:hover{background:var(--mg2);transform:translateY(-1px)}
+  .nav-links a.cta{opacity:1;color:#fff}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+  .burger span{width:24px;height:2px;background:var(--prune)}
+  .phero{position:relative;min-height:52vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+  .phero-bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.03)}
+  .phero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,6,15,.9) 4%,rgba(20,6,15,.5) 55%,rgba(20,6,15,.4) 100%)}
+  .phero-in{position:relative;z-index:2;width:100%;padding:0 0 52px}
+  .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#f3b9e2;font-weight:600;margin-bottom:18px}
+  .phero h1{font-family:var(--syne);font-weight:800;line-height:.95;letter-spacing:-.03em;font-size:clamp(46px,9vw,104px)}
+  .phero p{max-width:560px;margin-top:20px;font-size:clamp(16px,1.7vw,18px);color:rgba(255,255,255,.88)}
+  section{padding:80px 0}
+  .sec-title{font-family:var(--syne);font-weight:800;font-size:clamp(28px,4.5vw,46px);letter-spacing:-.02em;line-height:1;margin-bottom:10px}
+  .sec-title .dot{color:var(--mg)}
+  .sec-sub{color:var(--grey);font-size:16px;margin-bottom:40px}
+  .avenir{background:var(--prune);color:#fff;border-radius:16px;padding:14px;display:grid;grid-template-columns:300px 1fr;gap:32px;align-items:center;margin-bottom:8px}
+  .avenir img{width:100%;aspect-ratio:1/1.414;object-fit:cover;border-radius:10px}
+  .avenir .info{padding:16px 24px 16px 0}
+  .avenir .k{color:#f3b9e2;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;margin-bottom:14px}
+  .avenir h3{font-family:var(--syne);font-weight:800;font-size:clamp(26px,3.5vw,40px);letter-spacing:-.02em;line-height:1.02}
+  .avenir p{color:rgba(255,255,255,.8);margin:16px 0 22px;max-width:520px}
+  .avenir .meta{display:flex;gap:24px;flex-wrap:wrap;font-size:14px;margin-bottom:22px}
+  .avenir .meta .kk{color:rgba(255,255,255,.5);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+  .noavenir{color:var(--grey);font-size:15px;background:var(--paper2);border-radius:12px;padding:22px 26px;margin-bottom:8px}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .card{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1/1.414;display:block;background:var(--prune);border:none;cursor:pointer;text-align:left;padding:0;width:100%;font-family:inherit}
+  .card img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.6,.2,1)}
+  .card:hover img{transform:scale(1.06)}
+  .card .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(140deg,var(--mg),var(--prune));text-align:center}
+  .ph{overflow:hidden}
+  .ph-in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center}
+  .ph .ph-ic svg{width:44px;height:44px;color:#fff;opacity:.97}
+  .ph .ph-eyebrow{font-family:var(--syne);font-weight:700;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+  .ph .ph-deco{position:absolute;right:-16px;bottom:-26px;z-index:0;color:#fff;opacity:.09;line-height:0;pointer-events:none}
+  .ph .ph-deco svg{width:154px;height:154px}
+  .ph.g1{background:linear-gradient(140deg,#7d0f64,#2d1a28)}
+  .ph.g2{background:linear-gradient(140deg,#a3236b,#3a1226)}
+  .ph.g3{background:linear-gradient(150deg,#5e1655,#241019)}
+  .ph.g4{background:linear-gradient(140deg,#8a1a4f,#2d1a28)}
+  .card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,8,16,.82) 0%,rgba(20,8,16,.12) 45%,transparent 70%)}
+  .card-tag{position:absolute;top:14px;left:14px;z-index:2;background:rgba(246,242,239,.92);color:var(--prune);font-family:var(--syne);font-weight:700;font-size:10.5px;letter-spacing:.03em;padding:6px 11px;border-radius:100px}
+  .card-cap{position:absolute;left:16px;right:16px;bottom:16px;z-index:2;color:#fff}
+  .card-cap h3{font-family:var(--syne);font-weight:700;font-size:18px;letter-spacing:-.01em}
+  .card-cap p{font-size:12px;opacity:.82;margin-top:3px}
+  /* modal facon Netflix */
+  .ov{position:fixed;inset:0;z-index:100;background:rgba(20,6,15,.72);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:24px}
+  .ov.open{display:flex}
+  .modal{background:var(--paper);border-radius:18px;max-width:640px;width:100%;max-height:86vh;overflow:auto;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .modal-hero{position:relative;background:var(--prune);display:flex;align-items:center;justify-content:center;min-height:240px;padding:22px}
+  .modal-hero img{max-height:340px;max-width:100%;width:auto;border-radius:8px;display:block}
+  .modal-hero.ph{background:linear-gradient(140deg,var(--mg),var(--prune));min-height:200px}
+  .modal-hero.ph .ph-ic svg{width:52px;height:52px}
+  .modal-hero.ph .ph-deco svg{width:180px;height:180px}
+  .modal-close{position:absolute;top:14px;right:14px;z-index:3;width:38px;height:38px;border-radius:50%;border:none;background:rgba(20,6,15,.55);color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
+  .modal-close:hover{background:rgba(20,6,15,.9)}
+  .modal-body{padding:28px 30px 32px}
+  .modal-body .mtag{font-family:var(--syne);font-weight:800;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mg)}
+  .modal-body h3{font-family:var(--syne);font-weight:800;font-size:28px;letter-spacing:-.02em;margin:8px 0 14px}
+  .modal-body .mmeta{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;margin-bottom:16px;color:var(--ink)}
+  .modal-body .mmeta .kk{color:var(--grey);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+  .modal-body p.desc{color:var(--grey);font-size:15px}
+  footer{background:var(--ink);color:#fff;padding:70px 0 32px}
+  .foot-top{display:grid;grid-template-columns:1.9fr 1fr 1fr 1fr;gap:26px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .foot-brand{font-family:var(--syne);font-weight:800;font-size:20px}
+  .foot-brand-row{display:flex;align-items:center;gap:12px}.foot-logo{height:42px;width:auto;display:block}
+  .foot-brand p{font-family:var(--body);font-weight:400;font-size:14px;color:rgba(255,255,255,.5);margin-top:14px;max-width:320px}
+  .foot-social{display:flex;align-items:center;gap:16px;margin-top:22px}
+  .foot-social a{color:rgba(255,255,255,.6);display:flex;transition:color .2s}.foot-social a:hover{color:#f3b9e2}
+  .foot-social svg{width:20px;height:20px;fill:currentColor}
+  .foot-lycee{font-size:13px;font-weight:500;border-left:1px solid rgba(255,255,255,.22);padding-left:16px}
+  .foot-col h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:16px}
+  .foot-col a{display:block;font-size:14px;color:rgba(255,255,255,.7);padding:5px 0;transition:color .2s}.foot-col a:hover{color:#fff}
+  .foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:24px;font-size:12px;color:rgba(255,255,255,.4)}
+  .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.6,.2,1),transform .7s cubic-bezier(.2,.6,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  @media(max-width:1250px){
+    .nav-links{display:none;position:absolute;top:70px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--paper);border-bottom:1px solid var(--line);padding:8px 0;box-shadow:0 14px 30px rgba(45,26,40,.12)}.nav-links.open{display:flex}.nav-links a{padding:13px 32px;opacity:1}.nav-links a.cta{margin:10px 24px;justify-content:center}.burger{display:flex}.burger span{transition:transform .2s,opacity .2s}.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}.burger.open span:nth-child(2){opacity:0}.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+    section{padding:60px 0}
+    .cards{grid-template-columns:repeat(3,1fr)}
+    .avenir{grid-template-columns:1fr;gap:8px}.avenir img{aspect-ratio:16/10}.avenir .info{padding:6px 20px 22px}
+    .modal-hero img{max-height:260px}
+    .foot-top{grid-template-columns:1fr 1fr;gap:30px}footer{padding:54px 0 28px}
+  }
+  @media(max-width:560px){
+    .wrap{padding:0 18px}section{padding:46px 0}
+    .cards{grid-template-columns:repeat(2,1fr);gap:12px}
+    .foot-top{grid-template-columns:1fr;gap:22px}.foot-bottom{flex-direction:column;gap:6px}
+  }
+</style>
+<style>.bn-abbr{display:none}@media(max-width:340px){.bn-full{display:none}.bn-abbr{display:inline}}</style>
+</head>
+<body>
+<a href="#main" style="position:absolute;left:8px;top:-60px;z-index:9999;background:#7d0f64;color:#fff;padding:10px 16px;border-radius:6px;font-size:13px;text-decoration:none;transition:top .2s" onfocus="this.style.top='8px'" onblur="this.style.top='-60px'">Aller au contenu</a>
+<nav>
+  <div class="wrap nav-in">
+    <a href="index.html" class="brand"><img loading="lazy" src="assets/logo.png" alt="MDL"><span class="brand-name"><span class="bn-full">MDL Viollet-le-Duc</span><span class="bn-abbr">MDL VLD</span><small>Maison des Lycéens</small></span></a>
+    <div class="nav-links">
+      <a href="apropos.html">À propos</a>
+      <a href="evenements.html" class="active">Événements</a><a href="planning.html">Agenda</a>
+      <a href="actu.html">Actualités</a>
+      <a href="galerie.html">Galerie</a>
+      <a href="contact.html">Contact</a>
+      <a href="adherer.html" class="cta">Adhérer</a><a href="admin.html" title="Espace membres" aria-label="Espace membres" style="opacity:.4;display:inline-flex;align-items:center;color:var(--prune)"><svg viewBox="0 0 16 16" style="width:15px;height:15px;fill:currentColor" aria-hidden="true"><path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2m3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/></svg><span class="ms-lbl">Espace membres</span></a>
+    </div>
+    <div class="burger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<nav class="crumb" aria-label="Fil d'Ariane"><div class="wrap"><a href="index.html">Accueil</a><span class="crumb-sep" aria-hidden="true">›</span><span class="crumb-cur" id="crumbCur"></span></div></nav>
+<script>(function(){var m={apropos:'À propos',evenements:'Événements',planning:'Agenda',actu:'Actualités',galerie:'Galerie',contact:'Contact',adherer:'Adhérer',merch:'Merch',documents:'Documents',partenaires:'Partenaires','concours-logos':'Concours de logos',faq:'FAQ','mentions-legales':'Mentions légales',confidentialite:'Confidentialité',cgu:'CGU',cgv:'CGV'};var p=(location.pathname.split('/').pop()||'').replace(/\.html$/,'')||'index';var c=document.getElementById('crumbCur'),b=document.querySelector('.crumb');if(!c||!b)return;if(!m[p]){b.style.display='none';return}c.textContent=m[p];})();</script>
+
+<header id="main" class="phero">
+  <div class="phero-bg" style="background-image:url(assets/lycee-facade2.jpg)"></div>
+  <div class="wrap phero-in">
+    <div class="eyebrow rv">La vie du lycée</div>
+    <h1 class="rv">Événements</h1>
+    <p class="rv">Soirées, temps forts et rendez-vous de l'année, organisés par la MDL.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div id="avenir-zone" class="rv"></div>
+    <div style="margin-top:64px">
+      <div class="sec-title rv">Tous nos événements<span class="dot">.</span></div>
+      <p class="sec-sub rv">Voici les principaux événements que la MDL organise au fil de l'année (elle peut en organiser bien d'autres selon les envies et les moyens). Clique sur un événement pour en savoir plus. À noter : les dates visibles sur les affiches ne sont pas forcément celles de l'année en cours, elles changent chaque année.</p>
+    </div>
+    <div class="cards" id="grid"><p style="color:var(--grey)">La MDL organise de nombreux événements tout au long de l'année : le Bal des Terminales, le carnaval, Octobre Rose, des soirées à thème, la Course contre la Faim et bien d'autres, imaginés et portés par les élèves.</p></div>
+  </div>
+</section>
+
+<style>.ideabox{background:var(--prune);color:#fff;border-radius:20px;padding:38px 34px;margin-top:8px}.ideabox .eyebrow{color:#f3b9e2;font-family:var(--syne);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase}.ideabox h2{font-family:var(--syne);font-weight:800;font-size:26px;margin:8px 0 8px}.ideabox p.ib-lead{color:rgba(255,255,255,.82);font-size:15px;margin-bottom:18px;max-width:560px}.ideabox textarea{width:100%;min-height:92px;border-radius:12px;border:none;padding:14px;font:inherit;font-size:15px;resize:vertical;background:#fff;color:var(--ink)}.ib-row{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}.ib-row input{flex:1;min-width:180px;border-radius:100px;border:none;padding:12px 18px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}.ideabox .cta{background:var(--mg);color:#fff;border:none;cursor:pointer}.ideabox .cta:disabled{opacity:.6;cursor:default}.ib-msg{margin-top:12px;font-size:14px;min-height:18px}@media(max-width:560px){.ib-row .cta{width:100%;justify-content:center}}</style>
+<section style="padding-top:8px"><div class="wrap">
+  <div style="max-width:1180px;margin:0 auto 44px;border-top:1px solid var(--line)"></div>
+  <div class="ideabox rv">
+    <div class="eyebrow">À toi de jouer</div>
+    <h2>Une idée d'événement ?</h2>
+    <p class="ib-lead">Propose ton idée au bureau de la MDL : un thème, une sortie, une soirée… Laisse ton prénom ou reste anonyme, comme tu préfères.</p>
+    <form id="idea-form" onsubmit="return submitIdea(event)">
+      <textarea id="idea-txt" required maxlength="1000" placeholder="Ton idée : type d'événement, thème, période souhaitée…"></textarea>
+      <div class="ib-row"><input id="idea-prenom" maxlength="60" placeholder="Ton prénom (facultatif)"><button class="cta" type="submit" id="idea-btn">Envoyer mon idée</button></div>
+      <p class="ib-msg" id="idea-msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</div></section>
+
+<div class="ov" id="ov" onclick="if(event.target===this)closeEv()">
+  <div class="modal" id="modal"></div>
+</div>
+
+
+<section class="mfaq"><div class="wrap">
+<h2>Questions fréquentes</h2>
+<p class="mfaq-sub">Les événements de la MDL, en bref.</p>
+<details><summary>Quels événements organise la MDL ?</summary><div class="a">Au fil de l'année : le Bal des Terminales, le carnaval, des soirées à thème, Octobre Rose, et d'autres projets selon les envies et les moyens.</div></details>
+<details><summary>Où voir les dates exactes ?</summary><div class="a">Toutes les dates sont réunies sur la page Agenda, en vue calendrier ou en vue planning.</div></details>
+<details><summary>Comment participer ?</summary><div class="a">Il faut être adhérent de la MDL. Quand un événement a une billetterie, le lien est indiqué sur sa fiche.</div></details>
+<p class="more">Une autre question ? <a href="faq.html">Voir la FAQ complète</a> ou <a href="contact.html">nous écrire</a>.</p>
+</div></section>
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="foot-brand-row"><img loading="lazy" src="assets/logo.png" alt="" class="foot-logo"><span>MDL Viollet-le-Duc</span></div>
+        <p>La Maison des Lycéens du Lycée Viollet-le-Duc.<br>Villiers-Saint-Frédéric (78640), Yvelines, France.<br>Horaires : lundi-vendredi, 8h-18h.</p>
+        <div class="foot-social">
+          <a href="https://www.instagram.com/mdl.vld/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.9 5.9 0 0 0-2.12 1.38A5.9 5.9 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91a5.9 5.9 0 0 0 1.38 2.12 5.9 5.9 0 0 0 2.12 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.9 5.9 0 0 0 2.12-1.38 5.9 5.9 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.9 5.9 0 0 0-1.38-2.12A5.9 5.9 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0m0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84M12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4m6.41-10.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44"/></svg></a>
+          <a href="https://www.tiktok.com/@mdl.vld" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82a4.28 4.28 0 0 1-1.05-2.82h-3.2v12.9a2.59 2.59 0 0 1-2.59 2.5 2.59 2.59 0 0 1 0-5.18c.27 0 .53.04.77.12v-3.3a5.9 5.9 0 0 0-.77-.05 5.86 5.86 0 1 0 5.86 5.86V9.01a7.5 7.5 0 0 0 4.38 1.4V7.2a4.28 4.28 0 0 1-3.4-1.38"/></svg></a>
+          <a href="https://lyc-violletleduc.ac-versailles.fr/" target="_blank" rel="noopener" class="foot-lycee">Site du lycée Viollet-le-Duc</a>
+        </div>
+        <div class="foot-cta"><a href="https://search.google.com/local/writereview?placeid=ChIJCc3KzrOb5kcR2pEyC0TCt2g" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;background:#c9a84c;color:#fff;font-family:'Syne',sans-serif;font-weight:700;font-size:12px;padding:10px 18px;border-radius:100px;text-decoration:none">★ Laisser un avis Google</a><a href="adherer.html" class="foot-adh">Adhérer</a></div>
+      </div>
+      <div class="foot-col"><h4>Le site</h4><a href="apropos.html">À propos</a><a href="bureau.html">Le bureau</a><a href="evenements.html">Événements</a><a href="planning.html">Agenda</a><a href="actu.html">Actualités</a><a href="galerie.html">Galerie</a></div>
+      <div class="foot-col"><h4>Participer</h4><a href="adherer.html">Adhérer</a><a href="contact.html">Contact</a><a href="merch.html">Merch</a><a href="concours-logos.html">Concours</a></div><div class="foot-col"><h4>Ressources</h4><a href="faq.html">FAQ</a><a href="documents.html">Documents</a><a href="partenaires.html">Partenaires</a></div>
+    </div>
+    <div class="foot-bottom"><span><span class="nb">© 2026 MDL Viollet-le-Duc</span> · <span class="nb">Fait par les lycéens</span> · <span class="nb">Tous droits réservés</span></span><span><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="cgu.html">CGU</a> · <a href="cgv.html">CGV</a> · <a href="admin.html">Espace membres</a></span></div>
+  </div>
+</footer>
+
+<script>
+const SB_URL='https://ksvqjbcnqphnyxfpjhvz.supabase.co';
+const SB_KEY='sb_publishable_KJntHDOzJXgogIKxXNvWDg_p65OruJ0';
+const FALLBACK=[
+ {titre:"Bal des Terminales",date_affichee:"Juillet",lieu:"Salle polyvalente de Thoiry",description:"La soirée incontournable de la MDL : chaque année, le Bal des Terminales réunit les élèves pour fêter la fin de leur parcours au lycée, dans une ambiance unique.",affiche_url:"assets/affiche-bal.jpg",statut:"passe",tags:["Soirée"],epingle:true},
+ {titre:"Course contre la Faim",date_affichee:"Printemps",lieu:"Lycée Viollet-le-Duc",description:"La MDL organise la Course contre la Faim au lycée, en partenariat avec Action contre la Faim : une journée solidaire où tout l'établissement se mobilise et court pour la bonne cause.",affiche_url:"assets/affiche-ccf.jpg",statut:"passe",tags:["Solidarité"]},
+ {titre:"Octobre Rose",date_affichee:"Octobre",lieu:"Lycée Viollet-le-Duc",description:"En octobre, la MDL se mobilise contre le cancer du sein : vente de pins, journée où tout le lycée s'habille en rose, et l'intégralité des bénéfices reversée à une association de lutte contre le cancer du sein.",affiche_url:"assets/affiche-octobrose.webp",statut:"passe",tags:["Solidarité"]},
+ {titre:"Soirée Halloween",date_affichee:"Octobre",lieu:"Lycée Viollet-le-Duc",description:"La MDL décore le lycée aux couleurs d'Halloween, avec parfois un concours de déguisements et une tombola.",affiche_url:"assets/affiche-halloween.webp",statut:"passe",tags:["Festif"]},
+ {titre:"Fête de Noël",date_affichee:"Décembre",lieu:"Lycée Viollet-le-Duc",description:"La MDL décore le lycée pour les fêtes : concours de déguisements ou de pulls moches, et parfois une tombola avant les vacances.",affiche_url:"assets/affiche-noel.jpg",statut:"passe",tags:["Festif"]},
+ {titre:"Saint-Valentin",date_affichee:"Février",lieu:"Lycée Viollet-le-Duc",description:"Pour la fête des amoureux, la MDL organise une vente de roses en mousse à offrir partout dans le lycée.",affiche_url:"assets/affiche-stvalentin.webp",statut:"passe",tags:["Festif"]},
+ {titre:"Carnaval du lycée",date_affichee:"Mars",lieu:"Lycée Viollet-le-Duc",description:"Une journée festive au lycée : concours de déguisements et, parfois, une tombola.",affiche_url:"assets/affiche-carnaval.webp",statut:"passe",tags:["Festif"]},
+ {titre:"Journée de l'Élégance",date_affichee:"Printemps",lieu:"Lycée Viollet-le-Duc",description:"La Journée de l'Élégance invite à sublimer son quotidien au lycée : tenue soignée et créativité bienvenue, le style fait partie de la vie lycéenne.",affiche_url:"assets/affiche-elegance.jpg",statut:"passe",tags:["Thème"]},
+ {titre:"Semaine des Talents",date_affichee:"Mai",lieu:"Lycée Viollet-le-Duc",description:"La MDL donne la scène aux lycéens : chant, danse, humour, musique, art. Pendant une semaine, le lycée devient un théâtre et les talents sont à l'honneur.",affiche_url:null,statut:"passe",tags:["Culture"]},
+ {titre:"Les pulls du lycée",date_affichee:"Toute l'année",lieu:"Lycée Viollet-le-Duc",description:"Le tout nouveau merch du lycée, lancé en 2025-2026. Tout commence par un concours de logo ouvert à tous, élèves comme personnels, avant la vente des pulls.",affiche_url:null,statut:"passe",tags:["Nouveauté"]},
+ {titre:"Journées portes ouvertes",date_affichee:"Mars",lieu:"Lycée Viollet-le-Duc",description:"Lors des portes ouvertes, la MDL décore et présente aux visiteurs ce qu'est la Maison des Lycéens et tous les événements qu'elle organise.",affiche_url:null,statut:"passe",tags:["Portes ouvertes"]},
+ {titre:"Remise des diplômes",date_affichee:"Automne",lieu:"Lycée Viollet-le-Duc",description:"La MDL s'occupe des décorations et organise la prise de photos par classe, le diplôme en main, pour garder un souvenir de la remise.",affiche_url:null,statut:"passe",tags:["Cérémonie"]}
+];
+function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function evIcon(ev){
+  var t=(((ev.tags&&ev.tags[0])||'')+' '+(ev.titre||'')).toLowerCase();
+  function ico(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'}
+  if(/solidar|rose|faim|caritat|\bdon\b/.test(t))return ico('<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l8.8 8.6 8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/>');
+  if(/soir|\bbal\b|festi|halloween|no[eë]l|carnaval|f[eê]te/.test(t))return ico('<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>');
+  if(/culture|talent|musi|sc[eè]ne|chant/.test(t))return ico('<path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4M8 22h8"/>');
+  if(/[eé]l[eé]gance|th[eè]me|valentin|style/.test(t))return ico('<path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4L12 3z"/><path d="M19 14l.7 2 2 .8-2 .8-.7 2-.8-2-2-.8 2-.8.8-2z"/>');
+  if(/pull|merch|nouveau|logo|boutique/.test(t))return ico('<path d="M16 3l4 2-2 4-2-1v13H8V8L6 9 4 5l4-2 2 2h4l2-2z"/>');
+  if(/portes ouvertes|porte/.test(t))return ico('<path d="M4 21h16M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17"/><path d="M14 12h.01"/>');
+  if(/dipl[oô]me|remise|c[eé]r[eé]moni/.test(t))return ico('<path d="M22 9 12 5 2 9l10 4 10-4z"/><path d="M6 10.5V15c0 1 2.7 2.5 6 2.5s6-1.5 6-2.5v-4.5"/>');
+  if(/course|sport|\brun\b|match/.test(t))return ico('<circle cx="13" cy="4" r="1.7"/><path d="M6 20l3-5 4 2 1 3M9 15l-1-4 4-2 3 3 3 .5"/>');
+  return ico('<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>');
+}
+function gradClass(ev){var s=String((ev.tags&&ev.tags[0])||ev.titre||'');var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0}return 'g'+(h%4+1)}
+function phBlock(ev,cls){var ic=evIcon(ev);return '<div class="'+cls+' '+gradClass(ev)+'"><span class="ph-deco" aria-hidden="true">'+ic+'</span><span class="ph-in"><span class="ph-ic">'+ic+'</span><span class="ph-eyebrow">MDL Viollet-le-Duc</span></span></div>'}
+function coverHTML(ev,cls){return ev.affiche_url?('<img loading="lazy" src="'+ev.affiche_url+'" alt="'+esc(ev.affiche_alt||('Affiche : '+(ev.titre||'')))+'">'):phBlock(ev,cls)}
+function _today(){var d=new Date();d.setHours(0,0,0,0);return d}
+function isPast(ev){if(ev.date_evenement){return new Date(ev.date_evenement+'T00:00:00')<_today()}return ev.statut==='passe'}
+function isUpcoming(ev){if(ev.date_evenement){return new Date(ev.date_evenement+'T00:00:00')>=_today()}return ev.statut==='a_venir'}
+function cardHTML(ev,i){
+  return '<button class="card rv" style="transition-delay:'+((i%4)*60)+'ms" onclick="openEv('+i+')">'
+    +'<span class="card-tag">'+esc((ev.tags&&ev.tags[0])||'Événement')+'</span>'
+    +coverHTML(ev,'ph')
+    +'<div class="card-cap"><h3>'+esc(ev.titre)+'</h3><p>'+esc(ev.date_affichee||'')+'</p>'+(isPast(ev)?'<span style="display:inline-block;margin-top:8px;font-family:var(--syne);font-weight:700;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--grey);background:var(--paper2);border-radius:100px;padding:3px 9px">Terminé</span>':'')+'</div></button>';
+}
+let EVENTS=[];
+function render(data){
+  EVENTS=data;
+  var av=data.filter(isUpcoming).sort(function(a,b){return (a.date_evenement||'9999-99')<(b.date_evenement||'9999-99')?-1:1});
+  var zone=document.getElementById('avenir-zone');
+  if(av.length){
+    var e=av[0];
+    zone.innerHTML='<h2 class="sec-title" style="margin-bottom:24px">Prochain rendez-vous<span class="dot">.</span></h2>'
+      +'<div class="avenir">'+coverHTML(e,'ph')
+      +'<div class="info"><div class="k">À venir</div><h3>'+esc(e.titre)+'</h3>'
+      +'<div class="meta"><div><div class="kk">Quand</div>'+esc(e.date_affichee||'À préciser')+'</div><div><div class="kk">Où</div>'+esc(e.lieu||'Lycée Viollet-le-Duc')+'</div></div>'
+      +'<p>'+esc(e.description||'')+'</p>'
+      +(e.lien_billetterie?'<a class="cta" href="'+e.lien_billetterie+'" target="_blank" rel="noopener">Réserver</a>':'')
+      +'</div></div>';
+  } else {
+    zone.innerHTML='<div class="noavenir">Toutes les dates (événements, vacances, épreuves du bac) sont réunies dans l\'agenda.<br><a class="cta" href="planning.html" style="margin-top:18px">Voir l\'agenda</a></div>';
+  }
+  var ordered=data.slice().sort(function(a,b){return (isUpcoming(a)?0:1)-(isUpcoming(b)?0:1)});document.getElementById('grid').innerHTML=ordered.map(cardHTML).join('');
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+}
+function openEv(i){
+  var e=EVENTS[i];var m=document.getElementById('modal');
+  var hero=e.affiche_url
+    ?'<div class="modal-hero"><button class="modal-close" onclick="closeEv()" aria-label="Fermer">×</button><img loading="lazy" src="'+e.affiche_url+'" alt="'+esc(e.affiche_alt||('Affiche : '+(e.titre||'')))+'"></div>'
+    :'<div class="modal-hero ph '+gradClass(e)+'"><button class="modal-close" onclick="closeEv()" aria-label="Fermer">×</button><span class="ph-deco" aria-hidden="true">'+evIcon(e)+'</span><span class="ph-in"><span class="ph-ic">'+evIcon(e)+'</span><span class="ph-eyebrow">MDL Viollet-le-Duc</span></span></div>';
+  m.innerHTML=hero
+    +'<div class="modal-body"><div class="mtag">'+esc((e.tags&&e.tags[0])||'Événement')+'</div><h3>'+esc(e.titre)+'</h3>'
+    +'<div class="mmeta"><div><div class="kk">Quand</div>'+esc(e.date_affichee||'À préciser')+'</div><div><div class="kk">Où</div>'+esc(e.lieu||'Lycée Viollet-le-Duc')+'</div></div>'
+    +'<p class="desc">'+esc(e.description||'')+'</p>'+'<div class="mact" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">'+(e.date_evenement?'<button class="cta" onclick="evICS('+i+')">↓ Ajouter à mon calendrier</button>':'')+'<button class="cta" id="shareBtn" style="background:transparent;color:var(--mg);border:1.5px solid var(--mg)" onclick="shareEv('+i+')">Partager</button></div>'+'<div id="modal-album"></div></div>';
+  document.getElementById('ov').classList.add('open');if(e.id){try{history.replaceState(null,'','#ev-'+e.id)}catch(_){}}
+  if(e.id){try{supabase.createClient(SB_URL,SB_KEY).from('photos').select('image_url,alt,titre').eq('evenement_id',e.id).eq('public_galerie',true).is('deleted_at',null).limit(30).then(function(r){var ph=(r.data||[]).filter(function(x){return x.image_url});var el=document.getElementById('modal-album');if(!ph.length||!el)return;el.innerHTML='<div style="font-family:var(--syne);font-weight:800;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mg);margin:20px 0 10px">Album ('+ph.length+')</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">'+ph.map(function(x){return '<a href="'+esc(x.image_url)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+esc(x.image_url)+'" alt="'+esc(x.alt||x.titre||'')+'" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block"></a>'}).join('')+'</div>';});}catch(err){}}
+}
+function closeEv(){document.getElementById('ov').classList.remove('open');try{if(location.hash.indexOf('#ev-')===0)history.replaceState(null,'',location.pathname)}catch(_){}}
+function shareEv(i){var e=EVENTS[i];if(!e)return;var url=location.origin+location.pathname+(e.id?'#ev-'+e.id:'');var d={title:(e.titre||'Événement')+' · MDL Viollet-le-Duc',text:(e.titre||'')+(e.date_affichee?' · '+e.date_affichee:''),url:url};if(navigator.share){navigator.share(d).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(url);var b=document.getElementById('shareBtn');if(b){var o=b.textContent;b.textContent='Lien copié ✓';setTimeout(function(){b.textContent=o},1800)}}else{prompt('Copie ce lien :',url)}}
+async function submitIdea(ev){ev.preventDefault();var t=(document.getElementById('idea-txt').value||'').trim();var msg=document.getElementById('idea-msg'),btn=document.getElementById('idea-btn');if(!t){msg.style.color='#ffd0d0';msg.textContent='Écris ton idée avant d\'envoyer.';return false}btn.disabled=true;btn.textContent='Envoi…';try{var sb=supabase.createClient(SB_URL,SB_KEY);var r=await sb.from('suggestions').insert({idee:t,prenom:(document.getElementById('idea-prenom').value||'').trim()||null});if(r.error)throw r.error;document.getElementById('idea-form').reset();msg.style.color='#c9f0d2';msg.textContent='Merci ! Ton idée a bien été transmise au bureau.';}catch(e){msg.style.color='#ffd0d0';msg.textContent='Envoi impossible pour le moment. Réessaie dans un instant.';}btn.disabled=false;btn.textContent='Envoyer mon idée';return false}
+function evICS(i){var e=EVENTS[i];if(!e||!e.date_evenement)return;function pad(n){return('0'+n).slice(-2)}function dp(iso,plus){var d=new Date(iso+'T00:00:00');if(plus)d.setDate(d.getDate()+1);return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())}function ie(s){return String(s==null?'':s).replace(/([,;\\])/g,'\\$1').replace(/\n/g,'\\n')}var stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MDL VLD//Evenement//FR','METHOD:PUBLISH','BEGIN:VEVENT','UID:'+((e.id||Math.random().toString(36).slice(2)))+'@mdl-vld.fr','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+dp(e.date_evenement),'DTEND;VALUE=DATE:'+dp(e.date_evenement,true),'SUMMARY:'+ie(e.titre||'Événement MDL'),(e.lieu?'LOCATION:'+ie(e.lieu):''),(e.lien_billetterie?'URL:'+ie(e.lien_billetterie):''),'END:VEVENT','END:VCALENDAR'].filter(Boolean);var blob=new Blob([L.join('\r\n')],{type:'text/calendar'});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=((e.titre||'evenement').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40)||'evenement')+'.ics';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeEv()});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+(async function(){
+  var data=null;
+  try{
+    var sb=supabase.createClient(SB_URL,SB_KEY);
+    var r=await sb.from('evenements').select('*').order('epingle',{ascending:false}).order('titre');
+    if(!r.error && r.data && r.data.length) data=r.data;
+  }catch(err){}
+  render(data||FALLBACK);
+  var _h=(location.hash||'').match(/^#ev-(.+)$/);if(_h){var _i=EVENTS.findIndex(function(x){return String(x.id)===_h[1]});if(_i>=0)openEv(_i);}
+})();
+</script>
+<script>(function(){var b=document.querySelector(".burger"),n=document.querySelector(".nav-links");if(b&&n){b.addEventListener("click",function(){n.classList.toggle("open");b.classList.toggle("open")});n.addEventListener("click",function(e){if(e.target.closest("a")){n.classList.remove("open");b.classList.remove("open")}})}})();(function(){var p=(location.pathname.split("/").pop()||"").replace(/\.html$/,"")||"index";document.querySelectorAll(".nav-links a").forEach(function(a){var h=(a.getAttribute("href")||"").split("/").pop().replace(/\.html$/,"");if(h&&h===p&&!a.classList.contains("cta"))a.classList.add("active")})})();</script>
+<style id="a11y-css">
+  @font-face{font-family:'OpenDyslexic';font-style:normal;font-weight:400;font-display:swap;src:url('https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5.3.0/files/opendyslexic-latin-400-normal.woff2') format('woff2')}
+  @font-face{font-family:'OpenDyslexic';font-style:normal;font-weight:700;font-display:swap;src:url('https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5.3.0/files/opendyslexic-latin-700-normal.woff2') format('woff2')}
+  html.a11y-dys, html.a11y-dys *{font-family:'OpenDyslexic','DM Sans',sans-serif !important;letter-spacing:normal !important}
+  html.a11y-big{zoom:1.15}
+  html.a11y-contrast{--grey:#180d13;--line:rgba(45,26,40,.6)}
+  html.a11y-contrast body{color:#120a0f}
+  html.a11y-contrast a:not(.cta):not(.btn):not(.chip):not(.brand){text-decoration:underline}
+  html.dark.a11y-contrast{--grey:#f6f1f4;--line:rgba(255,255,255,.55)}
+  html.dark.a11y-contrast body{color:#fff}
+  html.dark.a11y-contrast a:not(.cta):not(.btn):not(.chip):not(.brand){text-decoration:underline}
+  .a11y-btn{position:fixed;right:18px;bottom:18px;z-index:300;width:50px;height:50px;border-radius:50%;background:#7d0f64;color:#fff;border:none;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.28);font-size:22px;display:flex;align-items:center;justify-content:center}
+  .a11y-btn:hover{background:#63104f}
+  .totop{position:fixed;left:18px;bottom:18px;z-index:300;width:46px;height:46px;border-radius:50%;background:#fff;color:#7d0f64;border:1px solid #e7e1ea;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.22);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility .25s}
+  .totop.show{opacity:1;visibility:visible;transform:translateY(0)}
+  .totop:hover{background:#7d0f64;color:#fff}
+  .ms-lbl{display:none}
+  .brand-name{white-space:nowrap}
+  @media(max-width:560px){
+    .brand-name{white-space:nowrap;font-size:14px}
+    .brand-name small{font-size:8.5px;letter-spacing:.1em}
+  }
+  @media(max-width:400px){
+    .brand-name{font-size:13px}
+    .hero h1,.phero h1,.lhead h1{font-size:clamp(30px,10vw,42px);overflow-wrap:break-word;word-break:break-word}
+  }
+  .nb{white-space:nowrap}
+  .br-m{display:none}
+  .foot-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .foot-cta a{margin-top:0!important}
+  .foot-adh{display:inline-flex;align-items:center;background:var(--mg);color:#fff;font-family:var(--syne),'Syne',sans-serif;font-weight:700;font-size:12px;padding:10px 18px;border-radius:100px;text-decoration:none}
+  .foot-adh:hover{background:var(--mg2,#63104f)}
+  @media(max-width:1250px){
+    .foot-top{grid-template-columns:1fr 1fr 1fr;gap:28px}
+    .foot-brand{grid-column:1 / -1}
+    .foot-brand-row span{white-space:nowrap}
+    .foot-bottom{flex-direction:column;align-items:center;text-align:center;gap:8px;line-height:1.9}
+    .foot-bottom a{white-space:nowrap}
+    footer{padding-bottom:84px}
+  }
+  @media(max-width:560px){
+    .br-m{display:block}
+    .foot-top{grid-template-columns:1fr;gap:22px}
+    .stat{text-align:center}
+    .annonce-in{justify-content:center;text-align:center}
+    .annonce-txt{justify-content:center}
+    .hero-actions{flex-direction:column;align-items:stretch}
+    .hero-actions>a{justify-content:center;text-align:center;width:100%}
+    .btn-txt{border:1.5px solid rgba(255,255,255,.55);border-radius:100px;padding:14px 20px}
+  }
+  @media(max-width:1263px){.wrap{padding-left:clamp(24px,5vw,72px);padding-right:clamp(24px,5vw,72px)}}
+  
+  @media(max-width:1250px){
+    .nav-links.open{position:fixed!important;left:0;right:0;top:70px;z-index:120;border-radius:0 0 18px 18px;box-shadow:0 18px 44px rgba(45,26,40,.22);padding:8px 0 16px!important;max-height:calc(100vh - 70px);overflow:auto}
+    .nav-links.open a:not(.cta){margin:0 12px!important;border-radius:0!important;padding:16px 12px!important;font-size:16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);opacity:1;background:transparent!important}
+    .nav-links.open a:not(.cta)::after{content:"\203A";color:var(--mg);font-family:var(--syne);font-weight:800;font-size:19px;opacity:.55;margin-left:12px}
+    .nav-links.open a:not(.cta):hover,.nav-links.open a:not(.cta):active{background:var(--paper2)!important;border-radius:12px!important}
+    .nav-links.open a.active{color:var(--mg)}
+    .nav-links.open a.cta{margin:14px 16px 4px!important;justify-content:center}
+    .nav-links.open a[href="admin.html"]{border:1px solid var(--line);border-radius:100px!important;margin:8px 16px 4px!important;padding:14px 16px!important;justify-content:flex-start}
+    .nav-links.open a[href="admin.html"]::after{content:none}
+    html.dark .nav-links.open{box-shadow:0 18px 44px rgba(0,0,0,.55)}
+  }
+  .mfaq{background:var(--paper2,#efe8e3);padding:56px 0}
+  .mfaq .wrap{max-width:1200px}
+  .mfaq h2{font-family:var(--syne);font-weight:800;font-size:clamp(24px,3.5vw,32px);letter-spacing:-.01em;margin-bottom:8px}
+  .mfaq .mfaq-sub{color:var(--grey);margin-bottom:24px}
+  .mfaq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 20px;margin-bottom:10px}
+  .mfaq summary{font-family:var(--syne);font-weight:700;font-size:15px;padding:16px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .mfaq summary::-webkit-details-marker{display:none}
+  .mfaq summary::after{content:"+";color:var(--mg);font-size:20px;font-weight:400}
+  .mfaq details[open] summary::after{content:"-"}
+  .mfaq .a{color:var(--grey);font-size:14.5px;line-height:1.6;padding:0 0 18px}
+  .mfaq .more{margin-top:20px;font-size:14px;color:var(--grey)}
+  .mfaq .more a{color:var(--mg);font-weight:600;text-decoration:none}
+  .mfaq .more a:hover{text-decoration:underline}
+  html.dark .mfaq{background:#1b1426}
+  html.dark .mfaq details{background:#1e1726;border-color:rgba(255,255,255,.1)}
+  .crumb{position:static;z-index:auto;backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--paper2,#efe8e3);border-bottom:1px solid var(--line)}
+  .crumb .wrap{display:flex;align-items:center;gap:8px;padding:9px 32px;font-size:12.5px;color:var(--grey)}
+  .crumb a{color:var(--grey);text-decoration:none}
+  .crumb a:hover{color:var(--mg);text-decoration:underline}
+  .crumb-sep{opacity:.55}
+  .crumb-cur{color:var(--ink);font-weight:600}
+  html.dark .crumb{background:#1b1426;border-color:rgba(255,255,255,.1)}
+  @media(max-width:560px){.crumb .wrap{padding:8px 18px}}
+  .nav-links a.active{opacity:1;color:var(--mg);font-weight:600}
+  html.a11y-dys .a11y-btn,html.a11y-dys .totop{height:50px;width:50px;line-height:normal}
+  .foot-col h4{padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.14);display:inline-block}
+  @media(max-width:560px){
+    .foot-brand{font-size:16px!important}
+    .foot-bottom{text-align:center;align-items:center;justify-content:center}
+  }
+  @media(max-width:1250px){
+    .nav-links a:not(.cta){margin:2px 14px;border-radius:12px;padding:12px 18px!important}
+    .nav-links a:not(.cta):hover,.nav-links a:not(.cta):active{background:var(--paper2)}
+    .nav-links a[href="admin.html"]{border:1px solid var(--line);border-radius:100px;margin:12px 24px 6px;justify-content:flex-start}
+  }
+  @media(max-width:1250px){
+    .nav-links a[href="admin.html"]{opacity:1!important}
+    .ms-lbl{display:inline;margin-left:12px;font-weight:600;color:var(--prune)}
+    .nav-links a:hover,.nav-links a:active{background:var(--paper2)}
+  }
+  html.dark .totop{background:#1e1726;color:#f3b9e2;border-color:rgba(255,255,255,.14)}
+  html.dark .legal .col{background:#1e1726!important;border-color:rgba(255,255,255,.1)!important}
+  html.dark .legal p,html.dark .legal li{color:#c9c0c7!important}
+  html.dark .a11y-btn,html.dark .totop{box-shadow:none!important}
+  a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #7d0f64;outline-offset:2px;border-radius:4px}
+  html.dark a:focus-visible,html.dark button:focus-visible,html.dark input:focus-visible,html.dark textarea:focus-visible,html.dark select:focus-visible{outline-color:#f3b9e2}
+  html.a11y-dys .cta,html.a11y-dys .btn,html.a11y-dys .chip,html.a11y-dys .ag-tab,html.a11y-dys .sec-link,html.a11y-dys .a11y-opt button{white-space:normal;height:auto;line-height:1.25}
+  @media(max-width:560px){
+    html,body{overflow-x:hidden}
+    .phero h1{font-size:clamp(30px,9vw,40px)!important;overflow-wrap:break-word}
+    .phero-in{padding-bottom:56px!important}
+    footer{padding-bottom:88px!important}
+  }
+  .a11y-panel{position:fixed;right:18px;bottom:78px;z-index:300;background:#fff;border:1px solid #e7e1ea;border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.2);padding:16px 18px;width:250px;display:none;font-family:'DM Sans',sans-serif}
+  .a11y-panel.open{display:block}
+  .a11y-panel h4{font-family:'Syne',sans-serif;font-weight:800;font-size:13px;margin:0 0 12px;color:#241019}
+  .a11y-opt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;font-size:14px;color:#241019;border-top:1px solid #eee}
+  .a11y-opt:first-of-type{border-top:none}
+  .a11y-opt button{background:#f3e7ef;border:none;border-radius:100px;padding:6px 13px;font-size:12px;font-weight:700;cursor:pointer;color:#7d0f64;font-family:'Syne',sans-serif;white-space:nowrap}
+  .a11y-opt button.on{background:#7d0f64;color:#fff}
+  html.dark{--paper:#141019;--paper2:#1c1524;--line:rgba(255,255,255,.12);--grey:#b3a9b1;--ink:#ece7ea;--prune:#ece7ea}
+  html.dark footer{background:#0f0b13!important}
+  html.dark .feat,html.dark .ctaband,html.dark .avenir{background:#1b1426!important}
+  html.dark .card-tag{color:#241019!important}
+  html.dark ::placeholder{color:#8a808a!important}
+  html.dark body{background:#141019;color:#ece7ea}
+  html.dark nav{background:rgba(20,15,25,.88)!important}
+  html.dark .ag-tab{background:#1e1726!important;color:#ece7ea!important;border-color:rgba(255,255,255,.14)!important}
+  html.dark .ag-tab.on{background:var(--mg)!important;color:#fff!important}
+  html.dark .cta-light{color:#241019!important}
+  html.dark .acard,html.dark .acard-body h3{color:#ece7ea!important}
+  html.dark .annonce-band{background:#1b1426!important;color:#ece7ea!important}
+  html.dark .annonce-band .cta{background:var(--mg)!important;color:#fff!important}
+  html.dark .role{background:#1e1726!important;color:#f3b9e2!important;border-color:rgba(255,255,255,.14)!important}
+  html.dark .article-content,html.dark .article-content p,html.dark .article-content li{color:#e7e0e6!important}
+  html.dark .nav-links a{color:#ece7ea!important}
+  html.dark .brand-name,html.dark .brand-name small{color:#ece7ea!important}
+  html.dark .burger span{background:#ece7ea!important}
+  html.dark .card,html.dark .acard,html.dark .cbox,html.dark .benefit,html.dark .step,html.dark .gov-card,html.dark .mission,html.dark .drow,html.dark .lrow,html.dark .ag-row,html.dark .cal-cell,html.dark .pcard,html.dark .mcard,html.dark .faq details,html.dark .gov-note .box{background:#1e1726!important;border-color:rgba(255,255,255,.1)!important}
+  html.dark .join{background:#1b1426!important}
+  html.dark .finp,html.dark .fta,html.dark .search,html.dark .chip{background:#1e1726!important;color:#ece7ea!important;border-color:rgba(255,255,255,.14)!important}
+  html.dark .chip.active{background:var(--mg)!important;color:#fff!important}
+  html.dark .cal-cell.empty{background:transparent!important;border:none!important}
+  html.dark .cal-cell.d-vacances{background:#152318!important}html.dark .cal-cell.d-ferie{background:#231e13!important}html.dark .cal-cell.d-evenement{background:#231522!important}html.dark .cal-cell.d-bac{background:#1d1923!important}html.dark .cal-cell.d-autre{background:#151a27!important}
+  html.dark .legal h2,html.dark .mail,html.dark .addr,html.dark .idcard dd,html.dark .about-body .hl,html.dark .intro-body .hl,html.dark .cbox h2,html.dark .step h3,html.dark .benefit h3,html.dark .gov-card h3,html.dark .mission h3,html.dark .drow h3,html.dark .lrow h3,html.dark .ag-row h3,html.dark .pcard h3,html.dark .mcap,html.dark .dnum,html.dark .sec-title,html.dark .ag-mtitle,html.dark .merch-sub,html.dark .cal-title{color:#ece7ea!important}
+  html.dark .cal-nav{background:#1e1726!important;border-color:rgba(255,255,255,.12)!important;color:#ece7ea!important}
+  html.dark .mc-name,html.dark details p,html.dark .desc{color:#b3a9b1!important}
+  html.dark .a11y-panel{background:#1e1726!important;color:#ece7ea}
+  html.dark .a11y-panel h4,html.dark .a11y-opt{color:#ece7ea}
+  html.dark .a11y-opt{border-color:rgba(255,255,255,.1)}
+  html.a11y-big .a11y-btn,html.a11y-big .a11y-panel{zoom:.87}
+</style>
+<button class="totop" id="toTop" aria-label="Revenir en haut de la page" title="Revenir en haut"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>(function(){var t=document.getElementById("toTop");if(!t)return;function u(){t.classList.toggle("show",window.scrollY>420)}window.addEventListener("scroll",u,{passive:true});u();t.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})})})();</script>
+<button class="a11y-btn" id="a11yBtn" aria-label="Options d'accessibilité" title="Accessibilité"><svg viewBox="0 0 24 24" style="width:24px;height:24px;fill:currentColor" aria-hidden="true"><path d="M12 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm9 6h-6v13a1 1 0 1 1-2 0v-6h-2v6a1 1 0 1 1-2 0V8H3a1 1 0 1 1 0-2h18a1 1 0 1 1 0 2Z"/></svg></button>
+<div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="Options d'accessibilité">
+  <h4>Accessibilité</h4>
+  <div class="a11y-opt"><span>Police dyslexie</span><button data-a11y="dys">Activer</button></div>
+  <div class="a11y-opt"><span>Texte plus grand</span><button data-a11y="big">Activer</button></div>
+  <div class="a11y-opt"><span>Contraste renforcé</span><button data-a11y="contrast">Activer</button></div>
+  <div class="a11y-opt"><span>Mode sombre</span><button data-a11y="dark">Activer</button></div>
+  <div class="a11y-opt"><span style="color:#6b7280;font-size:13px">Réinitialiser</span><button data-a11y="reset">Remettre à zéro</button></div>
+</div>
+<script>
+(function(){
+  var root=document.documentElement;
+  function load(){try{return JSON.parse(localStorage.getItem('mdl-a11y')||'{}')}catch(e){return {}}}
+  function save(s){try{localStorage.setItem('mdl-a11y',JSON.stringify(s))}catch(e){}}
+  function ensureFont(){if(!document.getElementById('a11y-font')){var l=document.createElement('link');l.id='a11y-font';l.rel='stylesheet';l.href='https://fonts.cdnfonts.com/css/opendyslexic';document.head.appendChild(l);}}
+  var st=load();
+  function apply(){
+    root.classList.toggle('a11y-dys',!!st.dys); if(st.dys)ensureFont();
+    root.classList.toggle('a11y-big',!!st.big);
+    root.classList.toggle('a11y-contrast',!!st.contrast);
+    var wantDark=(st.dark===undefined)?window.matchMedia('(prefers-color-scheme:dark)').matches:!!st.dark;root.classList.toggle('dark',wantDark);
+    document.querySelectorAll('[data-a11y]').forEach(function(b){var k=b.getAttribute('data-a11y');if(k==='reset')return;var on=(k==='dark')?wantDark:!!st[k];b.classList.toggle('on',on);b.textContent=on?'Activé':'Activer';});
+  }
+  apply();
+  var btn=document.getElementById('a11yBtn'),panel=document.getElementById('a11yPanel');
+  btn.addEventListener('click',function(){panel.classList.toggle('open')});
+  document.addEventListener('click',function(e){if(!panel.contains(e.target)&&!btn.contains(e.target))panel.classList.remove('open')});
+  panel.addEventListener('click',function(e){var b=e.target.closest('[data-a11y]');if(!b)return;var k=b.getAttribute('data-a11y');if(k==='reset'){st={};}else{st[k]=!st[k];}save(st);apply();});
+})();
+</script>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
