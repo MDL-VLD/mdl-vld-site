@@ -93,8 +93,9 @@
   .mission h3{font-family:var(--syne);font-weight:700;font-size:20px;margin-bottom:10px;letter-spacing:-.01em}
   .mission p{color:var(--grey);font-size:15px}
 
-  .gov{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:34px}
-  .gov-card{border:1px solid var(--line);border-radius:14px;padding:30px;background:#fff;position:relative}
+  .gov{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-bottom:34px}
+  .gov-card{border:1px solid var(--line);border-radius:14px;padding:30px;background:#fff;position:relative;min-width:0;overflow-wrap:break-word}
+  @media(max-width:400px){.gov-card{padding:22px 20px}}
   .gov-card .tag{font-family:var(--syne);font-weight:800;font-size:11px;letter-spacing:.04em;color:var(--accent-txt);text-transform:uppercase}
   .gov-card h3{font-family:var(--syne);font-weight:700;font-size:21px;margin:10px 0;letter-spacing:-.01em}
   .gov-card p{color:var(--grey);font-size:15px}
@@ -136,7 +137,7 @@
   @media(max-width:1250px){
     .nav-links{display:none;position:absolute;top:70px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--paper);border-bottom:1px solid var(--line);padding:8px 0;box-shadow:0 14px 30px rgba(45,26,40,.12)}.nav-links.open{display:flex}.nav-links a{padding:13px 32px;opacity:1}.nav-links a.cta{margin:10px 24px;justify-content:center}.burger{display:flex}.burger span{transition:transform .2s,opacity .2s}.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}.burger.open span:nth-child(2){opacity:0}.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
     .intro-grid{grid-template-columns:1fr;gap:32px}
-    .missions,.gov{grid-template-columns:1fr}
+    .missions,.gov{grid-template-columns:minmax(0,1fr)}
     .gov-note{grid-template-columns:1fr}
     .foot-top{grid-template-columns:1fr 1fr;gap:30px}
     section{padding:64px 0}
@@ -451,6 +452,11 @@
   html.dark .a11y-opt{border-color:rgba(255,255,255,.1)}
   html.a11y-big .a11y-btn,html.a11y-big .a11y-panel{zoom:.87}
   /* --- correctifs audit responsive (5 nov 2026) : footer, en-tete, zones tactiles --- */
+  .nav-in{gap:12px}.brand{min-width:0}.brand-name{min-width:0}.burger{flex:none}
+  .brand-name small{overflow:hidden;text-overflow:ellipsis}
+  html.a11y-dys .brand-name small,html.a11y-big .brand-name small{letter-spacing:.02em}
+  .foot-top>*{min-width:0}
+  @media(max-width:420px){.foot-brand-row span{white-space:normal!important}.foot-social{flex-wrap:wrap}.foot-cta a{max-width:100%;white-space:normal}}
   .foot-col h4{color:rgba(255,255,255,.62)}
   .foot-bottom,.foot-bottom a{color:rgba(255,255,255,.62)}
   .foot-bottom a:hover{color:#fff}

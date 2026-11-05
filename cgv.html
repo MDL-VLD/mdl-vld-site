@@ -281,6 +281,11 @@
   html.dark .a11y-opt{border-color:rgba(255,255,255,.1)}
   html.a11y-big .a11y-btn,html.a11y-big .a11y-panel{zoom:.87}
   /* --- correctifs audit responsive (5 nov 2026) : footer, en-tete, zones tactiles --- */
+  .nav-in{gap:12px}.brand{min-width:0}.brand-name{min-width:0}.burger{flex:none}
+  .brand-name small{overflow:hidden;text-overflow:ellipsis}
+  html.a11y-dys .brand-name small,html.a11y-big .brand-name small{letter-spacing:.02em}
+  .foot-top>*{min-width:0}
+  @media(max-width:420px){.foot-brand-row span{white-space:normal!important}.foot-social{flex-wrap:wrap}.foot-cta a{max-width:100%;white-space:normal}}
   .foot-col h4{color:rgba(255,255,255,.62)}
   .foot-bottom,.foot-bottom a{color:rgba(255,255,255,.62)}
   .foot-bottom a:hover{color:#fff}

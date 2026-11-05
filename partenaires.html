@@ -63,8 +63,10 @@
   .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.6,.2,1),transform .7s cubic-bezier(.2,.6,.2,1)}.rv.in{opacity:1;transform:none}
   @media(max-width:1250px){.nav-links{display:none;position:absolute;top:70px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--paper);border-bottom:1px solid var(--line);padding:8px 0;box-shadow:0 14px 30px rgba(45,26,40,.12)}.nav-links.open{display:flex}.nav-links a{padding:13px 32px;opacity:1}.nav-links a.cta{margin:10px 24px;justify-content:center}.burger{display:flex}.burger span{transition:transform .2s,opacity .2s}.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}.burger.open span:nth-child(2){opacity:0}.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}section{padding:58px 0}.foot-top{grid-template-columns:1fr 1fr;gap:30px}footer{padding:54px 0 28px}}
   @media(max-width:560px){.wrap{padding:0 18px}section{padding:44px 0}.foot-top{grid-template-columns:1fr;gap:22px}.foot-bottom{flex-direction:column;gap:6px}}
-  .pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-  .pcard{display:flex;gap:18px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+  .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .pcard{display:flex;gap:18px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;min-width:0}
+  .pcard>div{min-width:0}.pcard h3,.pcard p{overflow-wrap:break-word}.pcard a.lnk{overflow-wrap:anywhere;max-width:100%}
+  @media(max-width:400px){.pcard{padding:18px;gap:14px}}
   .plogo{width:56px;height:56px;border-radius:12px;object-fit:cover;flex-shrink:0;background:var(--paper2)}
   .pini{width:56px;height:56px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(140deg,var(--mg),var(--prune-bg));color:#fff;font-family:var(--syne);font-weight:800;font-size:20px}
   .pcard h3{font-family:var(--syne);font-weight:700;font-size:17px;margin-bottom:4px}
@@ -72,7 +74,7 @@
   .pcard a.lnk{display:inline-block;margin-top:4px;padding:4px 0;min-height:24px;font-family:var(--syne);font-weight:700;font-size:12px;color:var(--accent-txt)}
   .pcard a.lnk.iglnk{display:inline-flex;align-items:center;gap:6px}
   .pcard a.lnk svg{width:14px;height:14px;fill:currentColor}
-  @media(max-width:760px){.pgrid{grid-template-columns:1fr}}
+  @media(max-width:760px){.pgrid{grid-template-columns:minmax(0,1fr)}}
 </style><style>.bn-abbr{display:none}@media(max-width:340px){.bn-full{display:none}.bn-abbr{display:inline}}</style>
 </head><body>
 <a href="#main" style="position:absolute;left:8px;top:-60px;z-index:9999;background:#7d0f64;color:#fff;padding:10px 16px;border-radius:6px;font-size:13px;text-decoration:none;transition:top .2s" onfocus="this.style.top='8px'" onblur="this.style.top='-60px'">Aller au contenu</a>
@@ -276,6 +278,11 @@ function render(data){
   html.dark .a11y-opt{border-color:rgba(255,255,255,.1)}
   html.a11y-big .a11y-btn,html.a11y-big .a11y-panel{zoom:.87}
   /* --- correctifs audit responsive (5 nov 2026) : footer, en-tete, zones tactiles --- */
+  .nav-in{gap:12px}.brand{min-width:0}.brand-name{min-width:0}.burger{flex:none}
+  .brand-name small{overflow:hidden;text-overflow:ellipsis}
+  html.a11y-dys .brand-name small,html.a11y-big .brand-name small{letter-spacing:.02em}
+  .foot-top>*{min-width:0}
+  @media(max-width:420px){.foot-brand-row span{white-space:normal!important}.foot-social{flex-wrap:wrap}.foot-cta a{max-width:100%;white-space:normal}}
   .foot-col h4{color:rgba(255,255,255,.62)}
   .foot-bottom,.foot-bottom a{color:rgba(255,255,255,.62)}
   .foot-bottom a:hover{color:#fff}
