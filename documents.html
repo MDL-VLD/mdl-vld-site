@@ -70,6 +70,8 @@
   .drow p{color:var(--grey);font-size:14px;margin-top:2px}
   .dbtn{flex-shrink:0;background:var(--mg);color:#fff;font-family:var(--syne);font-weight:700;font-size:12px;padding:9px 16px;border-radius:100px}
   .dbtn:hover{background:var(--mg2)}
+  @media(max-width:560px){.drow{flex-wrap:wrap;gap:12px 14px;padding:18px}.drow .grow{flex:1 1 0}.drow .dbtn{flex:1 1 100%;text-align:center;padding:11px 16px}.drow h3{overflow-wrap:break-word}}
+  @media(max-width:400px){.drow .dic{width:36px;height:36px;font-size:17px}.drow h3{font-size:15.5px}}
   .dnote{background:var(--paper2);border-radius:12px;padding:18px 22px;color:var(--grey);font-size:14px;margin-top:10px}
   .lrow{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 22px;margin-bottom:10px}
   .lrow .grow{flex:1}.lrow h3{font-family:var(--syne);font-weight:700;font-size:16px}.lrow .u{color:var(--grey);font-size:13px;word-break:break-all}
