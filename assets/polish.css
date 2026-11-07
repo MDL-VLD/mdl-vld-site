@@ -61,3 +61,8 @@ html .foot-avis:hover{border-color:#fff;background:rgba(255,255,255,.08)}
 @media (prefers-reduced-motion:reduce){
   html a.card:hover,html button.card:hover,html .acard:hover,html .card:hover img{transform:none}
 }
+
+/* 8. Bouton secondaire a contour (ex. avis Google sur Contact), dans la palette en clair comme en sombre */
+html .cta.cta-ghost{background:transparent;color:var(--accent-txt);border:1.5px solid var(--accent-txt)}
+html .cta.cta-ghost:hover{background:var(--accent-txt);color:#fff}
+html.dark .cta.cta-ghost:hover{color:#241019}

@@ -86,26 +86,38 @@
   .sec-title .dot{color:var(--accent-txt)}
   .sec-sub{color:var(--grey);font-size:16px;max-width:620px;margin-bottom:44px}
 
-  .missions{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  .mission{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:30px}
-  .band .mission{background:#fff}
-  .mission .num{font-family:var(--syne);font-weight:800;font-size:15px;color:var(--accent-txt);margin-bottom:16px}
-  .mission h3{font-family:var(--syne);font-weight:700;font-size:20px;margin-bottom:10px;letter-spacing:-.01em}
-  .mission p{color:var(--grey);font-size:15px}
+  /* Missions : rangees separees par un trait fin (titre a gauche, texte a droite) */
+  .missions{border-bottom:1px solid var(--line)}
+  .mission{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:12px 48px;align-items:baseline;padding:28px 0;border-top:1px solid var(--line)}
+  .mission h3{font-family:var(--syne);font-weight:700;font-size:clamp(20px,2.2vw,26px);letter-spacing:-.01em;line-height:1.15;overflow-wrap:break-word}
+  .mission p{color:var(--grey);font-size:16px;max-width:560px}
+  html.dark body .mission{background:transparent!important;border-color:var(--line)!important}
 
-  .gov{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-bottom:34px}
-  .gov-card{border:1px solid var(--line);border-radius:14px;padding:30px;background:#fff;position:relative;min-width:0;overflow-wrap:break-word}
-  @media(max-width:400px){.gov-card{padding:22px 20px}}
-  .gov-card .tag{font-family:var(--syne);font-weight:800;font-size:11px;letter-spacing:.04em;color:var(--accent-txt);text-transform:uppercase}
-  .gov-card h3{font-family:var(--syne);font-weight:700;font-size:21px;margin:10px 0;letter-spacing:-.01em}
-  .gov-card p{color:var(--grey);font-size:15px}
-  .gov-note{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-  .gov-note .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 30px}
-  .gov-note h4{font-family:var(--syne);font-weight:700;font-size:16px;margin-bottom:8px}
+  /* Gouvernance : une chaine de trois instances, de la plus large a la plus restreinte */
+  .gov-flow{list-style:none;position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin:8px 0 48px}
+  .gov-flow::before{content:"";position:absolute;top:7px;left:8px;right:8px;height:2px;background:var(--line)}
+  .gov-step{position:relative;padding-top:36px;min-width:0;overflow-wrap:break-word}
+  .gov-step::before{content:"";position:absolute;top:0;left:0;width:16px;height:16px;border-radius:50%;background:var(--paper);border:2px solid var(--mg)}
+  .gov-step:first-child::before{background:var(--mg)}
+  .gov-step:not(:last-child)::after{content:"";position:absolute;top:3px;right:-26px;width:8px;height:8px;border-top:2px solid var(--accent-txt);border-right:2px solid var(--accent-txt);transform:rotate(45deg)}
+  .gov-step .who{font-size:14px;font-weight:600;color:var(--accent-txt);margin-bottom:6px}
+  .gov-step h3{font-family:var(--syne);font-weight:700;font-size:22px;letter-spacing:-.01em;line-height:1.15;margin-bottom:10px}
+  .gov-step p:not(.who){color:var(--grey);font-size:15px}
+  .gov-note{display:grid;grid-template-columns:1fr 1fr;gap:24px 48px;padding-top:28px;border-top:1px solid var(--line)}
+  .gov-note h4{font-family:var(--syne);font-weight:700;font-size:17px;margin-bottom:8px}
   .gov-note p{color:var(--grey);font-size:15px}
-  .roles{display:flex;flex-wrap:wrap;gap:10px;margin-top:38px}
-  .role{background:#fff;border:1px solid var(--line);border-radius:100px;padding:9px 18px;font-family:var(--syne);font-weight:700;font-size:13px}
-  .role em{font-style:normal;color:var(--accent-txt)}
+  html.dark .gov-step h3,html.dark .gov-note h4{color:#ece7ea}
+  @media(max-width:900px){
+    .gov-flow{grid-template-columns:minmax(0,1fr);gap:32px}
+    .gov-flow::before{top:8px;bottom:8px;left:7px;right:auto;width:2px;height:auto}
+    .gov-step{padding:0 0 0 36px}
+    .gov-step:not(:last-child)::after{top:auto;bottom:-22px;right:auto;left:4px;transform:rotate(135deg)}
+  }
+
+  /* Photo du lycee entre l'intro et les missions */
+  .about-photo{margin-top:64px;border-radius:16px;overflow:hidden;aspect-ratio:21/9;background:var(--paper2)}
+  .about-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;display:block}
+  @media(max-width:700px){.about-photo{margin-top:40px;aspect-ratio:4/3}.mission{grid-template-columns:minmax(0,1fr);padding:22px 0}}
 
   .join{text-align:center;background:#f3e7ef;border-top:1px solid var(--line)}
   .join h2{font-family:var(--syne);font-weight:800;font-size:clamp(32px,6vw,66px);line-height:1;letter-spacing:-.03em}
@@ -208,6 +220,7 @@
         </div>
       </div>
     </div>
+    <figure class="about-photo"><img src="assets/lycee-facade.jpg" alt="La cour du lycée Viollet-le-Duc et ses bâtiments vitrés" loading="lazy" width="1280" height="854"></figure>
   </div>
 </section>
 
@@ -218,9 +231,9 @@
       <p class="sec-sub">La MDL s'organise autour de trois grandes missions, toujours guidées par les envies de ses membres.</p>
     </div>
     <div class="missions">
-      <div class="mission rv"><div class="num">01</div><h3>Animer la vie du lycée</h3><p>Fêtes de fin d'année, soirées, carnaval, tournois, événements culturels… La MDL crée des moments de vie communs pour rendre le lycée plus fun.</p></div>
-      <div class="mission rv"><div class="num">02</div><h3>Accompagner les projets</h3><p>Chaque élève peut proposer un projet (sortie, atelier, action solidaire, événement), et la MDL l'aide à le construire avec ses ressources et son réseau.</p></div>
-      <div class="mission rv"><div class="num">03</div><h3>Rassembler</h3><p>Favoriser les rencontres, l'échange et la convivialité entre lycéens, à travers des activités sportives, culturelles, solidaires ou simplement festives.</p></div>
+      <div class="mission rv"><h3>Animer la vie du lycée</h3><p>Fêtes de fin d'année, soirées, carnaval, tournois, événements culturels… La MDL crée des moments de vie communs pour rendre le lycée plus fun.</p></div>
+      <div class="mission rv"><h3>Accompagner les projets</h3><p>Chaque élève peut proposer un projet (sortie, atelier, action solidaire, événement), et la MDL l'aide à le construire avec ses ressources et son réseau.</p></div>
+      <div class="mission rv"><h3>Rassembler</h3><p>Favoriser les rencontres, l'échange et la convivialité entre lycéens, à travers des activités sportives, culturelles, solidaires ou simplement festives.</p></div>
     </div>
   </div>
 </section>
@@ -231,22 +244,16 @@
       <h2 class="sec-title">Comment l'association est administrée</h2>
       <p class="sec-sub">La MDL est dirigée démocratiquement par ses membres, à travers trois instances complémentaires.</p>
     </div>
-    <div class="gov">
-      <div class="gov-card rv"><div class="tag">Instance 1</div><h3>L'Assemblée Générale</h3><p>Elle réunit tous les membres adhérents. Elle vote les décisions importantes et élit le bureau chaque année, en début d'année scolaire.</p></div>
-      <div class="gov-card rv"><div class="tag">Instance 2</div><h3>Le Conseil d'Administration</h3><p>Composé du bureau et des responsables de pôles élus en assemblée générale. Il prend les décisions courantes de l'association.</p></div>
-      <div class="gov-card rv"><div class="tag">Instance 3</div><h3>Le Bureau</h3><p>Les responsables exécutifs de l'association, élus par le conseil d'administration. Ils assurent la gestion au quotidien.</p></div>
+    <ol class="gov-flow" aria-label="Les trois instances, de la plus large à la plus restreinte">
+      <li class="gov-step"><p class="who">Tous les adhérents</p><h3>L'Assemblée Générale</h3><p>Elle réunit tous les membres adhérents. Elle vote les décisions importantes et élit le bureau chaque année, en début d'année scolaire.</p></li>
+      <li class="gov-step"><p class="who">Le bureau et les responsables de pôles</p><h3>Le Conseil d'Administration</h3><p>Composé du bureau et des responsables de pôles élus en assemblée générale. Il prend les décisions courantes de l'association.</p></li>
+      <li class="gov-step"><p class="who">Présidence, trésorerie, secrétariat</p><h3>Le Bureau</h3><p>Les responsables exécutifs de l'association, élus par le conseil d'administration. Ils assurent la gestion au quotidien.</p></li>
+    </ol>
+    <div class="gov-note">
+      <div><h4>Deux bureaux complémentaires</h4><p>Un <strong>bureau annuel</strong> d'élèves, élus chaque année en assemblée générale, et un <strong>bureau permanent</strong> d'adultes référents qui assure la continuité de l'association d'une année sur l'autre.</p></div>
+      <div><h4>Rejoindre le bureau</h4><p>Les membres du bureau sont élus lors de l'assemblée générale de début d'année. Pour candidater, il suffit d'être adhérent. Et l'on peut proposer des projets sans être au bureau.</p></div>
     </div>
-    <div class="gov-note rv">
-      <div class="box"><h4>Deux bureaux complémentaires</h4><p>Un <strong>bureau annuel</strong> d'élèves, élus chaque année en assemblée générale, et un <strong>bureau permanent</strong> d'adultes référents qui assure la continuité de l'association d'une année sur l'autre.</p></div>
-      <div class="box"><h4>Rejoindre le bureau</h4><p>Les membres du bureau sont élus lors de l'assemblée générale de début d'année. Pour candidater, il suffit d'être adhérent. Et l'on peut proposer des projets sans être au bureau.</p></div>
-    </div>
-    <div class="roles rv">
-      <div class="role"><em>Présidence</em></div>
-      <div class="role"><em>Trésorerie</em></div>
-      <div class="role"><em>Secrétariat</em></div>
-      <div class="role">+ Responsables de pôles</div>
-    </div>
-    <div class="rv" style="text-align:center;margin-top:34px"><a href="bureau.html" class="cta">Découvrir le bureau et les fondateurs →</a></div>
+    <div style="margin-top:40px"><a href="bureau.html" class="cta">Découvrir le bureau et les fondateurs <span aria-hidden="true">→</span></a></div>
   </div>
 </section>
 
