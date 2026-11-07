@@ -99,7 +99,6 @@
   .gov-step{position:relative;padding-top:36px;min-width:0;overflow-wrap:break-word}
   .gov-step::before{content:"";position:absolute;top:0;left:0;width:16px;height:16px;border-radius:50%;background:var(--paper);border:2px solid var(--mg)}
   .gov-step:first-child::before{background:var(--mg)}
-  .gov-step:not(:last-child)::after{content:"";position:absolute;top:3px;right:-26px;width:8px;height:8px;border-top:2px solid var(--accent-txt);border-right:2px solid var(--accent-txt);transform:rotate(45deg)}
   .gov-step .who{font-size:14px;font-weight:600;color:var(--accent-txt);margin-bottom:6px}
   .gov-step h3{font-family:var(--syne);font-weight:700;font-size:22px;letter-spacing:-.01em;line-height:1.15;margin-bottom:10px}
   .gov-step p:not(.who){color:var(--grey);font-size:15px}
@@ -111,7 +110,6 @@
     .gov-flow{grid-template-columns:minmax(0,1fr);gap:32px}
     .gov-flow::before{top:8px;bottom:8px;left:7px;right:auto;width:2px;height:auto}
     .gov-step{padding:0 0 0 36px}
-    .gov-step:not(:last-child)::after{top:auto;bottom:-22px;right:auto;left:4px;transform:rotate(135deg)}
   }
 
   /* Photo du lycee entre l'intro et les missions */
@@ -246,8 +244,8 @@
     </div>
     <ol class="gov-flow" aria-label="Les trois instances, de la plus large à la plus restreinte">
       <li class="gov-step"><p class="who">Tous les adhérents</p><h3>L'Assemblée Générale</h3><p>Elle réunit tous les membres adhérents. Elle vote les décisions importantes et élit le bureau chaque année, en début d'année scolaire.</p></li>
-      <li class="gov-step"><p class="who">Le bureau et les responsables de pôles</p><h3>Le Conseil d'Administration</h3><p>Composé du bureau et des responsables de pôles élus en assemblée générale. Il prend les décisions courantes de l'association.</p></li>
-      <li class="gov-step"><p class="who">Présidence, trésorerie, secrétariat</p><h3>Le Bureau</h3><p>Les responsables exécutifs de l'association, élus par le conseil d'administration. Ils assurent la gestion au quotidien.</p></li>
+      <li class="gov-step"><p class="who">Le bureau et des responsables de pôles</p><h3>Le Conseil d'Administration</h3><p>Il réunit les membres du bureau, qui en font partie de droit, et des adhérents responsables d'un pôle (communication, matériel…). Il prend les décisions courantes de l'association.</p></li>
+      <li class="gov-step"><p class="who">Présidence, trésorerie, secrétariat</p><h3>Le Bureau</h3><p>Les responsables exécutifs de l'association, élus chaque année par l'assemblée générale. Membres de droit du conseil d'administration, ils assurent la gestion au quotidien.</p></li>
     </ol>
     <div class="gov-note">
       <div><h4>Deux bureaux complémentaires</h4><p>Un <strong>bureau annuel</strong> d'élèves, élus chaque année en assemblée générale, et un <strong>bureau permanent</strong> d'adultes référents qui assure la continuité de l'association d'une année sur l'autre.</p></div>
