@@ -29,7 +29,18 @@ Dernière mise à jour : 8 novembre 2026
 ## Design polish (en cours)
 
 - Étape 1 : audit design fait le 8 nov 2026 (skills unslop + design-taste-frontend), accueil, Événements, À propos, en clair et en sombre.
-- Étape 2 : direction artistique proposée, EN ATTENTE DE VALIDATION. Aucune modification de code tant que ce n'est pas validé.
+- Étape 2 : direction artistique proposée. Décision du 8 nov : on fait d'abord les corrections concrètes du site, la direction artistique plus large (étiquette de date façon billet, etc.) viendra ensuite.
+- Étape 3 (faite le 8 nov, non poussée) : nouvelle feuille commune `assets/polish.css`, chargée dans le <head> de toutes les pages sauf admin (règles préfixées par `html` pour passer devant les styles de page sans !important). Contenu :
+  - Fraunces retirée (lien Google Fonts + `--serif` redirigé vers DM Sans) ; mots d'accent des titres en Syne, couleur conservée, sans italique.
+  - Titres en Syne 700 au lieu de 800 ; plus de point final coloré (`<span class="dot">`) ; « Nos événements » en casse normale.
+  - Petits libellés en casse normale (plus de MAJUSCULES espacées), y compris titres de colonnes du footer et « Terminé ».
+  - Plus d'apparition au défilement (.rv neutralisé) ni de compteur animé ; une seule entrée douce du bandeau au chargement (désactivée si « réduire les animations »).
+  - Micro-interactions : bouton qui s'enfonce au clic, carte qui monte de 2px, affiche qui zoome à 1,03.
+  - Footer : bouton « Laisser un avis Google » en contour clair (classe `.foot-avis`) au lieu du doré.
+  - Accueil : 2 boutons dans le bandeau (« Découvrir la MDL » retiré, le lien « Comment ça marche » reste plus bas).
+  - Tutoiement partout : « Fais vivre ton lycée », « On te répond » (articles d'actu inchangés).
+  - Cache du service worker : mdl-rt-v5.
+- Le texte de l'annonce « Les adhésions 2026-2027 sont ouvertes ! » vient de l'admin (table parametres), à modifier depuis l'admin si on veut retirer le point d'exclamation. Les chiffres de l'accueil aussi.
 - Skills globales installées : frontend-design, unslop, design-taste-frontend, animate.
 - Skills supplémentaires proposées (non installées) : webapp-testing (officielle Anthropic). Pas de skill de mémoire dans awesome-claude-skills ; la mémoire passe par ce fichier + CLAUDE.md + la mémoire native de Claude Code.
 
