@@ -20,6 +20,8 @@
   .lbox{background:#fff;border-radius:16px;padding:44px;width:100%;max-width:400px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
   .llogo{font-family:var(--syne);font-weight:800;font-size:20px;color:var(--prune)}
   .lsub{font-size:13px;color:var(--grey);margin:4px 0 28px}
+  .lback{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin-top:20px;padding-top:16px;border-top:1px solid #eee6ea;font-size:14px;font-weight:600;color:#7d0f64;text-decoration:none}
+  .lback:hover{color:#63104f;text-decoration:underline;text-underline-offset:3px}
   .fld{margin-bottom:16px}
   .fld label{display:block;font-size:12px;font-weight:600;margin-bottom:6px}
   .inp{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:8px;font-size:14px;font-family:inherit;outline:none}
@@ -240,6 +242,7 @@
     <div class="fld"><label>Mot de passe</label><input class="inp" type="password" id="li-pwd" placeholder="••••••••" autocomplete="current-password"></div>
     <button class="btn btn-full" type="submit" id="li-btn">Se connecter</button>
     <div class="lerr" id="li-err"></div>
+    <a class="lback" href="index.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Retour au site</a>
   </form>
 </div>
 
