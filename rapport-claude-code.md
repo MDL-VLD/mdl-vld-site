@@ -40,6 +40,7 @@ Dernière mise à jour : 8 novembre 2026
   - Accueil : 2 boutons dans le bandeau (« Découvrir la MDL » retiré, le lien « Comment ça marche » reste plus bas).
   - Tutoiement partout : « Fais vivre ton lycée », « On te répond » (articles d'actu inchangés).
   - Cache du service worker : mdl-rt-v5.
+- Étape 4 (8 nov) : revue page par page des 19 pages publiques, en clair et en sombre, à 1280 et 375px. Contrôle automatique : contraste, texte < 11px, MAJUSCULES, italique, graisse 800, points finaux, tirets longs, images sans alt, débordement. Tout passe. Corrigé : photo `assets/lycee-4.jpg` enregistrée couchée (aussi de travers en production, à reporter dans GitHub), libellés des bandeaux photo en blanc (le rose descendait vers 3,5:1 sur les zones claires), « ★ Vainqueur » devenu « Vainqueur ».
 - Le texte de l'annonce « Les adhésions 2026-2027 sont ouvertes ! » vient de l'admin (table parametres), à modifier depuis l'admin si on veut retirer le point d'exclamation. Les chiffres de l'accueil aussi.
 - Skills globales installées : frontend-design, unslop, design-taste-frontend, animate.
 - Skills supplémentaires proposées (non installées) : webapp-testing (officielle Anthropic). Pas de skill de mémoire dans awesome-claude-skills ; la mémoire passe par ce fichier + CLAUDE.md + la mémoire native de Claude Code.
