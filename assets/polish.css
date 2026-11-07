@@ -24,6 +24,8 @@ html .article-content blockquote{font-style:normal}
 /* 4. Petits libelles : casse normale, sans espacement large */
 html .eyebrow,html .lhead .eyebrow,html .ideabox .eyebrow{text-transform:none;letter-spacing:.005em;font-size:14px;font-weight:500}
 html .ideabox .eyebrow{font-family:var(--body)}
+/* sur photo (bandeaux) : blanc, plus lisible que le rose sur les zones claires */
+html .hero .eyebrow,html .hero .eyebrow b,html .phero .eyebrow{color:rgba(255,255,255,.95);font-weight:600}
 html .notice,html .annonce-eyebrow,html .brand-name small,html .ph .ph-eyebrow,html .gov-card .tag,
 html .objet span,html .card .k,html .avenir .k,html .avenir .meta .kk,html .modal-body .mtag,
 html .modal-body .mmeta .kk,html .na-lbl,html .new-badge,html .toc b,html .cal-dow,html .cd-seg i{text-transform:none;letter-spacing:.01em}
