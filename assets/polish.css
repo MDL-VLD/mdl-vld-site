@@ -66,3 +66,13 @@ html .foot-avis:hover{border-color:#fff;background:rgba(255,255,255,.08)}
 html .cta.cta-ghost{background:transparent;color:var(--accent-txt);border:1.5px solid var(--accent-txt)}
 html .cta.cta-ghost:hover{background:var(--accent-txt);color:#fff}
 html.dark .cta.cta-ghost:hover{color:#241019}
+
+/* 9. Separation des sections
+   Clair : un trait fin quand deux sections voisines ont presque le meme fond.
+   Sombre : fond alterne plus marque (avant #1c1524, invisible sur #141019) ; bloc "Rejoins" teinte prune. */
+html .join + .mfaq,html .sep{border-top:1px solid var(--line)}
+html.dark:root{--paper2:#241c2e}
+html.dark body .mfaq{background:var(--paper2)}
+html.dark body .join{background:#2a1630!important}
+html.dark body #annonce{background:#2a1630!important}
+html.dark body .mfaq details,html.dark body .how .step{background:#2c2337!important}
