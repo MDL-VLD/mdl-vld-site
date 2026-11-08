@@ -64,3 +64,11 @@ Fichier : https://www.figma.com/design/FZ5H3Fr6QlwtoKeQvpxKVE (« Maison des Lyc
 - Supports : cartes de visite, flyers A5, programme A3 plié, 5 systèmes de posts/story, 6 mockups, merch, captures du site, icônes, signature e-mail, affiche A3, kakemono, plaque de porte, fléchage.
 - Aucune image générée par IA : toutes les photos et affiches viennent du site.
 - À compléter : emplacement du local MDL (fléchage), dates exactes de l'année (programme indicatif), choix du logo.
+
+## Logo et mockups · révision (8 nov 2026, suite)
+
+- Décision : on garde le logo actuel. Il est vectorisé fidèlement (tracé vtracer de l'image d'origine, couleur unique #7D0F64) en trois versions : complet, sans le nom du lycée (maison + personnages), maison seule. Fichiers : assets/logo/*.svg + variantes (noir, blanc, magenta) + jeu d'icônes web dans assets/logo/maison/ (favicon.ico, icon-192/512, apple-touch-icon, site.webmanifest). Pas encore branchés sur le site.
+- Figma : composants refaits (Logo / Complet, Sans nom du lycée, Maison seule, Horizontal, Empilé, Négatif, Complet · Négatif, Pastille, Tampon, Icône d'application). Pistes A et B supprimées. Planches 04 (logo principal), 05 (vectorisation avant/après), 07 (déclinaisons), 09 mises à jour.
+- Mockups : six rendus matière (cartes, affiche au mur, tote bag, t-shirt, badges, téléphones) faits en HTML/SVG rendu par Chrome, sans IA ; sources hors dépôt (scratchpad), images dans Figma 07 · MOCKUPS.
+- Skills installées le 8 nov : logo-design (kaankiziltug), brand-ideation, creative-direction, brand-identity, brand-style-guide, art-direction (rampstackco), impeccable (fichiers seuls, sans hook ni moteur). Aucune skill de mockup fiable trouvée.
+- Reste à faire : brancher les nouvelles icônes sur le site si validé, revoir les autres planches qui citent encore des éléments à vérifier, mockups flyers/programme à refaire dans le même style.
