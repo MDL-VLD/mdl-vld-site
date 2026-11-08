@@ -52,3 +52,15 @@ Dernière mise à jour : 8 novembre 2026
 ## Rappels
 
 Garder magenta/prune, Syne + DM Sans. Pas de tirets longs, pas d'emojis. Ne casser ni Supabase ni l'admin. Incrémenter le cache de sw.js si des fichiers mis en cache changent. Vérifier le JS de chaque page avant de livrer.
+
+## Direction artistique · fichier Figma (8 nov 2026)
+
+Fichier : https://www.figma.com/design/FZ5H3Fr6QlwtoKeQvpxKVE (« Maison des Lycéens du Lycée Viollet-le-Duc (MDL VLD) · BRAND IDENTITY », équipe étudiante de ewan.foucaud). Organisation et nomenclature reprises du fichier AE3IS / BDE Solaris.
+
+- Pages 00 · COVER à 10 · SIGNAGE. 01 · BRAND GUIDELINES : 20 planches 842 x 595 (« NN · Titre »).
+- Variables : collection Primitives (17 couleurs) + collection Couleurs (modes Clair / Sombre, mêmes valeurs que le site, syntaxe web var(--paper), var(--mg)...). Styles de texte Texte/Display XXL à Texte/Micro (Syne + DM Sans).
+- Logo : le logo actuel reste officiel (planche 04). Proposé : logo redessiné en vectoriel (même maison, MDL dans le toit, porte entrouverte à la place des personnages) + pistes A Pignon, B Cadre, C Pastille (avatar et icône). Décision à prendre par le bureau.
+- Concept : la maison (toit à 45°, cadre photo pignon), le billet (étiquette de date, composant Billet / Date), le lycée réel (photos du site, pas de visage d'élève).
+- Supports : cartes de visite, flyers A5, programme A3 plié, 5 systèmes de posts/story, 6 mockups, merch, captures du site, icônes, signature e-mail, affiche A3, kakemono, plaque de porte, fléchage.
+- Aucune image générée par IA : toutes les photos et affiches viennent du site.
+- À compléter : emplacement du local MDL (fléchage), dates exactes de l'année (programme indicatif), choix du logo.
