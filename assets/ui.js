@@ -103,4 +103,19 @@
     /* filet de securite : rien ne doit rester invisible */
     setTimeout(function(){document.querySelectorAll('.rv:not(.in)').forEach(function(el){el.classList.add('in')})},1600);
   }catch(e){document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')})}
+
+  /* Donnees structurees : fil d'Ariane (BreadcrumbList) genere depuis le fil visible */
+  try{
+    var cr=document.querySelector('.crumb');
+    if(cr){
+      var items=[],pos=1;
+      cr.querySelectorAll('a').forEach(function(a){items.push({"@type":"ListItem","position":pos++,"name":(a.textContent||'').trim(),"item":a.href});});
+      var last=(cr.textContent||'').split('›').pop().trim();
+      if(last){var canon=document.querySelector('link[rel=canonical]');var url=canon?canon.href:(location.href.split('#')[0].split('?')[0]);items.push({"@type":"ListItem","position":pos++,"name":last,"item":url});}
+      if(items.length>=2){
+        var ld={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":items};
+        var sc=document.createElement('script');sc.type='application/ld+json';sc.textContent=JSON.stringify(ld);document.head.appendChild(sc);
+      }
+    }
+  }catch(e){}
 })();
