@@ -1,127 +1,40 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>try{var a=JSON.parse(localStorage.getItem("mdl-a11y")||"{}"),r=document.documentElement;["dys","big","contrast","space","still"].forEach(function(k){if(a[k])r.classList.add("a11y-"+k)});var d=(a.dark===undefined)?matchMedia("(prefers-color-scheme:dark)").matches:a.dark;if(d)r.classList.add("dark")}catch(e){}</script>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#7d0f64">
 <title>Contact · Maison des Lycéens Viollet-le-Duc</title>
-<meta name="description" content="Contacter la Maison des Lycéens du Lycée Viollet-le-Duc.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="MDL Viollet-le-Duc">
-<meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="MDL VLD · Contact">
-<meta property="og:description" content="Contacter la Maison des Lycéens du Lycée Viollet-le-Duc.">
-<meta property="og:url" content="https://mdl-vld.fr/contact.html">
-<meta property="og:image" content="https://mdl-vld.fr/assets/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Maison des Lycéens du Lycée Viollet-le-Duc">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MDL VLD · Contact">
-<meta name="twitter:description" content="Contacter la Maison des Lycéens du Lycée Viollet-le-Duc.">
-<meta name="twitter:image" content="https://mdl-vld.fr/assets/og-image.png">
-<link rel="icon" href="favicon.ico"><link rel="icon" type="image/png" href="favicon-32.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap">
+<meta name="description" content="Contacte la Maison des Lycéens du lycée Viollet-le-Duc : formulaire, email et adresse.">
+<link rel="canonical" href="https://mdl-vld.fr/contact.html">
+<link rel="icon" href="favicon.ico">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&display=swap">
+<link rel="stylesheet" href="assets/site-ui.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  :root{--ink:#241019;--prune:#2d1a28;--prune-bg:#2d1a28;--accent-txt:#7d0f64;--mg:#7d0f64;--mg2:#63104f;--paper:#f6f2ef;--paper2:#efe8e3;--line:rgba(45,26,40,.12);--grey:#6d6169;--syne:'Syne',sans-serif;--body:'DM Sans',sans-serif;--serif:'Fraunces',serif}
-  html{scroll-behavior:smooth}
-  body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
-  .notice{background:var(--prune-bg);color:#fff;text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:8px}.notice b{color:#f3b9e2;font-weight:600}
-  nav{position:sticky;top:0;z-index:50;background:rgba(246,242,239,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-  .nav-in{display:flex;align-items:center;justify-content:space-between;height:70px}
-  .brand{display:flex;align-items:center;gap:12px}.brand img{height:34px;width:auto;display:block}
-  .brand-name{font-family:var(--syne);font-weight:800;font-size:15px;letter-spacing:-.01em;line-height:1;color:var(--ink)}
-  .brand-name small{display:block;font-family:var(--body);font-weight:400;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-top:4px}
-  .nav-links{display:flex;align-items:center;gap:30px}
-  .nav-links a{font-size:14px;font-weight:500;color:var(--prune);opacity:.75;transition:opacity .2s}.nav-links a:hover{opacity:1}
-  .nav-links a.active{opacity:1;color:var(--accent-txt);font-weight:600}
-  .cta{display:inline-flex;align-items:center;gap:8px;background:var(--mg);color:#fff;font-family:var(--syne);font-weight:700;font-size:13px;letter-spacing:.02em;padding:12px 22px;border-radius:100px;transition:background .2s,transform .2s;cursor:pointer;border:none}
-  .cta:hover{background:var(--mg2);transform:translateY(-1px)}.cta:disabled{opacity:.6;cursor:default;transform:none}.nav-links a.cta{opacity:1;color:#fff;padding:11px 20px}
-  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer}.burger span{width:24px;height:2px;background:var(--prune-bg)}
-  .phero{position:relative;min-height:44vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
-  .phero-bg{position:absolute;inset:0;background-size:cover;background-position:center 40%;transform:scale(1.03)}
-  .phero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,6,15,.9) 4%,rgba(20,6,15,.5) 55%,rgba(20,6,15,.4) 100%)}
-  .phero-in{position:relative;z-index:2;width:100%;padding-bottom:46px}
-  .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#f3b9e2;font-weight:600;margin-bottom:18px}
-  .phero h1{font-family:var(--syne);font-weight:800;line-height:.95;letter-spacing:-.03em;font-size:clamp(46px,9vw,104px)}
-  .phero p{max-width:560px;margin-top:20px;font-size:clamp(16px,1.7vw,18px);color:rgba(255,255,255,.88)}
-  section{padding:84px 0}
-  .cgrid{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:start}
-  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:38px}
-  .card .k{font-family:var(--syne);font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-txt);margin-bottom:14px}
-  .card h2{font-family:var(--syne);font-weight:800;font-size:24px;letter-spacing:-.01em;margin-bottom:8px}
-  .card .lead{color:var(--grey);font-size:15px;margin-bottom:24px}
-  .fg{margin-bottom:16px}
-  .fg label{display:block;font-family:var(--syne);font-weight:700;font-size:12px;margin-bottom:7px;color:var(--prune)}
-  .finp,.fta{width:100%;padding:12px 15px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:15px;background:var(--paper);outline:none;color:var(--ink)}
-  .finp:focus,.fta:focus{border-color:var(--mg);background:#fff}
-  .fta{resize:vertical;min-height:140px}
-  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-  #form-msg{margin-top:14px;font-size:14px;min-height:18px}
-  #form-msg.ok{color:#166534}#form-msg.err{color:#b91c1c}
-  .mail{display:inline-flex;align-items:center;gap:9px;font-family:var(--syne);font-weight:700;font-size:19px;color:var(--ink);overflow-wrap:anywhere;max-width:100%;margin-bottom:6px}
-  .mail:hover{color:var(--accent-txt)}
-  .addr{font-size:15px;line-height:1.7;color:var(--ink);margin:18px 0 18px}
-  .addr strong{font-family:var(--syne);font-weight:700}
-  .csoc{display:flex;align-items:center;justify-content:center;gap:20px;margin:22px 0 4px;padding-top:20px;border-top:1px solid var(--line)}
-  .csoc a{color:var(--grey);display:flex;transition:color .2s}.csoc a:hover{color:var(--accent-txt)}.csoc svg{width:24px;height:24px;fill:currentColor}
-  .note{background:var(--paper2);border-radius:12px;padding:16px 20px;font-size:14px;color:var(--grey);margin-top:22px}
-  hr.sep{border:none;border-top:1px solid var(--line);margin:26px 0}
-  footer{background:var(--ink);color:#fff;padding:70px 0 32px}
-  .foot-top{display:grid;grid-template-columns:1.9fr 1fr 1fr 1fr;gap:26px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.12)}
-  .foot-brand{font-family:var(--syne);font-weight:800;font-size:20px}.foot-brand-row{display:flex;align-items:center;gap:12px}.foot-logo{height:42px;width:auto;display:block}
-  .foot-brand p{font-family:var(--body);font-weight:400;font-size:14px;color:rgba(255,255,255,.5);margin-top:14px;max-width:320px}
-  .foot-social{display:flex;align-items:center;gap:16px;margin-top:22px}
-  .foot-social a{color:rgba(255,255,255,.6);display:flex;transition:color .2s}.foot-social a:hover{color:#f3b9e2}.foot-social svg{width:20px;height:20px;fill:currentColor}
-  .foot-lycee{font-size:13px;font-weight:500;border-left:1px solid rgba(255,255,255,.22);padding-left:16px}
-  .foot-col h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:16px}
-  .foot-col a{display:block;font-size:14px;color:rgba(255,255,255,.7);padding:5px 0;transition:color .2s}.foot-col a:hover{color:#fff}
-  .foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:24px;font-size:12px;color:rgba(255,255,255,.4)}
-  .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.6,.2,1),transform .7s cubic-bezier(.2,.6,.2,1)}.rv.in{opacity:1;transform:none}
-  @media(max-width:1250px){.nav-links{display:none;position:absolute;top:70px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--paper);border-bottom:1px solid var(--line);padding:8px 0;box-shadow:0 14px 30px rgba(45,26,40,.12)}.nav-links.open{display:flex}.nav-links a{padding:13px 32px;opacity:1}.nav-links a.cta{margin:10px 24px;justify-content:center}.burger{display:flex}.burger span{transition:transform .2s,opacity .2s}.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}.burger.open span:nth-child(2){opacity:0}.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}section{padding:60px 0}.cgrid{grid-template-columns:1fr}.foot-top{grid-template-columns:1fr 1fr;gap:30px}footer{padding:54px 0 28px}}
-  @media(max-width:560px){.wrap{padding:0 18px}section{padding:46px 0}.card{padding:28px 22px}.form-row{grid-template-columns:1fr}.foot-top{grid-template-columns:1fr;gap:22px}.foot-bottom{flex-direction:column;gap:6px}}
-</style>
-<style>.bn-abbr{display:none}@media(max-width:340px){.bn-full{display:none}.bn-abbr{display:inline}}</style>
-<link rel="stylesheet" href="assets/polish.css">
 </head>
 <body>
-<a href="#main" class="skip-link" style="position:absolute;left:8px;top:-60px;z-index:9999;background:#7d0f64;color:#fff;padding:10px 16px;border-radius:6px;font-size:13px;text-decoration:none;transition:top .2s" onfocus="this.style.top='8px'" onblur="this.style.top='-60px'">Aller au contenu</a>
-<nav>
-  <div class="wrap nav-in">
-    <a href="index.html" class="brand"><img loading="lazy" src="assets/logo.png" alt="MDL"><span class="brand-name"><span class="bn-full">MDL Viollet-le-Duc</span><span class="bn-abbr">MDL VLD</span><small>Maison des Lycéens</small></span></a>
-    <div class="nav-links">
-      <a href="apropos.html">À propos</a><a href="evenements.html">Événements</a><a href="planning.html">Agenda</a><a href="actu.html">Actualités</a>
-      <a href="galerie.html">Galerie</a><a href="contact.html" class="active">Contact</a>
-      <a href="adherer.html" class="cta">Adhérer</a><a href="admin.html" title="Espace membres" aria-label="Espace membres" style="opacity:.4;display:inline-flex;align-items:center;color:var(--prune)"><svg viewBox="0 0 16 16" style="width:15px;height:15px;fill:currentColor" aria-hidden="true"><path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2m3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/></svg><span class="ms-lbl">Espace membres</span></a>
-    </div>
-    <div class="burger"><span></span><span></span><span></span></div>
-  </div>
-</nav>
-<nav class="crumb" aria-label="Fil d'Ariane"><div class="wrap"><a href="index.html">Accueil</a><span class="crumb-sep" aria-hidden="true">›</span><span class="crumb-cur" id="crumbCur"></span></div></nav>
-<script>(function(){var m={apropos:'À propos',evenements:'Événements',planning:'Agenda',actu:'Actualités',galerie:'Galerie',contact:'Contact',adherer:'Adhérer',merch:'Merch',documents:'Documents',partenaires:'Partenaires','concours-logos':'Concours de logos',faq:'FAQ','mentions-legales':'Mentions légales',confidentialite:'Confidentialité',cgu:'CGU',cgv:'CGV'};var p=(location.pathname.split('/').pop()||'').replace(/\.html$/,'')||'index';var c=document.getElementById('crumbCur'),b=document.querySelector('.crumb');if(!c||!b)return;if(!m[p]){b.style.display='none';return}c.textContent=m[p];})();</script>
 
-<header id="main" class="phero">
-  <div class="phero-bg" style="background-image:url(assets/lycee-facade2.jpg)"></div>
-  <div class="wrap phero-in">
-    <div class="eyebrow rv">Une question ?</div>
-    <h1 class="rv">On te répond</h1>
-    <p class="rv">Une idée, une question, une envie de participer ? Écris-nous directement ici.</p>
-  </div>
-</header>
+<div id="nav"></div>
 
-<section>
-  <div class="wrap">
+<main id="main">
+  <div class="lhead"><img class="lhead-bg" src="assets/lycee-facade2.jpg" alt="" aria-hidden="true"><div class="wrap">
+    <nav class="crumb" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a><span class="sep" aria-hidden="true">›</span>Contact</nav>
+    <h1>On te <span class="ac">répond</span></h1>
+    <p>Une idée, une question, une envie de participer ? Écris-nous directement ici.</p>
+  </div></div>
+
+  <section class="wrap content">
     <div class="cgrid">
-      <div class="card rv">
+      <div class="cpanel">
         <div class="k">Écris-nous</div>
-        <h2><span style="white-space:nowrap">Envoie-nous</span> un message</h2>
-        <p class="lead">Remplis ce formulaire, on reçoit ton message directement. Pas besoin d'ouvrir ta boîte mail.</p>
+        <h2>Envoie-nous un message</h2>
+        <p class="lead">Remplis ce formulaire, on reçoit ton message directement. Pas besoin d’ouvrir ta boîte mail.</p>
         <form id="cform" novalidate>
           <div class="form-row">
             <div class="fg"><label for="prenom">Prénom (facultatif)</label><input class="finp" id="prenom" name="prenom" type="text" autocomplete="given-name"></div>
@@ -132,273 +45,79 @@
             <div class="fg"><label for="classe">Classe (facultatif)</label><input class="finp" id="classe" name="classe" type="text" placeholder="ex. 2nde 5"></div>
           </div>
           <div class="form-row">
-            <div class="fg"><label for="telephone">Téléphone (facultatif)</label><input class="finp" id="telephone" name="telephone" type="tel" autocomplete="tel"></div>
+            <div class="fg"><label for="telephone">Téléphone (facultatif)</label><input class="finp" id="telephone" name="telephone" type="tel" autocomplete="tel" inputmode="tel"></div>
             <div class="fg"><label for="sujet">Sujet (facultatif)</label><input class="finp" id="sujet" name="sujet" type="text"></div>
           </div>
           <div class="fg"><label for="message">Ton message *</label><textarea class="fta" id="message" name="message" required></textarea></div>
           <div class="hp" aria-hidden="true"><label>Ne pas remplir<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-          <button type="submit" class="cta">Envoyer le message</button>
-          <div id="form-msg" role="status"></div>
+          <div id="cf-ts" class="cf-turnstile" data-sitekey="0x4AAAAAAHGwqcYydxZ0D2yq" data-theme="light" data-action="contact" style="margin:4px 0 2px;min-height:65px"></div>
+          <button type="submit" class="cta btn-lg">Envoyer le message</button>
+          <div id="form-msg" role="status" aria-live="polite"></div>
         </form>
       </div>
 
-      <div class="card rv">
+      <div class="cpanel">
         <div class="k">Autrement</div>
         <h2>Par email</h2>
         <a class="mail" href="mailto:contact@mdl-vld.fr"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:-2px;margin-right:6px" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>contact@mdl-vld.fr</a>
-        <hr class="sep">
+        <hr class="divider">
         <div class="k">Où nous trouver</div>
         <div class="addr"><strong>Maison des Lycéens</strong><br>Lycée Viollet-le-Duc<br>1 route de Septeuil<br>78640 Villiers-Saint-Frédéric</div>
-        <div style="margin:16px 0;border-radius:12px;overflow:hidden;border:1px solid var(--line);line-height:0"><iframe title="Carte · MDL Lycée Viollet-le-Duc, Villiers-Saint-Frédéric" src="https://maps.google.com/maps?q=Maison+des+Lyc%C3%A9ens+Lyc%C3%A9e+Viollet+le+Duc,+1+route+de+Septeuil,+78640+Villiers-Saint-Fr%C3%A9d%C3%A9ric&z=16&output=embed" style="width:100%;height:240px;border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-        <a class="cta" href="https://www.google.com/maps/place/Maison+des+Lyc%C3%A9ens+(MDL)+du+Lyc%C3%A9e+Viollet+le+Duc/@48.8140131,1.871052,20z/data=!4m14!1m7!3m6!1s0x47e69b08824657af:0xf81ff7524ea50e8e!2sLyc%C3%A9e+Viollet+Le+Duc+par+transport+en+commun!8m2!3d48.8140471!4d1.8706202!16s%2Fg%2F1tctl32k!3m5!1s0x47e69bb3cecacd09:0x68b7c2440b3291da!8m2!3d48.8139893!4d1.8709849!16s%2Fg%2F11yr97dc7p" target="_blank" rel="noopener" style="display:flex;justify-content:center">Ouvrir dans Google Maps</a>
+        <div class="cmap"><iframe title="Carte · MDL Lycée Viollet-le-Duc, Villiers-Saint-Frédéric" src="https://maps.google.com/maps?q=Maison+des+Lyc%C3%A9ens+Lyc%C3%A9e+Viollet+le+Duc,+1+route+de+Septeuil,+78640+Villiers-Saint-Fr%C3%A9d%C3%A9ric&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <a class="cta" href="https://www.google.com/maps/place/Maison+des+Lyc%C3%A9ens+(MDL)+du+Lyc%C3%A9e+Viollet+le+Duc/@48.8140131,1.871052,20z" target="_blank" rel="noopener" style="display:flex;justify-content:center">Ouvrir dans Google Maps</a>
         <div class="csoc">
           <a href="https://www.instagram.com/mdl.vld/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.9 5.9 0 0 0-2.12 1.38A5.9 5.9 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91a5.9 5.9 0 0 0 1.38 2.12 5.9 5.9 0 0 0 2.12 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.9 5.9 0 0 0 2.12-1.38 5.9 5.9 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.9 5.9 0 0 0-1.38-2.12A5.9 5.9 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0m0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84M12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4m6.41-10.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44"/></svg></a>
-          <a href="https://www.tiktok.com/@mdl.vld" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82a4.28 4.28 0 0 1-1.05-2.82h-3.2v12.9a2.59 2.59 0 0 1-2.59 2.5 2.59 2.59 0 0 1 0-5.18c.27 0 .53.04.77.12v-3.3a5.9 5.9 0 0 0-.77-.05 5.86 5.86 0 1 0 5.86 5.86V9.01a7.5 7.5 0 0 0 4.38 1.4V7.2a4.28 4.28 0 0 1-3.4-1.38"/></svg></a><a href="https://www.youtube.com/@mdl-vld" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6z"/></svg></a>
+          <a href="https://www.tiktok.com/@mdl.vld" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82a4.28 4.28 0 0 1-1.05-2.82h-3.2v12.9a2.59 2.59 0 0 1-2.59 2.5 2.59 2.59 0 0 1 0-5.18c.27 0 .53.04.77.12v-3.3a5.9 5.9 0 0 0-.77-.05 5.86 5.86 0 1 0 5.86 5.86V9.01a7.5 7.5 0 0 0 4.38 1.4V7.2a4.28 4.28 0 0 1-3.4-1.38"/></svg></a>
+          <a href="https://www.youtube.com/@mdl-vld" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6z"/></svg></a>
         </div>
-        <a class="cta cta-ghost" style="margin-top:16px;display:flex;justify-content:center" href="https://search.google.com/local/writereview?placeid=ChIJCc3KzrOb5kcR2pEyC0TCt2g" target="_blank" rel="noopener">Laisser un avis Google</a>
+        <a class="cta cta-ghost" style="margin-top:var(--s21);display:flex;justify-content:center" href="https://search.google.com/local/writereview?placeid=ChIJCc3KzrOb5kcR2pEyC0TCt2g" target="_blank" rel="noopener">Laisser un avis Google</a>
         <div class="note">Tu peux aussi parler directement à un membre du bureau, ou passer par la vie scolaire.</div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+</main>
 
-<footer>
-  <div class="wrap">
-    <div class="foot-top">
-      <div class="foot-brand">
-        <div class="foot-brand-row"><img loading="lazy" src="assets/logo.png" alt="" class="foot-logo"><span>MDL Viollet-le-Duc</span></div>
-        <p>La Maison des Lycéens du Lycée Viollet-le-Duc.<br>Villiers-Saint-Frédéric (78640), Yvelines, France.<br>Horaires : lundi-vendredi, 8h-18h.</p><div class="foot-cta"><a href="adherer.html" class="foot-adh">Adhérer</a></div>
-        <div class="foot-social">
-          <a href="https://www.instagram.com/mdl.vld/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.9 5.9 0 0 0-2.12 1.38A5.9 5.9 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91a5.9 5.9 0 0 0 1.38 2.12 5.9 5.9 0 0 0 2.12 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.9 5.9 0 0 0 2.12-1.38 5.9 5.9 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.9 5.9 0 0 0-1.38-2.12A5.9 5.9 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0m0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84M12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4m6.41-10.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44"/></svg></a>
-          <a href="https://www.tiktok.com/@mdl.vld" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82a4.28 4.28 0 0 1-1.05-2.82h-3.2v12.9a2.59 2.59 0 0 1-2.59 2.5 2.59 2.59 0 0 1 0-5.18c.27 0 .53.04.77.12v-3.3a5.9 5.9 0 0 0-.77-.05 5.86 5.86 0 1 0 5.86 5.86V9.01a7.5 7.5 0 0 0 4.38 1.4V7.2a4.28 4.28 0 0 1-3.4-1.38"/></svg></a>
-          <a href="https://lyc-violletleduc.ac-versailles.fr/" target="_blank" rel="noopener" class="foot-lycee">Site du lycée Viollet-le-Duc</a>
-        </div>
-      </div>
-      <div class="foot-col"><h4>Le site</h4><a href="apropos.html">À propos</a><a href="bureau.html">Le bureau</a><a href="evenements.html">Événements</a><a href="planning.html">Agenda</a><a href="actu.html">Actualités</a><a href="galerie.html">Galerie</a></div>
-      <div class="foot-col"><h4>Participer</h4><a href="adherer.html">Adhérer</a><a href="contact.html">Contact</a><a href="merch.html">Merch</a><a href="concours-logos.html">Concours</a></div><div class="foot-col"><h4>Ressources</h4><a href="faq.html">FAQ</a><a href="documents.html">Documents</a><a href="partenaires.html">Partenaires</a></div>
-    </div>
-    <div class="foot-bottom"><span><span class="nb">© 2026 MDL Viollet-le-Duc</span> · <span class="nb">Fait par les lycéens</span> · <span class="nb">Tous droits réservés</span></span><span><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="cgu.html">CGU</a> · <a href="cgv.html">CGV</a> · <a href="admin.html">Espace membres</a></span></div>
-  </div>
-</footer>
+<div id="footer"></div>
+
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script>
 const SB_URL='https://ksvqjbcnqphnyxfpjhvz.supabase.co';
 const SB_KEY='sb_publishable_KJntHDOzJXgogIKxXNvWDg_p65OruJ0';
+const FN_URL=SB_URL+'/functions/v1/submit-contact';
 function setMsg(t,c){var m=document.getElementById('form-msg');m.textContent=t;m.className=c||''}
+function tsToken(){try{if(window.turnstile&&turnstile.getResponse){var g=turnstile.getResponse();if(g)return g;}}catch(e){}var el=document.querySelector('[name=cf-turnstile-response]');return el?el.value:'';}
+function tsReset(){try{if(window.turnstile&&turnstile.reset)turnstile.reset();}catch(e){}}
 var CFORM_T0=Date.now();
 document.getElementById('cform').addEventListener('submit',async function(e){
   e.preventDefault();var f=e.target;
-  if(f.website.value){return;} // pot de miel anti-robot
-  if(Date.now()-CFORM_T0<2500){return;} // piege temporel : envoi trop rapide = robot
+  if(f.website.value){return;}
+  if(Date.now()-CFORM_T0<2500){return;}
   var email=f.email.value.trim();
   if(!email){setMsg('Merci d\'indiquer ton email pour qu\'on puisse te répondre.','err');f.email.focus();return;}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setMsg('Ton email ne semble pas valide.','err');f.email.focus();return;}
   var message=f.message.value.trim();
   if(!message){setMsg('Merci d\'écrire un petit message avant d\'envoyer.','err');f.message.focus();return;}
   if(message.length>5000){setMsg('Ton message est trop long (5000 caractères max).','err');f.message.focus();return;}
+  var token=tsToken();
+  if(!token){setMsg('Merci de valider le test anti-robot avant d\'envoyer.','err');return;}
   var btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Envoi…';
   try{
-    var sb=supabase.createClient(SB_URL,SB_KEY);
-    var r=await sb.from('messages').insert({prenom:f.prenom.value.trim()||null,nom:f.nom.value.trim()||null,classe:f.classe.value.trim()||null,telephone:f.telephone.value.trim()||null,email:email,sujet:f.sujet.value.trim()||null,message:message});
-    if(r.error) throw r.error;
-    f.reset();setMsg('Merci ! Ton message a bien été envoyé, on te répond dès qu\'on peut.','ok');
+    var res=await fetch(FN_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY},body:JSON.stringify({prenom:f.prenom.value.trim(),nom:f.nom.value.trim(),classe:f.classe.value.trim(),telephone:f.telephone.value.trim(),email:email,sujet:f.sujet.value.trim(),message:message,website:f.website.value,token:token})});
+    var out={};try{out=await res.json();}catch(e){}
+    if(!res.ok||!out.ok){
+      if(out.error==='captcha_failed'||out.error==='captcha_missing'){setMsg('Le test anti-robot n\'a pas été validé. Merci de réessayer.','err');}
+      else{setMsg('Oups, l\'envoi a échoué. Tu peux nous écrire directement à contact@mdl-vld.fr.','err');}
+      tsReset();
+    }else{
+      f.reset();tsReset();setMsg('Merci ! Ton message a bien été envoyé, on te répond dès qu\'on peut.','ok');
+    }
   }catch(err){
-    setMsg('Oups, l\'envoi a échoué. Tu peux nous écrire directement à contact@mdl-vld.fr.','err');
+    setMsg('Oups, l\'envoi a échoué. Tu peux nous écrire directement à contact@mdl-vld.fr.','err');tsReset();
   }
   btn.disabled=false;btn.textContent='Envoyer le message';
 });
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
-document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 </script>
-<script>(function(){var b=document.querySelector(".burger"),n=document.querySelector(".nav-links");if(b&&n){b.addEventListener("click",function(){n.classList.toggle("open");b.classList.toggle("open")});n.addEventListener("click",function(e){if(e.target.closest("a")){n.classList.remove("open");b.classList.remove("open")}})}})();(function(){var p=(location.pathname.split("/").pop()||"").replace(/\.html$/,"")||"index";document.querySelectorAll(".nav-links a").forEach(function(a){var h=(a.getAttribute("href")||"").split("/").pop().replace(/\.html$/,"");if(h&&h===p&&!a.classList.contains("cta"))a.classList.add("active")})})();</script>
-<style id="a11y-css">
-  @font-face{font-family:'OpenDyslexic';font-style:normal;font-weight:400;font-display:swap;src:url('https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5.3.0/files/opendyslexic-latin-400-normal.woff2') format('woff2')}
-  @font-face{font-family:'OpenDyslexic';font-style:normal;font-weight:700;font-display:swap;src:url('https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5.3.0/files/opendyslexic-latin-700-normal.woff2') format('woff2')}
-  html.a11y-dys, html.a11y-dys *{font-family:'OpenDyslexic','DM Sans',sans-serif !important;letter-spacing:normal !important}
-  html.a11y-big{zoom:1.15}
-  html.a11y-contrast{--grey:#180d13;--line:rgba(45,26,40,.6)}
-  html.a11y-contrast body{color:#120a0f}
-  html.a11y-contrast a:not(.cta):not(.btn):not(.chip):not(.brand){text-decoration:underline}
-  html.dark.a11y-contrast{--grey:#f6f1f4;--line:rgba(255,255,255,.55)}
-  html.dark.a11y-contrast body{color:#fff}
-  html.dark.a11y-contrast a:not(.cta):not(.btn):not(.chip):not(.brand){text-decoration:underline}
-  .a11y-btn{position:fixed;right:18px;bottom:18px;z-index:300;width:50px;height:50px;border-radius:50%;background:#7d0f64;color:#fff;border:none;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.28);font-size:22px;display:flex;align-items:center;justify-content:center}
-  .a11y-btn:hover{background:#63104f}
-  .totop{position:fixed;left:18px;bottom:18px;z-index:300;width:46px;height:46px;border-radius:50%;background:#fff;color:#7d0f64;border:1px solid #e7e1ea;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.22);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility .25s}
-  .totop.show{opacity:1;visibility:visible;transform:translateY(0)}
-  .totop:hover{background:#7d0f64;color:#fff}
-  .ms-lbl{display:none}
-  .brand-name{white-space:nowrap}
-  @media(max-width:560px){
-    .brand-name{white-space:nowrap;font-size:14px}
-    .brand-name small{font-size:11px;letter-spacing:.08em}
-  }
-  @media(max-width:400px){
-    .brand-name{font-size:13px}
-    .hero h1,.phero h1,.lhead h1{font-size:clamp(30px,10vw,42px);overflow-wrap:break-word;word-break:break-word}
-  }
-  .nb{white-space:nowrap}
-  .br-m{display:none}
-  .foot-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-  .foot-cta a{margin-top:0!important}
-  .foot-adh{display:inline-flex;align-items:center;background:var(--mg);color:#fff;font-family:var(--syne),'Syne',sans-serif;font-weight:700;font-size:12px;padding:10px 18px;border-radius:100px;text-decoration:none}
-  .foot-adh:hover{background:var(--mg2,#63104f)}
-  @media(max-width:1250px){
-    .foot-top{grid-template-columns:1fr 1fr 1fr;gap:28px}
-    .foot-brand{grid-column:1 / -1}
-    .foot-brand-row span{white-space:nowrap}
-    .foot-bottom{flex-direction:column;align-items:center;text-align:center;gap:8px;line-height:1.9}
-    .foot-bottom a{white-space:nowrap}
-    footer{padding-bottom:84px}
-  }
-  @media(max-width:560px){
-    .br-m{display:block}
-    .foot-top{grid-template-columns:1fr;gap:22px}
-    .stat{text-align:center}
-    .annonce-in{justify-content:center;text-align:center}
-    .annonce-txt{justify-content:center}
-    .hero-actions{flex-direction:column;align-items:stretch}
-    .hero-actions>a{justify-content:center;text-align:center;width:100%}
-    .btn-txt{border:1.5px solid rgba(255,255,255,.55);border-radius:100px;padding:14px 20px}
-  }
-  @media(max-width:1263px){.wrap{padding-left:clamp(24px,5vw,72px);padding-right:clamp(24px,5vw,72px)}}
-  
-  @media(max-width:1250px){
-    .nav-links.open{position:fixed!important;left:0;right:0;top:70px;z-index:120;border-radius:0 0 18px 18px;box-shadow:0 18px 44px rgba(45,26,40,.22);padding:8px 0 16px!important;max-height:calc(100vh - 70px);overflow:auto}
-    .nav-links.open a:not(.cta){margin:0 12px!important;border-radius:0!important;padding:16px 12px!important;font-size:16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);opacity:1;background:transparent!important}
-    .nav-links.open a:not(.cta)::after{content:"\203A";color:var(--accent-txt);font-family:var(--syne);font-weight:800;font-size:19px;opacity:.55;margin-left:12px}
-    .nav-links.open a:not(.cta):hover,.nav-links.open a:not(.cta):active{background:var(--paper2)!important;border-radius:12px!important}
-    .nav-links.open a.active{color:var(--accent-txt)}
-    .nav-links.open a.cta{margin:14px 16px 4px!important;justify-content:center}
-    .nav-links.open a[href="admin.html"]{border:1px solid var(--line);border-radius:100px!important;margin:8px 16px 4px!important;padding:14px 16px!important;justify-content:flex-start}
-    .nav-links.open a[href="admin.html"]::after{content:none}
-    html.dark .nav-links.open{box-shadow:0 18px 44px rgba(0,0,0,.55)}
-  }
-  .crumb{position:static;z-index:auto;backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--paper2,#efe8e3);border-bottom:1px solid var(--line)}
-  .crumb .wrap{display:flex;align-items:center;gap:8px;padding:9px 32px;font-size:12.5px;color:var(--grey)}
-  .crumb a{color:var(--grey);text-decoration:none}
-  .crumb a:hover{color:var(--accent-txt);text-decoration:underline}
-  .crumb-sep{opacity:.55}
-  .crumb-cur{color:var(--ink);font-weight:600}
-  html.dark .crumb{background:#1b1426;border-color:rgba(255,255,255,.1)}
-  @media(max-width:560px){.crumb .wrap{padding:8px 18px}}
-  .nav-links a.active{opacity:1;color:var(--accent-txt);font-weight:600}
-  html.a11y-dys .a11y-btn,html.a11y-dys .totop{height:50px;width:50px;line-height:normal}
-  .foot-col h4{padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.14);display:inline-block}
-  @media(max-width:560px){
-    .foot-brand{font-size:16px!important}
-    .foot-bottom{text-align:center;align-items:center;justify-content:center}
-  }
-  @media(max-width:1250px){
-    .nav-links a:not(.cta){margin:2px 14px;border-radius:12px;padding:12px 18px!important}
-    .nav-links a:not(.cta):hover,.nav-links a:not(.cta):active{background:var(--paper2)}
-    .nav-links a[href="admin.html"]{border:1px solid var(--line);border-radius:100px;margin:12px 24px 6px;justify-content:flex-start}
-  }
-  @media(max-width:1250px){
-    .nav-links a[href="admin.html"]{opacity:1!important}
-    .ms-lbl{display:inline;margin-left:12px;font-weight:600;color:var(--prune)}
-    .nav-links a:hover,.nav-links a:active{background:var(--paper2)}
-  }
-  html.dark .totop{background:#1e1726;color:#f3b9e2;border-color:rgba(255,255,255,.14)}
-  html.dark .legal .col{background:#1e1726!important;border-color:rgba(255,255,255,.1)!important}
-  html.dark .legal p,html.dark .legal li{color:#c9c0c7!important}
-  html.dark .a11y-btn,html.dark .totop{box-shadow:none!important}
-  a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #7d0f64;outline-offset:2px;border-radius:4px}
-  html.dark a:focus-visible,html.dark button:focus-visible,html.dark input:focus-visible,html.dark textarea:focus-visible,html.dark select:focus-visible{outline-color:#f3b9e2}
-  html.a11y-dys .cta,html.a11y-dys .btn,html.a11y-dys .chip,html.a11y-dys .ag-tab,html.a11y-dys .sec-link,html.a11y-dys .a11y-opt button{white-space:normal;height:auto;line-height:1.25}
-  @media(max-width:560px){
-    html,body{overflow-x:hidden}
-    .phero h1{font-size:clamp(30px,9vw,40px)!important;overflow-wrap:break-word}
-    .phero-in{padding-bottom:56px!important}
-    footer{padding-bottom:88px!important}
-  }
-  .a11y-panel{position:fixed;right:18px;bottom:78px;z-index:300;background:#fff;border:1px solid #e7e1ea;border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.2);padding:16px 18px;width:250px;max-width:calc(100vw - 36px);max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain;display:none;font-family:'DM Sans',sans-serif}
-  .a11y-panel.open{display:block}
-  .a11y-panel h4{font-family:'Syne',sans-serif;font-weight:800;font-size:13px;margin:0 0 12px;color:#241019}
-  .a11y-opt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;font-size:14px;color:#241019;border-top:1px solid #eee}
-  .a11y-opt:first-of-type{border-top:none}
-  .a11y-opt button{background:#f3e7ef;border:none;border-radius:100px;padding:6px 13px;font-size:12px;font-weight:700;cursor:pointer;color:#7d0f64;font-family:'Syne',sans-serif;white-space:nowrap}
-  .a11y-opt button.on{background:#7d0f64;color:#fff}
-  html.dark{--paper:#141019;--paper2:#1c1524;--line:rgba(255,255,255,.12);--grey:#b3a9b1;--ink:#ece7ea;--prune:#ece7ea;--prune-bg:#1b1426;--accent-txt:#f3b9e2}
-  html.dark footer{background:#0f0b13!important}
-  html.dark .feat,html.dark .ctaband,html.dark .avenir{background:#1b1426!important}
-  html.dark .card-tag{color:#241019!important}
-  html.dark ::placeholder{color:#8a808a!important}
-  html.dark body{background:#141019;color:#ece7ea}
-  html.dark nav{background:rgba(20,15,25,.88)!important}
-  html.dark .ag-tab{background:#1e1726!important;color:#ece7ea!important;border-color:rgba(255,255,255,.14)!important}
-  html.dark .ag-tab.on{background:var(--mg)!important;color:#fff!important}
-  html.dark .cta-light{color:#241019!important}
-  html.dark .acard,html.dark .acard-body h3{color:#ece7ea!important}
-  html.dark .annonce-band{background:#1b1426!important;color:#ece7ea!important}
-  html.dark .annonce-band .cta{background:var(--mg)!important;color:#fff!important}
-  html.dark .role{background:#1e1726!important;color:#f3b9e2!important;border-color:rgba(255,255,255,.14)!important}
-  html.dark .article-content,html.dark .article-content p,html.dark .article-content li{color:#e7e0e6!important}
-  html.dark .nav-links a{color:#ece7ea!important}
-  html.dark .brand-name,html.dark .brand-name small{color:#ece7ea!important}
-  html.dark .burger span{background:#ece7ea!important}
-  html.dark .card,html.dark .acard,html.dark .cbox,html.dark .benefit,html.dark .step,html.dark .gov-card,html.dark .mission,html.dark .drow,html.dark .lrow,html.dark .ag-row,html.dark .cal-cell,html.dark .pcard,html.dark .mcard,html.dark .faq details,html.dark .gov-note .box{background:#1e1726!important;border-color:rgba(255,255,255,.1)!important}
-  html.dark .join{background:#1b1426!important}
-  html.dark .finp,html.dark .fta,html.dark .search,html.dark .chip{background:#1e1726!important;color:#ece7ea!important;border-color:rgba(255,255,255,.14)!important}
-  html.dark .chip.active{background:var(--mg)!important;color:#fff!important}
-  html.dark .cal-cell.empty{background:transparent!important;border:none!important}
-  html.dark .cal-cell.d-vacances{background:#152318!important}html.dark .cal-cell.d-ferie{background:#231e13!important}html.dark .cal-cell.d-evenement{background:#231522!important}html.dark .cal-cell.d-bac{background:#1d1923!important}html.dark .cal-cell.d-autre{background:#151a27!important}
-  html.dark .legal h2,html.dark .mail,html.dark .addr,html.dark .idcard dd,html.dark .about-body .hl,html.dark .intro-body .hl,html.dark .cbox h2,html.dark .step h3,html.dark .benefit h3,html.dark .gov-card h3,html.dark .mission h3,html.dark .drow h3,html.dark .lrow h3,html.dark .ag-row h3,html.dark .pcard h3,html.dark .mcap,html.dark .dnum,html.dark .sec-title,html.dark .ag-mtitle,html.dark .merch-sub,html.dark .cal-title{color:#ece7ea!important}
-  html.dark .cal-nav{background:#1e1726!important;border-color:rgba(255,255,255,.12)!important;color:#ece7ea!important}
-  html.dark .mc-name,html.dark details p,html.dark .desc{color:#b3a9b1!important}
-  html.dark .a11y-panel{background:#1e1726!important;color:#ece7ea}
-  html.dark .a11y-panel h4,html.dark .a11y-opt{color:#ece7ea}
-  html.dark .a11y-opt{border-color:rgba(255,255,255,.1)}
-  html.a11y-big .a11y-btn,html.a11y-big .a11y-panel{zoom:.87}
-  /* --- correctifs audit responsive (5 nov 2026) : footer, en-tete, zones tactiles --- */
-  .nav-in{gap:12px}.brand{min-width:0}.brand-name{min-width:0}.burger{flex:none}
-  .brand-name small{overflow:hidden;text-overflow:ellipsis}
-  html.a11y-dys .brand-name small,html.a11y-big .brand-name small{letter-spacing:.02em}
-  .foot-top>*{min-width:0}
-  @media(max-width:420px){.foot-brand-row span{white-space:normal!important}.foot-social{flex-wrap:wrap}.foot-cta a{max-width:100%;white-space:normal}}
-  @media(max-width:560px){.a11y-btn,html.a11y-dys .a11y-btn{width:44px;height:44px;right:12px;bottom:12px}.totop,html.a11y-dys .totop{width:44px;height:44px;left:12px;bottom:12px}.a11y-panel{right:12px;bottom:66px}}
-  .foot-col h4{color:rgba(255,255,255,.62)}
-  .foot-bottom,.foot-bottom a{color:rgba(255,255,255,.62)}
-  .foot-bottom a:hover{color:#fff}
-  @media(max-width:820px){
-    .foot-bottom a{display:inline-flex;align-items:center;min-height:24px;padding:0 2px}
-    .foot-social a{min-width:28px;min-height:28px;align-items:center;justify-content:center}
-    .foot-social a.foot-lycee{min-width:0}
-    .crumb a{display:inline-flex;align-items:center;min-height:24px}
-  }
-</style>
-<button class="totop" id="toTop" aria-label="Revenir en haut de la page" title="Revenir en haut"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-<script>(function(){var t=document.getElementById("toTop");if(!t)return;function u(){t.classList.toggle("show",window.scrollY>420)}window.addEventListener("scroll",u,{passive:true});u();t.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})})})();</script>
-<button class="a11y-btn" id="a11yBtn" aria-label="Options d'accessibilité" title="Accessibilité"><svg viewBox="0 0 24 24" style="width:24px;height:24px;fill:currentColor" aria-hidden="true"><path d="M12 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm9 6h-6v13a1 1 0 1 1-2 0v-6h-2v6a1 1 0 1 1-2 0V8H3a1 1 0 1 1 0-2h18a1 1 0 1 1 0 2Z"/></svg></button>
-<div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="Options d'accessibilité">
-  <h4>Accessibilité</h4>
-  <div class="a11y-opt"><span>Police dyslexie</span><button data-a11y="dys">Activer</button></div>
-  <div class="a11y-opt"><span>Texte plus grand</span><button data-a11y="big">Activer</button></div>
-  <div class="a11y-opt"><span>Contraste renforcé</span><button data-a11y="contrast">Activer</button></div>
-  <div class="a11y-opt"><span>Mode sombre</span><button data-a11y="dark">Activer</button></div>
-  <div class="a11y-opt"><span style="color:#6b7280;font-size:13px">Réinitialiser</span><button data-a11y="reset">Remettre à zéro</button></div>
-</div>
-<script>
-(function(){
-  var root=document.documentElement;
-  function load(){try{return JSON.parse(localStorage.getItem('mdl-a11y')||'{}')}catch(e){return {}}}
-  function save(s){try{localStorage.setItem('mdl-a11y',JSON.stringify(s))}catch(e){}}
-  function ensureFont(){if(!document.getElementById('a11y-font')){var l=document.createElement('link');l.id='a11y-font';l.rel='stylesheet';l.href='https://fonts.cdnfonts.com/css/opendyslexic';document.head.appendChild(l);}}
-  var st=load();
-  function apply(){
-    root.classList.toggle('a11y-dys',!!st.dys); if(st.dys)ensureFont();
-    root.classList.toggle('a11y-big',!!st.big);
-    root.classList.toggle('a11y-contrast',!!st.contrast);
-    var wantDark=(st.dark===undefined)?window.matchMedia('(prefers-color-scheme:dark)').matches:!!st.dark;root.classList.toggle('dark',wantDark);
-    document.querySelectorAll('[data-a11y]').forEach(function(b){var k=b.getAttribute('data-a11y');if(k==='reset')return;var on=(k==='dark')?wantDark:!!st[k];b.classList.toggle('on',on);b.textContent=on?'Activé':'Activer';});
-  }
-  apply();
-  var btn=document.getElementById('a11yBtn'),panel=document.getElementById('a11yPanel');
-  btn.addEventListener('click',function(){panel.classList.toggle('open')});
-  document.addEventListener('click',function(e){if(!panel.contains(e.target)&&!btn.contains(e.target))panel.classList.remove('open')});
-  panel.addEventListener('click',function(e){var b=e.target.closest('[data-a11y]');if(!b)return;var k=b.getAttribute('data-a11y');if(k==='reset'){st={};}else{st[k]=!st[k];}save(st);apply();});
-})();
-</script>
-
+<script src="assets/ui.js"></script>
 <script src="assets/site.js" defer></script>
 </body>
 </html>
