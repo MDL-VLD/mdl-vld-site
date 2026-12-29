@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MDL Viollet-le-Duc · maquette d'accueil (refonte)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap">
+<style>
+/* =====================================================================
+   MAQUETTE DE REFONTE · page d'accueil MDL Viollet-le-Duc
+   Objectif : ame magenta/prune conservee, executee avec la rigueur
+   d'un systeme (tokens couleur gradues, echelle typo et espacements
+   systematiques, filets fins, sobriete). Tout est en variables :
+   dans le site reel, ce bloc devient assets/site.css partage.
+   ===================================================================== */
+
+:root{
+  /* --- Couleur : encre prune + 1 seul accent magenta, palette graduee --- */
+  --mg:#930f7c;            /* magenta de marque (accent, parcimonie) */
+  --mg-deep:#5e0a50;       /* magenta fonce (survol, aplats) */
+  --mg-wash:#f7eaf3;       /* magenta tres dilue (fonds doux) */
+
+  --prune-900:#1b0f17;     /* encre la plus sombre */
+  --prune-800:#241019;     /* texte principal */
+  --prune-600:#4a3340;     /* texte secondaire */
+  --prune-400:#8a7680;     /* texte discret / legendes */
+  --prune-200:#e7dce3;     /* filets (hairline) */
+  --prune-100:#f1e9ee;     /* separations douces */
+  --paper:#faf7f8;         /* fond de page, chaud, teinte prune */
+  --surface:#ffffff;       /* cartes */
+
+  --ink:var(--prune-800);
+  --muted:var(--prune-600);
+  --line:var(--prune-200);
+
+  /* --- Typographie --- */
+  --display:'Syne', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+  --body:'DM Sans', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+
+  /* Echelle typo fluide (clamp = s'adapte a l'ecran, un seul systeme) */
+  --t-xs:.78rem;
+  --t-sm:.9rem;
+  --t-base:1.02rem;
+  --t-lg:clamp(1.12rem,1rem + .5vw,1.3rem);
+  --t-xl:clamp(1.5rem,1.2rem + 1.4vw,2.1rem);
+  --t-2xl:clamp(2.1rem,1.5rem + 2.6vw,3.3rem);
+  --t-hero:clamp(2.8rem,1.6rem + 5.2vw,6.2rem);
+
+  /* --- Espacements : echelle Fibonacci (coherence des marges) --- */
+  --s1:8px; --s2:13px; --s3:21px; --s4:34px; --s5:55px; --s6:89px; --s7:144px;
+
+  --wrap:1200px;
+  --radius:16px;
+  --radius-sm:11px;
+  --hair:1px solid var(--line);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --shadow:0 1px 2px rgba(27,15,23,.04), 0 8px 30px rgba(27,15,23,.06);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--body); font-size:var(--t-base); line-height:1.6;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+h1,h2,h3{font-family:var(--display); font-weight:800; line-height:1.04; letter-spacing:-.02em; margin:0}
+a{color:inherit; text-decoration:none}
+img{max-width:100%; display:block}
+.wrap{max-width:var(--wrap); margin-inline:auto; padding-inline:var(--s4)}
+
+/* Petit "kicker" / surtitre : la signature editoriale, magenta + filet */
+.kicker{
+  display:inline-flex; align-items:center; gap:var(--s2);
+  font-family:var(--body); font-weight:600; font-size:var(--t-xs);
+  letter-spacing:.18em; text-transform:uppercase; color:var(--mg);
+}
+.kicker::before{content:""; width:28px; height:2px; background:var(--mg); border-radius:2px}
+
+/* ---------------- Barre utilitaire fine (au-dessus du menu) ---------------- */
+.util{border-bottom:var(--hair); background:var(--surface); font-size:var(--t-xs); color:var(--muted)}
+.util .wrap{display:flex; justify-content:space-between; align-items:center; height:38px; letter-spacing:.02em}
+.util a:hover{color:var(--mg)}
+.util .util-r{display:flex; gap:var(--s3); align-items:center}
+
+/* ---------------- En-tete / navigation ---------------- */
+.nav{position:sticky; top:0; z-index:40; background:rgba(250,247,248,.82); backdrop-filter:saturate(1.3) blur(12px); border-bottom:var(--hair)}
+.nav .wrap{display:flex; align-items:center; justify-content:space-between; height:72px}
+.brand{display:flex; align-items:center; gap:var(--s2); font-family:var(--display); font-weight:800; font-size:1.18rem; letter-spacing:-.02em}
+.brand .mark{width:34px; height:34px; border-radius:9px; background:linear-gradient(135deg,var(--mg),var(--mg-deep)); display:grid; place-items:center; color:#fff; font-size:.95rem; box-shadow:0 4px 14px rgba(147,15,124,.35)}
+.brand small{display:block; font-family:var(--body); font-weight:500; font-size:.62rem; letter-spacing:.14em; text-transform:uppercase; color:var(--prune-400); margin-top:2px}
+.menu{display:flex; gap:var(--s4); align-items:center; font-weight:500; font-size:var(--t-sm)}
+.menu a{position:relative; padding:4px 0; color:var(--prune-600)}
+.menu a::after{content:""; position:absolute; left:0; right:100%; bottom:-2px; height:2px; background:var(--mg); transition:right .3s var(--ease)}
+.menu a:hover{color:var(--ink)}
+.menu a:hover::after{right:0}
+.btn{display:inline-flex; align-items:center; gap:8px; font-family:var(--body); font-weight:600; font-size:var(--t-sm); padding:11px 20px; border-radius:999px; border:1.5px solid transparent; cursor:pointer; transition:transform .2s var(--ease), background .2s, box-shadow .2s}
+.btn-primary{background:var(--mg); color:#fff; box-shadow:0 6px 18px rgba(147,15,124,.28)}
+.btn-primary:hover{background:var(--mg-deep); transform:translateY(-1px)}
+.btn-ghost{border-color:var(--line); color:var(--ink); background:transparent}
+.btn-ghost:hover{border-color:var(--mg); color:var(--mg)}
+
+/* ---------------- Hero : asymetrique, editorial ---------------- */
+.hero{position:relative; overflow:hidden}
+.hero .wrap{display:grid; grid-template-columns:1.15fr .85fr; gap:var(--s6); align-items:center; padding-block:var(--s7) var(--s6)}
+.hero-copy h1{font-size:var(--t-hero); margin:var(--s3) 0 var(--s4)}
+.hero-copy h1 em{font-style:normal; color:var(--mg); position:relative}
+.hero-copy h1 em::after{content:""; position:absolute; left:0; right:0; bottom:.08em; height:.14em; background:var(--mg-wash); z-index:-1}
+.hero-lead{font-size:var(--t-lg); color:var(--muted); max-width:46ch; margin:0 0 var(--s4)}
+.hero-actions{display:flex; gap:var(--s2); flex-wrap:wrap}
+.hero-media{position:relative; aspect-ratio:4/5; border-radius:var(--radius); overflow:hidden; background:linear-gradient(160deg,#2d1a28,#5e0a50 55%,#930f7c); box-shadow:var(--shadow)}
+.hero-media img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; mix-blend-mode:luminosity; opacity:.9}
+.hero-media::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(27,15,23,0) 40%,rgba(27,15,23,.5))}
+.hero-badge{position:absolute; left:var(--s3); bottom:var(--s3); z-index:2; color:#fff; font-size:var(--t-sm)}
+.hero-badge b{font-family:var(--display)}
+.hero-float{position:absolute; top:var(--s3); right:var(--s3); z-index:2; background:rgba(255,255,255,.92); border-radius:12px; padding:10px 14px; font-size:var(--t-xs); font-weight:600; color:var(--mg-deep); box-shadow:var(--shadow)}
+
+/* Bandeau de chiffres / piliers */
+.pillars{border-block:var(--hair); background:var(--surface)}
+.pillars .wrap{display:grid; grid-template-columns:repeat(4,1fr); gap:0}
+.pillar{padding:var(--s4) var(--s3); border-left:var(--hair)}
+.pillar:first-child{border-left:0; padding-left:0}
+.pillar .n{font-family:var(--display); font-weight:800; font-size:var(--t-xl); color:var(--ink)}
+.pillar .l{font-size:var(--t-sm); color:var(--muted)}
+
+/* ---------------- Sections ---------------- */
+section{padding-block:var(--s7)}
+.sec-head{display:flex; justify-content:space-between; align-items:flex-end; gap:var(--s4); margin-bottom:var(--s5)}
+.sec-head h2{font-size:var(--t-2xl); max-width:18ch}
+.sec-head p{color:var(--muted); max-width:40ch; margin:var(--s2) 0 0}
+.sec-link{font-weight:600; font-size:var(--t-sm); color:var(--mg); white-space:nowrap}
+.sec-link:hover{color:var(--mg-deep)}
+.sec-num{font-family:var(--display); font-weight:700; font-size:var(--t-sm); color:var(--prune-400); letter-spacing:.08em}
+
+/* A propos : deux colonnes */
+.about{background:var(--surface); border-block:var(--hair)}
+.about .wrap{display:grid; grid-template-columns:.9fr 1.1fr; gap:var(--s6); align-items:center}
+.about-media{border-radius:var(--radius); overflow:hidden; aspect-ratio:5/4; background:linear-gradient(140deg,var(--mg-wash),#fff); box-shadow:var(--shadow)}
+.about-media img{width:100%; height:100%; object-fit:cover}
+.about h2{font-size:var(--t-2xl); margin:var(--s3) 0 var(--s3)}
+.about p{color:var(--muted); margin:0 0 var(--s3)}
+
+/* Evenements : cartes */
+.grid-ev{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s4)}
+.card{background:var(--surface); border:var(--hair); border-radius:var(--radius); overflow:hidden; transition:transform .25s var(--ease), box-shadow .25s; display:flex; flex-direction:column}
+.card:hover{transform:translateY(-4px); box-shadow:var(--shadow)}
+.card-img{aspect-ratio:3/2; background:linear-gradient(140deg,#2d1a28,#930f7c); position:relative}
+.card-img img{width:100%; height:100%; object-fit:cover}
+.card-tag{position:absolute; top:12px; left:12px; background:rgba(255,255,255,.94); color:var(--mg-deep); font-size:var(--t-xs); font-weight:700; letter-spacing:.04em; padding:5px 11px; border-radius:999px}
+.card-body{padding:var(--s3); display:flex; flex-direction:column; gap:8px; flex:1}
+.card-date{font-size:var(--t-xs); font-weight:600; color:var(--mg); letter-spacing:.04em; text-transform:uppercase}
+.card h3{font-size:var(--t-lg)}
+.card p{font-size:var(--t-sm); color:var(--muted); margin:0}
+.card .card-foot{margin-top:auto; font-size:var(--t-sm); font-weight:600; color:var(--ink); display:flex; align-items:center; gap:6px}
+
+/* Bandeau adhesion */
+.join{position:relative; overflow:hidden; background:linear-gradient(135deg,var(--prune-900),var(--mg-deep) 70%,var(--mg)); color:#fff; border-radius:var(--radius); margin-block:var(--s5)}
+.join .inner{padding:var(--s6); display:grid; grid-template-columns:1.3fr .7fr; gap:var(--s5); align-items:center}
+.join h2{font-size:var(--t-2xl); color:#fff}
+.join p{color:rgba(255,255,255,.82); margin:var(--s3) 0 var(--s4); max-width:48ch}
+.join .price{font-family:var(--display); font-weight:800; font-size:var(--t-hero); line-height:1; color:#fff}
+.join .price small{display:block; font-family:var(--body); font-weight:500; font-size:var(--t-sm); color:rgba(255,255,255,.7); letter-spacing:.1em; text-transform:uppercase; margin-top:var(--s2)}
+.btn-white{background:#fff; color:var(--mg-deep)}
+.btn-white:hover{background:var(--mg-wash); transform:translateY(-1px)}
+
+/* ---------------- Footer ---------------- */
+footer{background:var(--prune-900); color:#cdbfc8; padding-block:var(--s6) var(--s4); font-size:var(--t-sm)}
+footer .wrap{display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr; gap:var(--s5)}
+footer h4{font-family:var(--body); font-weight:600; font-size:var(--t-xs); letter-spacing:.16em; text-transform:uppercase; color:#fff; margin:0 0 var(--s3)}
+footer a{color:#cdbfc8}
+footer a:hover{color:#fff}
+footer ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px}
+.foot-brand .brand{color:#fff; margin-bottom:var(--s3)}
+.foot-brand p{color:#9a8a94; max-width:34ch; margin:0 0 var(--s3)}
+.socials{display:flex; gap:10px}
+.socials a{width:38px; height:38px; border:1px solid rgba(255,255,255,.18); border-radius:10px; display:grid; place-items:center; color:#fff; transition:background .2s, border-color .2s}
+.socials a:hover{background:var(--mg); border-color:var(--mg)}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12); margin-top:var(--s5); padding-top:var(--s4); display:flex; justify-content:space-between; gap:var(--s3); flex-wrap:wrap; color:#8a7a84; font-size:var(--t-xs)}
+
+/* ---------------- Responsive ---------------- */
+@media(max-width:900px){
+  .hero .wrap{grid-template-columns:1fr; gap:var(--s5); padding-block:var(--s6) var(--s5)}
+  .hero-media{aspect-ratio:16/10; order:-1}
+  .about .wrap{grid-template-columns:1fr; gap:var(--s4)}
+  .grid-ev{grid-template-columns:1fr 1fr}
+  .join .inner{grid-template-columns:1fr; padding:var(--s5); gap:var(--s4)}
+  footer .wrap{grid-template-columns:1fr 1fr}
+  .pillars .wrap{grid-template-columns:1fr 1fr}
+  .pillar:nth-child(3){border-left:0; padding-left:0}
+  .menu{display:none}
+}
+@media(max-width:560px){
+  .wrap{padding-inline:var(--s3)}
+  .grid-ev{grid-template-columns:1fr}
+  .sec-head{flex-direction:column; align-items:flex-start}
+  .util .util-l{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Barre utilitaire fine -->
+<div class="util"><div class="wrap">
+  <span class="util-l">Maison des Lycéens · Lycée Viollet-le-Duc, Villiers-Saint-Frédéric</span>
+  <span class="util-r">
+    <a href="#">Espace membres</a>
+    <a href="#">contact@mdl-vld.fr</a>
+  </span>
+</div></div>
+
+<!-- Navigation -->
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#">
+    <span class="mark">M</span>
+    <span>MDL VLD<small>Viollet-le-Duc</small></span>
+  </a>
+  <nav class="menu">
+    <a href="#">À propos</a>
+    <a href="#">Événements</a>
+    <a href="#">Agenda</a>
+    <a href="#">Actualités</a>
+    <a href="#">Galerie</a>
+    <a href="#">Contact</a>
+  </nav>
+  <a class="btn btn-primary" href="#">Adhérer · 5 €</a>
+</div></header>
+
+<!-- Hero -->
+<section class="hero"><div class="wrap">
+  <div class="hero-copy">
+    <span class="kicker">La vie lycéenne, par les élèves</span>
+    <h1>Fais vivre <em>ton lycée</em></h1>
+    <p class="hero-lead">La Maison des Lycéens organise les événements, les projets et les moments qui font le quotidien au lycée Viollet-le-Duc. Soirées, concours, sorties, merch · tout part des élèves.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#">Adhérer à la MDL</a>
+      <a class="btn btn-ghost" href="#">Voir les événements</a>
+    </div>
+  </div>
+  <div class="hero-media">
+    <img src="../assets/lycee-facade.jpg" alt="Lycée Viollet-le-Duc">
+    <span class="hero-float">Adhésions 2026-2027 ouvertes</span>
+    <span class="hero-badge"><b>8</b> membres au bureau · <b>12</b> événements cette année</span>
+  </div>
+</div></section>
+
+<!-- Piliers -->
+<div class="pillars"><div class="wrap">
+  <div class="pillar"><div class="n">12+</div><div class="l">événements par an</div></div>
+  <div class="pillar"><div class="n">5 €</div><div class="l">l'adhésion, pour l'année</div></div>
+  <div class="pillar"><div class="n">100 %</div><div class="l">organisé par les élèves</div></div>
+  <div class="pillar"><div class="n">2014</div><div class="l">la MDL depuis</div></div>
+</div></div>
+
+<!-- A propos -->
+<section class="about"><div class="wrap">
+  <div class="about-media"><img src="../assets/lycee-etang.jpg" alt="Le lycée"></div>
+  <div>
+    <span class="sec-num">01 · L'association</span>
+    <h2>Une asso loi 1901, tenue par et pour les lycéens</h2>
+    <p>La Maison des Lycéens est gérée par un bureau d'élèves élus. On finance et on organise la vie du lycée : les temps forts de l'année, les clubs, le merch, et tout ce que vous proposez.</p>
+    <p>Adhérer, c'est soutenir ces projets et avoir voix au chapitre lors des assemblées.</p>
+    <a class="btn btn-ghost" href="#">Comment ça marche</a>
+  </div>
+</div></section>
+
+<!-- Evenements -->
+<section><div class="wrap">
+  <div class="sec-head">
+    <div>
+      <span class="sec-num">02 · Temps forts</span>
+      <h2>Nos événements</h2>
+      <p>Ce qui arrive, et ce qui a marqué l'année.</p>
+    </div>
+    <a class="sec-link" href="#">Tous les événements →</a>
+  </div>
+  <div class="grid-ev">
+    <article class="card">
+      <div class="card-img"><img src="../assets/affiche-bal.jpg" alt=""><span class="card-tag">À venir</span></div>
+      <div class="card-body">
+        <span class="card-date">3 juin 2027</span>
+        <h3>Bal de fin d'année</h3>
+        <p>La grande soirée de clôture, ouverte à tout le lycée.</p>
+        <span class="card-foot">En savoir plus →</span>
+      </div>
+    </article>
+    <article class="card">
+      <div class="card-img"><img src="../assets/affiche-carnaval.jpg" alt=""><span class="card-tag">À venir</span></div>
+      <div class="card-body">
+        <span class="card-date">Février 2027</span>
+        <h3>Carnaval du lycée</h3>
+        <p>Déguisements, musique et concours de costumes.</p>
+        <span class="card-foot">En savoir plus →</span>
+      </div>
+    </article>
+    <article class="card">
+      <div class="card-img"><img src="../assets/affiche-octobrose.jpg" alt=""><span class="card-tag" style="background:var(--prune-100);color:var(--prune-600)">Terminé</span></div>
+      <div class="card-body">
+        <span class="card-date">Octobre 2026</span>
+        <h3>Octobre Rose</h3>
+        <p>Course solidaire au profit de la lutte contre le cancer.</p>
+        <span class="card-foot">Revoir l'événement →</span>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<!-- Adhesion -->
+<div class="wrap">
+  <div class="join"><div class="inner">
+    <div>
+      <span class="kicker" style="color:#fff">03 · Rejoindre</span>
+      <h2>Rejoins la MDL cette année</h2>
+      <p>Une adhésion, c'est l'accès aux événements, le droit de vote, et le soutien à tous les projets du lycée. Ça se passe en ligne, en deux minutes, via HelloAsso.</p>
+      <a class="btn btn-white" href="#">Adhérer maintenant</a>
+    </div>
+    <div style="text-align:right">
+      <div class="price">5 €<small>pour l'année 2026-2027</small></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- Footer -->
+<footer><div class="wrap">
+  <div class="foot-brand">
+    <a class="brand" href="#"><span class="mark">M</span><span>MDL VLD</span></a>
+    <p>La Maison des Lycéens du lycée Viollet-le-Duc, Villiers-Saint-Frédéric.</p>
+    <div class="socials">
+      <a href="#" aria-label="Instagram">IG</a>
+      <a href="#" aria-label="TikTok">TK</a>
+      <a href="#" aria-label="YouTube">YT</a>
+    </div>
+  </div>
+  <div>
+    <h4>Le site</h4>
+    <ul>
+      <li><a href="#">À propos</a></li>
+      <li><a href="#">Le bureau</a></li>
+      <li><a href="#">Événements</a></li>
+      <li><a href="#">Agenda</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Participer</h4>
+    <ul>
+      <li><a href="#">Adhérer</a></li>
+      <li><a href="#">Merch</a></li>
+      <li><a href="#">Concours</a></li>
+      <li><a href="#">Partenaires</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Infos</h4>
+    <ul>
+      <li><a href="#">FAQ</a></li>
+      <li><a href="#">Documents</a></li>
+      <li><a href="#">Contact</a></li>
+      <li><a href="#">Mentions légales</a></li>
+    </ul>
+  </div>
+  <div class="foot-bottom" style="grid-column:1/-1">
+    <span>© 2026-2027 Maison des Lycéens · Viollet-le-Duc</span>
+    <span>Site réalisé par le bureau · hébergé sans publicité</span>
+  </div>
+</div></footer>
+
+</body>
+</html>

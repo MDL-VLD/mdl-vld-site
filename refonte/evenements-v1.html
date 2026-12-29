@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f3f1">
+<title>Événements · MDL Viollet-le-Duc (refonte, référence)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&display=swap">
+<style>
+/* Mêmes tokens que l'accueil (deviendront assets/site.css partagé) */
+:root{
+  color-scheme:light;
+  --paper:#f6f3f1; --surface:#ffffff;
+  --ink:#1a1016; --muted:#6f6069; --faint:#9b8d94;
+  --line:#e2d9dd;
+  --night:#160f14; --night-2:#241720;
+  --accent:#930f7c; --accent-deep:#73105b;
+  --on-night:#efe6ec; --on-night-muted:#c2b3bc;
+  --display:'Syne', ui-sans-serif, system-ui, sans-serif;
+  --serif:'Fraunces', Georgia, 'Times New Roman', serif;
+  --body:'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --s5:5px; --s8:8px; --s13:13px; --s21:21px; --s34:34px; --s55:55px; --s89:89px; --s144:144px;
+  --wrap:1180px; --hair:1px solid var(--line); --ease:cubic-bezier(.23,1,.32,1); --radius:2px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--body); font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased}
+::selection{background:var(--accent); color:#fff}
+img{max-width:100%; display:block}
+a{color:inherit; text-decoration:none}
+a,button{-webkit-tap-highlight-color:transparent; touch-action:manipulation}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:1px}
+.cta :focus-visible,footer :focus-visible{outline-color:#fff}
+h1,h2,h3{font-family:var(--display); font-weight:500; line-height:1.06; letter-spacing:-.025em; margin:0; text-wrap:balance}
+h1 .em,h2 .em{font-family:var(--serif); font-style:italic; font-weight:400; color:var(--accent); letter-spacing:-.01em}
+p{text-wrap:pretty}
+.wrap{max-width:var(--wrap); margin-inline:auto; padding-inline:var(--s34)}
+@media(max-width:760px){ .wrap{padding-inline:var(--s21)} }
+.skip{position:absolute; left:-9999px; top:0; z-index:100; background:var(--accent); color:#fff; padding:10px 16px}
+.skip:focus{left:0}
+.btn{display:inline-flex; align-items:center; gap:9px; font-family:var(--body); font-weight:500; font-size:16px; line-height:1; padding:15px 24px; border-radius:var(--radius); border:1px solid transparent; cursor:pointer; transition:transform .16s var(--ease), background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--accent); color:#fff}
+.btn-outline-light{border-color:rgba(255,255,255,.45); color:#fff; background:transparent}
+.btn .arw{transition:transform .2s var(--ease)}
+@media(hover:hover) and (pointer:fine){ .btn-primary:hover{background:var(--accent-deep)} .btn-outline-light:hover{background:#fff; color:var(--ink); border-color:#fff} .btn:hover .arw{transform:translateX(3px)} }
+.link-arw{display:inline-flex; align-items:center; gap:8px; min-height:24px; font-weight:500; color:var(--accent); border-bottom:1px solid currentColor; padding-bottom:2px}
+.link-arw .arw{transition:transform .2s var(--ease)}
+@media(hover:hover) and (pointer:fine){ .link-arw:hover .arw{transform:translateX(3px)} }
+
+/* En-tete (identique a l'accueil) */
+.head{position:sticky; top:0; z-index:40; background:var(--paper); border-bottom:var(--hair)}
+.head .wrap{display:flex; align-items:center; justify-content:space-between; height:70px}
+.brand{display:flex; align-items:baseline; gap:9px; font-family:var(--display); font-weight:600; font-size:19px; letter-spacing:-.02em}
+.brand span{font-family:var(--body); font-weight:400; font-size:12px; color:var(--muted); letter-spacing:.02em}
+.nav{display:flex; gap:var(--s34); align-items:center; font-size:15.5px; color:var(--muted)}
+.nav a{position:relative; padding:6px 0}
+.nav a[aria-current]{color:var(--ink)}
+.nav a::after{content:""; position:absolute; left:0; right:100%; bottom:0; height:1.5px; background:var(--accent); transition:right .3s var(--ease)}
+.nav a[aria-current]::after{right:0}
+@media(hover:hover) and (pointer:fine){ .nav a:hover{color:var(--ink)} .nav a:hover::after{right:0} }
+.head .btn{padding:11px 18px; font-size:15px}
+.burger{display:none; width:44px; height:44px; border:var(--hair); border-radius:var(--radius); background:transparent; align-items:center; justify-content:center}
+.burger span,.burger span::before,.burger span::after{content:""; display:block; width:18px; height:1.5px; background:var(--ink); position:relative}
+.burger span::before{position:absolute; top:-6px} .burger span::after{position:absolute; top:6px}
+@media(max-width:860px){ .nav,.head .btn{display:none} .burger{display:inline-flex} }
+
+/* En-tete de page (interieure : fil d'Ariane + grand titre leger) */
+.page-head{border-bottom:var(--hair); padding-block:var(--s55) var(--s34)}
+.crumb{font-size:14px; color:var(--muted); margin-bottom:var(--s21)}
+.crumb a{color:var(--muted)} .crumb .sep{margin:0 8px; color:var(--faint)} .crumb .cur{color:var(--ink)}
+.page-head h1{font-size:clamp(2.4rem,1.6rem + 3vw,4rem); font-weight:400}
+.page-head p{color:var(--muted); max-width:52ch; margin:var(--s21) 0 0}
+
+/* Filtres (chips qui passent a la ligne, etat selectionne marque) */
+.filters{display:flex; flex-wrap:wrap; gap:var(--s8); padding-block:var(--s34)}
+.chip{font-family:var(--body); font-size:14px; font-weight:500; color:var(--muted); background:transparent; border:var(--hair); border-radius:999px; padding:9px 18px; cursor:pointer; transition:background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease)}
+.chip[aria-current="true"]{background:var(--ink); color:#fff; border-color:var(--ink)}
+@media(hover:hover) and (pointer:fine){ .chip:hover{border-color:var(--ink); color:var(--ink)} .chip[aria-current="true"]:hover{color:#fff} }
+
+/* Carte en vedette */
+.ev-feature{display:grid; grid-template-columns:1.3fr 1fr; border:var(--hair); border-radius:var(--radius); overflow:hidden; margin-bottom:var(--s34)}
+.ev-feature .ph{aspect-ratio:16/10; overflow:hidden; background:var(--night-2)}
+.ev-feature .bd{padding:var(--s34); display:flex; flex-direction:column; justify-content:center}
+.ev-feature h2{font-size:clamp(1.5rem,1.2rem + 1.4vw,2.2rem); margin:var(--s8) 0}
+.ev-feature p{color:var(--muted); font-size:15.5px; margin:0 0 var(--s21)}
+@media(max-width:760px){ .ev-feature{grid-template-columns:1fr} }
+
+/* Grille d'evenements */
+.ev-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s34); padding-bottom:var(--s89)}
+@media(max-width:900px){ .ev-grid{grid-template-columns:repeat(2,1fr)} }
+@media(max-width:560px){ .ev-grid{grid-template-columns:1fr} }
+.ev{border:var(--hair); border-radius:var(--radius); overflow:hidden; background:var(--surface); display:flex; flex-direction:column}
+.ev .ph{aspect-ratio:3/2; overflow:hidden; background:var(--night-2)}
+.ev .ph img{width:100%; height:100%; object-fit:cover; transition:transform .5s var(--ease)}
+/* Carte sans affiche : placeholder typographique, pas une image cassee */
+.ph-text{display:grid; place-items:center; text-align:center; padding:var(--s21); background:linear-gradient(150deg,var(--night),var(--night-2)); color:#fff}
+.ph-text span{font-family:var(--display); font-weight:500; font-size:1.2rem; letter-spacing:-.02em; max-width:16ch}
+.ev .bd{padding:var(--s21); display:flex; flex-direction:column; gap:var(--s8); flex:1}
+.meta{font-size:12.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.meta b{color:var(--accent); font-weight:600}
+.ev h3{font-family:var(--display); font-weight:500; font-size:1.3rem}
+.ev p{color:var(--muted); font-size:15px; margin:0}
+.ev .foot{margin-top:auto; padding-top:var(--s8)}
+@media(hover:hover) and (pointer:fine){ .ev:hover .ph img{transform:scale(1.04)} }
+
+/* Bandeau d'appel */
+.cta{background:var(--accent); color:#fff}
+.cta .wrap{display:grid; grid-template-columns:1fr auto; gap:var(--s34); align-items:center; padding-block:var(--s55)}
+.cta h2{font-size:clamp(1.5rem,1.2rem + 1.6vw,2.4rem); color:#fff}
+.cta p{color:rgba(255,255,255,.88); margin:var(--s13) 0 0; max-width:46ch}
+@media(max-width:760px){ .cta .wrap{grid-template-columns:1fr; gap:var(--s21)} }
+
+footer{background:var(--night); color:var(--on-night-muted); padding-block:var(--s55) var(--s34); font-size:15px}
+footer .cols{display:grid; grid-template-columns:1.8fr 1fr 1fr 1fr; gap:var(--s34)}
+footer h4{font-family:var(--body); font-weight:500; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:#fff; margin:0 0 var(--s21)}
+footer a{color:var(--on-night-muted)}
+footer ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:11px}
+@media(hover:hover) and (pointer:fine){ footer a:hover{color:#fff} }
+.f-brand .brand{color:#fff}
+.f-brand p{max-width:34ch; margin:var(--s21) 0}
+.f-social{display:flex; gap:var(--s13)}
+.f-social a{width:40px; height:40px; border:1px solid rgba(255,255,255,.2); border-radius:var(--radius); display:grid; place-items:center; color:#fff; font-size:13px}
+.f-bottom{border-top:1px solid rgba(255,255,255,.14); margin-top:var(--s55); padding-top:var(--s34); display:flex; justify-content:space-between; gap:var(--s21); flex-wrap:wrap; font-size:13px; color:var(--faint)}
+@media(max-width:760px){ footer .cols{grid-template-columns:1fr 1fr} }
+@media(prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .btn,.btn .arw,.link-arw .arw,.ev .ph img,.nav a::after,.chip{transition-duration:.01ms} }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="head"><div class="wrap">
+  <a class="brand" href="#">MDL VLD <span>Viollet-le-Duc</span></a>
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="#">À propos</a>
+    <a href="#" aria-current="page">Événements</a>
+    <a href="#">Agenda</a>
+    <a href="#">Actualités</a>
+    <a href="#">Galerie</a>
+    <a href="#">Contact</a>
+  </nav>
+  <a class="btn btn-primary" href="#">Adhérer</a>
+  <button class="burger" aria-label="Ouvrir le menu"><span></span></button>
+</div></header>
+
+<main id="main">
+
+<div class="page-head"><div class="wrap">
+  <nav class="crumb" aria-label="Fil d’Ariane">
+    <a href="#">Accueil</a><span class="sep" aria-hidden="true">›</span><span class="cur">Événements</span>
+  </nav>
+  <h1>Les <span class="em">événements</span></h1>
+  <p>Les temps forts de l’année au lycée Viollet-le-Duc, organisés par la Maison des Lycéens. Soirées, solidarité, culture et traditions.</p>
+</div></div>
+
+<div class="wrap">
+  <div class="filters" role="group" aria-label="Filtrer les événements">
+    <button class="chip" aria-current="true">Tous</button>
+    <button class="chip">Festif</button>
+    <button class="chip">Solidarité</button>
+    <button class="chip">Soirée</button>
+    <button class="chip">Culture</button>
+    <button class="chip">Thème</button>
+  </div>
+
+  <!-- Vedette : l'evenement epingle -->
+  <article class="ev-feature">
+    <div class="ph"><img src="../assets/affiche-bal.jpg" width="760" height="475" fetchpriority="high" alt="Affiche du bal des Terminales"></div>
+    <div class="bd">
+      <div class="meta">Soirée · <b>Juillet</b></div>
+      <h2>Le bal des Terminales</h2>
+      <p>La grande soirée de fin d’année, temps fort de juillet, ouverte aux Terminales. Tenue de soirée, musique et photos.</p>
+      <a class="link-arw" href="#">En savoir plus <span class="arw" aria-hidden="true">&rsaquo;</span></a>
+    </div>
+  </article>
+
+  <!-- Grille -->
+  <div class="ev-grid">
+    <article class="ev"><div class="ph"><img src="../assets/affiche-carnaval.webp" width="560" height="373" loading="lazy" alt="Affiche du carnaval du lycée"></div>
+      <div class="bd"><div class="meta">Festif · Mars</div><h3>Carnaval du lycée</h3><p>Déguisements, musique et concours de costumes.</p><div class="foot"><a class="link-arw" href="#">En savoir plus <span class="arw" aria-hidden="true">&rsaquo;</span></a></div></div></article>
+
+    <article class="ev"><div class="ph"><img src="../assets/affiche-octobrose.webp" width="560" height="373" loading="lazy" alt="Affiche d’Octobre Rose"></div>
+      <div class="bd"><div class="meta">Solidarité · Octobre</div><h3>Octobre Rose</h3><p>Course solidaire contre le cancer du sein.</p><div class="foot"><a class="link-arw" href="#">En savoir plus <span class="arw" aria-hidden="true">&rsaquo;</span></a></div></div></article>
+
+    <article class="ev"><div class="ph"><img src="../assets/affiche-halloween.webp" width="560" height="373" loading="lazy" alt="Affiche de la soirée Halloween"></div>
+      <div class="bd"><div class="meta">Festif · Octobre</div><h3>Soirée Halloween</h3><p>Déguisements et ambiance pour fêter Halloween.</p><div class="foot"><a class="link-arw" href="#">En savoir plus <span class="arw" aria-hidden="true">&rsaquo;</span></a></div></div></article>
+
+    <article class="ev"><div class="ph"><img src="../assets/affiche-stvalentin.webp" width="560" height="373" loading="lazy" alt="Affiche de la Saint-Valentin"></div>
+      <div class="bd"><div class="meta">Festif · Février</div><h3>Saint-Valentin</h3><p>Messages et roses à faire passer dans le lycée.</p><div class="foot"><a class="link-arw" href="#">En savoir plus <span class="arw" aria-hidden="true">&rsaquo;</span></a></div></div></article>
+
+    <article class="ev"><div class="ph"><img src="../assets/affiche-ccf.jpg" width="560" height="373" loading="lazy" alt="Affiche de la Course contre la Faim"></div>
+      <div class="bd"><div class="meta">Solidarité · Printemps</div><h3>Course contre la Faim</h3><p>Une course solidaire au profit d’Action contre la Faim.</p><div class="foot"><a class="link-arw" href="#">En savoir plus <span class="arw" aria-hidden="true">&rsaquo;</span></a></div></div></article>
+
+    <article class="ev"><div class="ph"><img src="../assets/affiche-noel.jpg" width="560" height="373" loading="lazy" alt="Affiche de la fête de Noël"></div>
+      <div class="bd"><div class="meta">Festif · Décembre</div><h3>Fête de Noël</h3><p>Le lycée se met aux couleurs des fêtes de fin d’année.</p><div class="foot"><a class="link-arw" href="#">En savoir plus <span class="arw" aria-hidden="true">&rsaquo;</span></a></div></div></article>
+
+    <article class="ev"><div class="ph"><img src="../assets/affiche-elegance.jpg" width="560" height="373" loading="lazy" alt="Affiche de la Journée de l’Élégance"></div>
+      <div class="bd"><div class="meta">Thème · Printemps</div><h3>Journée de l’Élégance</h3><p>Une journée sur le thème de l’élégance et du beau.</p><div class="foot"><a class="link-arw" href="#">En savoir plus <span class="arw" aria-hidden="true">&rsaquo;</span></a></div></div></article>
+
+    <!-- Evenements sans affiche : placeholder typographique soigne -->
+    <article class="ev"><div class="ph ph-text"><span>Semaine des Talents</span></div>
+      <div class="bd"><div class="meta">Culture · Mai</div><h3>Semaine des Talents</h3><p>Scène ouverte aux talents des élèves du lycée.</p><div class="foot"><a class="link-arw" href="#">En savoir plus <span class="arw" aria-hidden="true">&rsaquo;</span></a></div></div></article>
+
+    <article class="ev"><div class="ph ph-text"><span>Les pulls du lycée</span></div>
+      <div class="bd"><div class="meta">Nouveauté · Toute l’année</div><h3>Les pulls du lycée</h3><p>Le merch de la MDL, imaginé par les élèves.</p><div class="foot"><a class="link-arw" href="#">En savoir plus <span class="arw" aria-hidden="true">&rsaquo;</span></a></div></div></article>
+  </div>
+</div>
+
+<section class="cta"><div class="wrap">
+  <div>
+    <h2>Une idée d’événement ?</h2>
+    <p>La MDL avance avec vos idées. Proposez un événement ou un projet, le bureau en discute en assemblée.</p>
+  </div>
+  <a class="btn btn-outline-light" href="#">Proposer une idée <span class="arw" aria-hidden="true">&rsaquo;</span></a>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div class="f-brand">
+      <a class="brand" href="#">MDL VLD <span style="color:var(--faint)">Viollet-le-Duc</span></a>
+      <p>La Maison des Lycéens du lycée Viollet-le-Duc, Villiers-Saint-Frédéric.</p>
+      <div class="f-social"><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="TikTok">TK</a><a href="#" aria-label="YouTube">YT</a></div>
+    </div>
+    <div><h4>Le site</h4><ul><li><a href="#">À propos</a></li><li><a href="#">Le bureau</a></li><li><a href="#">Événements</a></li><li><a href="#">Agenda</a></li></ul></div>
+    <div><h4>Participer</h4><ul><li><a href="#">Adhérer</a></li><li><a href="#">Merch</a></li><li><a href="#">Concours</a></li><li><a href="#">Partenaires</a></li></ul></div>
+    <div><h4>Infos</h4><ul><li><a href="#">FAQ</a></li><li><a href="#">Documents</a></li><li><a href="#">Contact</a></li><li><a href="#">Mentions légales</a></li></ul></div>
+  </div>
+  <div class="f-bottom">
+    <span>© 2026-2027 Maison des Lycéens · Viollet-le-Duc</span>
+    <span>Site réalisé par le bureau · sans publicité</span>
+  </div>
+</div></footer>
+
+</body>
+</html>

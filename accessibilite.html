@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>try{var a=JSON.parse(localStorage.getItem("mdl-a11y")||"{}"),r=document.documentElement;["dys","big","contrast","space","still"].forEach(function(k){if(a[k])r.classList.add("a11y-"+k)});var d=(a.dark===undefined)?matchMedia("(prefers-color-scheme:dark)").matches:a.dark;if(d)r.classList.add("dark")}catch(e){}</script>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#7d0f64">
+<title>Accessibilité · Maison des Lycéens Viollet-le-Duc</title>
+<meta name="description" content="Réglages d'affichage, engagements et contact pour signaler un problème d'accessibilité sur le site de la Maison des Lycéens du lycée Viollet-le-Duc.">
+<link rel="canonical" href="https://mdl-vld.fr/accessibilite.html">
+<link rel="icon" href="favicon.ico">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&display=swap">
+<link rel="stylesheet" href="assets/site-ui.css">
+</head>
+<body>
+
+<div id="nav"></div>
+
+<main id="main">
+  <div class="lhead"><img class="lhead-bg" src="assets/lycee-escaliers.jpg" alt="" aria-hidden="true"><div class="wrap">
+    <nav class="crumb" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a><span class="sep" aria-hidden="true">›</span>Accessibilité</nav>
+    <h1>Accessibilité <span class="ac">du site</span></h1>
+    <p>Nous voulons que chacun puisse lire ce site et nous contacter, quelle que soit sa façon de naviguer.</p>
+  </div></div>
+
+  <div class="wrap">
+    <article class="prose">
+      <h2>Adapter l’affichage</h2>
+      <p>Le bouton <strong>« Accessibilité »</strong>, en bas à droite de chaque page, permet d’activer plusieurs réglages. Vos choix sont gardés sur cet appareil.</p>
+      <p><button type="button" class="cta" onclick="var b=document.getElementById('a11yBtn');if(b)b.click()">Ouvrir les réglages d’accessibilité</button></p>
+      <div class="a11y-cards">
+        <div class="a11y-card"><div class="t">Mode sombre</div><div class="d">Fond sombre et textes clairs, contrastes vérifiés.</div></div>
+        <div class="a11y-card"><div class="t">Contraste renforcé</div><div class="d">Textes plus foncés, bordures plus nettes, liens soulignés.</div></div>
+        <div class="a11y-card"><div class="t">Police dyslexie</div><div class="d">Remplace les polices par OpenDyslexic, sans italique.</div></div>
+        <div class="a11y-card"><div class="t">Texte plus espacé</div><div class="d">Plus d’espace entre les lettres, les mots et les lignes.</div></div>
+        <div class="a11y-card"><div class="t">Texte plus grand</div><div class="d">Agrandit tout le site d’environ 15 %.</div></div>
+        <div class="a11y-card"><div class="t">Arrêter les animations</div><div class="d">Supprime les mouvements et les transitions.</div></div>
+      </div>
+
+      <h2>Ce que nous faisons</h2>
+      <p>Le site se parcourt au clavier, avec un repère visible sur l’élément actif. Les images ont une description, les formulaires ont des libellés et des messages d’erreur qui disent quoi corriger.</p>
+      <p>Les contrastes de couleur visent le niveau AA des règles internationales (WCAG 2.1), en mode clair comme en mode sombre. Les animations s’arrêtent si votre appareil demande à réduire les mouvements. Les pages sont vérifiées avec des outils automatiques à chaque mise à jour.</p>
+
+      <h2>État de conformité</h2>
+      <p>Ce site n’a pas encore fait l’objet d’un audit de conformité officiel au référentiel RGAA. Les contrôles automatiques ne détectent pas d’erreur, mais ils ne remplacent pas un audit humain.</p>
+
+      <h2>Signaler un problème</h2>
+      <p>Si un contenu vous est inaccessible, dites-le-nous : nous vous donnerons l’information par un autre moyen et corrigerons la page. Écrivez à <a href="mailto:contact@mdl-vld.fr">contact@mdl-vld.fr</a> ou passez par la <a href="contact.html">page contact</a>.</p>
+
+      <h2>Voies de recours</h2>
+      <p>Si vous nous avez signalé un défaut d’accessibilité et que vous n’avez pas obtenu de réponse satisfaisante, vous pouvez contacter le Défenseur des droits : <a href="https://formulaire.defenseurdesdroits.fr/" target="_blank" rel="noopener">formulaire en ligne</a>, ou par courrier gratuit, sans affranchissement :</p>
+      <address>Défenseur des droits<br>Libre réponse 71120<br>75342 Paris CEDEX 07</address>
+
+      <p class="updated">Dernière mise à jour : décembre 2026.</p>
+    </article>
+  </div>
+</main>
+
+<div id="footer"></div>
+
+<script src="assets/ui.js"></script>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
